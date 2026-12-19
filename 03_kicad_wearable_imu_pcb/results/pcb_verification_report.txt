@@ -1,0 +1,64 @@
+========================================================================================
+AUTOMATED KICAD 8.0.9 NATIVE ERC/DRC & FABRICATION VERIFICATION REPORT
+Project   : wearable_dual_imu_g474 (Rev 2.0)
+Status    : Design & Native KiCad 8 ERC/DRC Verified — Pending Physical JLCPCB Fab & Bring-Up
+========================================================================================
+
+[1] FILE EXISTENCE, S-EXPRESSION BALANCE & FABRICATION PACKAGE
+  [PASS] File exists (wearable_dual_imu_g474.kicad_pro): 6297 bytes
+  [PASS] File exists (wearable_dual_imu_g474.kicad_dru): 325 bytes
+  [PASS] File exists (wearable_dual_imu_g474.kicad_sch): 275109 bytes
+  [PASS] File exists (wearable_dual_imu_g474.kicad_pcb): 524706 bytes
+  [PASS] File exists (wearable_local.kicad_sym): 4965 bytes
+  [PASS] File exists (sym-lib-table): 190 bytes
+  [PASS] File exists (wearable_dual_imu_g474_pcb.step): 3085666 bytes
+  [PASS] File exists (JLCPCB_BOM.csv): 2060 bytes
+  [PASS] File exists (JLCPCB_CPL.csv): 1769 bytes
+  [PASS] JLCPCB 2-layer Gerber + Excellon drill pack: present=9/9, missing=[]
+  [PASS] S-expression balance (wearable_dual_imu_g474.kicad_sch): root=kicad_sch, version=20231120, nodes=12396
+  [PASS] S-expression balance (wearable_dual_imu_g474.kicad_pcb): root=kicad_pcb, version=20240108, nodes=21656
+  [PASS] S-expression balance (wearable_local.kicad_sym): root=kicad_symbol_lib, version=20231120, nodes=214
+  [PASS] KiCad 8 .kicad_pro Power & Default netclasses: Default(clr=0.15mm, tw=0.2mm), Power(clr=0.25mm, tw=0.4mm)
+
+[2] NATIVE KICAD 8.0.9 SCHEMATIC ERC & PCB DRC (--schematic-parity --severity-all)
+  [PASS] Native KiCad 8.0.9 Schematic ERC (--severity-all): kicad=8.0.9, errors=0, warnings=0
+  [PASS] Native KiCad 8.0.9 PCB DRC (--severity-all --all-track-errors): kicad=8.0.9, errors=0, warnings=0
+  [PASS] Native KiCad 8.0.9 Unconnected items (after native ZONE_FILLER): unconnected_items=0
+  [PASS] Native KiCad 8.0.9 Schematic-to-PCB Parity (--schematic-parity): schematic_parity_issues=0
+
+[3] 1:1 DESIGNATOR, BOM & CPL AUDIT (REV 2.0 C1640 & R16 C174300 VERIFIED)
+  [PASS] BOM electrical component count & unique lines: electrical_parts=53, unique_bom_lines=29
+  [PASS] BOM <-> CPL 1:1 designator match: BOM=53, CPL=53, diff=set()
+  [PASS] All LCSC part numbers valid (C####+ format): invalid=[]
+  [PASS] Rev 2.0 Fix: C12 & C13 12 pF crystal load caps use LCSC C1640 (not C1653): C12=C1640 (12pF 50V C0G 0603 (Samsung CL10C120JB8NNNC)), C13=C1640
+  [PASS] Rev 2.0 Fix: R16 1.0R VDDA damping resistor uses LCSC C174300: R16=C174300 (1.0R 1% 0603 (Fenghua RS-03L1R00FT))
+
+[4] NATIVE PCBNEW GEOMETRY, POWER NETCLASS, DECOUPLING & GROUND PLANE AUDIT
+  [PASS] All 7 Power nets bound to 'Power' netclass in native pcbnew: {'3V3': 'Power', '5V_VBUS': 'Power', 'GND': 'Power', 'VBAT': 'Power', 'VDDA': 'Power', 'VDDA_MID': 'Power', 'V_SYS': 'Power'}
+  [PASS] Board outline dimensions (Edge.Cuts centerline): 54.000 mm x 36.000 mm
+  [PASS] PCB <-> BOM 1:1 footprint match (+4 M3 mounting holes): elec=53, mech=['H1', 'H2', 'H3', 'H4']
+  [PASS] Symmetrical 4x M3 (3.2 mm) corner mounting holes (46.0 x 28.0 mm pitch): {'H1': (4.0, 4.0), 'H2': (50.0, 4.0), 'H3': (4.0, 32.0), 'H4': (50.0, 32.0)}
+    - C10  -> nearest U1 VDD  pin = 3.74 mm
+    - C11  -> nearest U1 VDD  pin = 5.57 mm
+    - C6   -> nearest U1 VDDA pin = 5.06 mm
+    - C7   -> nearest U1 VDDA pin = 2.71 mm
+    - C8   -> nearest U1 VDD  pin = 2.84 mm
+    - C9   -> nearest U1 VDD  pin = 4.38 mm
+  [PASS] All 6 MCU VDD/VDDA decoupling caps <= 6.0 mm: max=5.57 mm
+    - C15  -> nearest U4 VDD/VDDIO pin = 2.06 mm
+    - C16  -> nearest U4 VDD/VDDIO pin = 2.58 mm
+  [PASS] Both IMU #1 decoupling caps <= 6.0 mm: max=2.58 mm
+  [PASS] Via spacing & JLCPCB 2L geometry (center >= 0.80mm, dia >= 0.45mm, drill >= 0.30mm): count=121 (GND=46), min_center=0.976mm (drill_gap=0.676mm), dia=0.60mm, drill=0.30mm
+  [PASS] F.Cu routing dominance (>80%) & native filled B.Cu GND plane: F.Cu=750.8mm (85.4%), B.Cu=128.3mm (14.6%), B.Cu_GND_area=1603.8mm^2
+  [PASS] Clean 0-via F.Cu routing on HSE crystal & Analog BIO_ADC_IN paths: HSE_IN=11.2mm(0v), HSE_OUT=9.2mm(0v), BIO_AIN_RAW=3.4mm(0v), BIO_ADC_IN=19.0mm(0v)
+
+========================================================================================
+SUMMARY STATS (REV 2.0):
+  Board Dimensions       : 54.0 mm x 36.0 mm (2-Layer FR-4, 1.6 mm, 1 oz Cu, R=2.0 mm)
+  M3 Mounting Holes      : 4x 3.2 mm NPTH @ (4,4), (50,4), (4,32), (50,32) mm (46x28 mm pitch)
+  Electrical Components  : 53 (+4 M3 mounting holes = 57 official KiCad 8 footprints)
+  Unique BOM Line Items  : 29 (verified C1640 12 pF C0G & C174300 1.0R VDDA damping)
+  Native KiCad 8.0.9 ERC : 0 errors, 0 warnings (--severity-all)
+  Native KiCad 8.0.9 DRC : 0 errors, 0 warnings, 0 unconnected, 0 schematic parity
+  Verification Result    : ALL CHECKS PASSED (0 ERRORS)
+========================================================================================

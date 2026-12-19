@@ -1,0 +1,53 @@
+================================================================================
+ EDSP C++17 Bare-Metal ARM Cross-Compilation & Zero-Heap Symbol Audit
+================================================================================
+Compiler : arm-none-eabi-g++ (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623
+Binutils : GNU size (GNU Tools for STM32 14.3.rel1.20251027-0700) 2.44.0.20250616
+Flags    : -std=c++17 -O2 -Wall -Wextra -Werror -fno-exceptions -fno-rtti -fno-threadsafe-statics -ffunction-sections -fdata-sections
+
+--------------------------------------------------------------------------------
+TARGET: ARM Cortex-M4F (STM32G474CET6, 512 KB Flash / 128 KB SRAM)
+CPU   : -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
+--------------------------------------------------------------------------------
+Module                                       |   Text | Rodata |  Data |    BSS |  Flash |   SRAM | Heap/EH
+--------------------------------------------------------------------------------------------------------
+RingBuffer<float, 256> (SPSC Lock-Free)      |    412 |      0 |     0 |   1216 |    412 |   1216 |  0 PASS
+PingPongDmaBuffer<float, 128> (32B Aligned)  |    560 |      0 |     0 |   1152 |    560 |   1152 |  0 PASS
+BiquadCascade<1,2> FP32 (Notch+BP4+LP4)      |   2764 |      0 |   140 |      0 |   2904 |    140 |  0 PASS
+BiquadCascadeQ15<2> (DF1 Fixed-Point)        |   1988 |      0 |    40 |      0 |   2028 |     40 |  0 PASS
+FirFilter<65> (Mirrored Circular + Design)   |   1044 |      0 |     0 |    800 |   1048 |    800 |  0 PASS
+ImuPacketParser + 58B Framer + CRC-16 LUT    |    552 |    512 |     0 |     80 |   1064 |     80 |  0 PASS
+DualImuKneeEstimator (Comp. + PI Bias)       |    532 |      0 |     0 |     72 |    536 |     72 |  0 PASS
+--------------------------------------------------------------------------------------------------------
+FULL LINKED ELF (all 7 modules + startup + libm) |  25076 |   1120 |   260 |   3960 |  26464 |   4220 |  0 PASS
+
+Verbatim arm-none-eabi-size (Berkeley):
+text	   data	    bss	    dec	    hex	filename
+  26204	    260	   3960	  30424	   76d8	02_embedded_cpp17_dsp_imu/build/arm_audit/cortex_m4f_stm32g474/edsp_full_pipeline_cortex_m4f_stm32g474.elf
+Flash Utilization : 26464 / 524288 bytes (5.05%)
+SRAM Utilization  : 4220 / 131072 bytes (3.22%)
+ELF Symbol Audit  : 142 total symbols inspected -> 0 heap/exception/RTTI symbols (_sbrk/malloc/free/_Znw/__cxa_throw ALL ABSENT)
+
+--------------------------------------------------------------------------------
+TARGET: ARM Cortex-M7 (STM32H723ZG, 1024 KB Flash / 320 KB AXI SRAM)
+CPU   : -mcpu=cortex-m7 -mthumb -mfpu=fpv5-d16 -mfloat-abi=hard
+--------------------------------------------------------------------------------
+Module                                       |   Text | Rodata |  Data |    BSS |  Flash |   SRAM | Heap/EH
+--------------------------------------------------------------------------------------------------------
+RingBuffer<float, 256> (SPSC Lock-Free)      |    408 |      0 |     0 |   1216 |    408 |   1216 |  0 PASS
+PingPongDmaBuffer<float, 128> (32B Aligned)  |    548 |      0 |     0 |   1152 |    548 |   1152 |  0 PASS
+BiquadCascade<1,2> FP32 (Notch+BP4+LP4)      |   1840 |      0 |   140 |      0 |   1980 |    140 |  0 PASS
+BiquadCascadeQ15<2> (DF1 Fixed-Point)        |   1812 |      0 |    40 |      0 |   1852 |     40 |  0 PASS
+FirFilter<65> (Mirrored Circular + Design)   |    812 |      0 |     0 |    800 |    816 |    800 |  0 PASS
+ImuPacketParser + 58B Framer + CRC-16 LUT    |    552 |    512 |     0 |     80 |   1064 |     80 |  0 PASS
+DualImuKneeEstimator (Comp. + PI Bias)       |    532 |      0 |     0 |     72 |    536 |     72 |  0 PASS
+--------------------------------------------------------------------------------------------------------
+FULL LINKED ELF (all 7 modules + startup + libm) |  15940 |   1104 |   260 |   3960 |  17312 |   4220 |  0 PASS
+
+Verbatim arm-none-eabi-size (Berkeley):
+text	   data	    bss	    dec	    hex	filename
+  17052	    260	   3960	  21272	   5318	02_embedded_cpp17_dsp_imu/build/arm_audit/cortex_m7_stm32h723/edsp_full_pipeline_cortex_m7_stm32h723.elf
+Flash Utilization : 17312 / 1048576 bytes (1.65%)
+SRAM Utilization  : 4220 / 327680 bytes (1.29%)
+ELF Symbol Audit  : 100 total symbols inspected -> 0 heap/exception/RTTI symbols (_sbrk/malloc/free/_Znw/__cxa_throw ALL ABSENT)
+

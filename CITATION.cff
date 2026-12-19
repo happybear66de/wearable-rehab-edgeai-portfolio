@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you reference or build upon these reproducible wearable sensing, embedded DSP, and rehabilitation robotics benchmarks, please cite as below."
+title: "Wearable Rehabilitation Robotics, Biosignal Decoding & Embedded Edge-AI Verification Suite"
+type: software
+authors:
+  - family-names: "Wang"
+    given-names: "Guanxiong"
+    email: "sgxgw3@nottingham.edu.cn"
+    affiliation: "Department of Electrical and Electronic Engineering, University of Nottingham Ningbo China (UNNC)"
+license: MIT
+date-released: "2026-12-19"
+keywords:
+  - wearable-sensors
+  - rehabilitation-robotics
+  - inertial-measurement-unit
+  - error-state-kalman-filter
+  - semg
+  - eeg
+  - embedded-cpp17
+  - edge-ai
+  - int8-quantization
+  - kicad
+  - mujoco
+references:
+  - type: conference-paper
+    authors:
+      - family-names: "Wang"
+        given-names: "Guanxiong"
+    title: "Research on vision-sensor-language multimodal model for knee joint risk early warning in squat training"
+    collection-title: "International Conference on Computer Vision, AI, and Intelligent Automation (ICCVAA 2026), Proceedings of SPIE"
+    volume: 14260
+    year: 2026
+    doi: "10.1117/12.3117928"

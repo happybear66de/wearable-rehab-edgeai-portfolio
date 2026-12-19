@@ -1,0 +1,102 @@
+{
+  "model": "DepthwiseSepTCN PTQ-INT8",
+  "source_onnx": "exported_models/depthwisesep_tcn_int8_qdq.onnx",
+  "arm_compiler": "arm-none-eabi-gcc (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623",
+  "arm_flags": [
+    "-mcpu=cortex-m7",
+    "-mthumb",
+    "-mfpu=fpv5-d16",
+    "-mfloat-abi=hard",
+    "-std=c11",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-ffunction-sections",
+    "-fdata-sections"
+  ],
+  "host_parity_uci_har_2947_windows": {
+    "num_windows": 2947,
+    "c_int8_test_accuracy_pct": 95.8941,
+    "c_int8_test_macro_f1_pct": 95.8947,
+    "ort_int8_test_accuracy_pct": 95.8941,
+    "ort_int8_test_macro_f1_pct": 95.8947,
+    "ort_fp32_test_accuracy_pct": 95.962,
+    "top1_agreement_vs_ort_int8_count": 2947,
+    "top1_agreement_vs_ort_int8_pct": 100.0,
+    "top1_agreement_vs_ort_fp32_pct": 99.6607,
+    "mean_abs_logit_diff_vs_ort_int8": 0.001419,
+    "max_abs_logit_diff_vs_ort_int8": 0.030309,
+    "mean_cosine_similarity_vs_ort_int8": 0.999994,
+    "asan_ubsan_errors": 0
+  },
+  "arm_cortex_m7_footprint": {
+    "target_mcu": "STM32H723ZG (1024 KB Flash, 320 KB AXI SRAM + 128 KB DTCM)",
+    "kernel_object_tcn_int8_infer_o": {
+      "sizes_bytes": {
+        "isr_vector": 0,
+        "text": 10504,
+        "rodata": 25526,
+        "data": 0,
+        "bss": 8192,
+        "flash_bytes": 36030,
+        "sram_bytes": 8192
+      },
+      "flash_kb": 35.19,
+      "sram_kb": 8.0,
+      "undefined_symbols_audited": 0,
+      "forbidden_heap_symbols": 0
+    },
+    "deployable_kernel_only_elf": {
+      "elf_file": "stm32_deploy/c_int8_kernel/build/stm32h723_tcn_int8_kernel_only.elf",
+      "map_file": "stm32_deploy/c_int8_kernel/build/stm32h723_tcn_int8_kernel_only.map",
+      "sizes_bytes": {
+        "isr_vector": 64,
+        "text": 10208,
+        "rodata": 25528,
+        "data": 0,
+        "bss": 9408,
+        "flash_bytes": 35800,
+        "sram_bytes": 9408
+      },
+      "berkeley_sizes_bytes": {
+        "text": 35800,
+        "data": 0,
+        "bss": 9408,
+        "dec": 45208
+      },
+      "flash_kb": 34.96,
+      "sram_kb": 9.19,
+      "flash_utilization_pct_of_1024kb": 3.4142,
+      "sram_utilization_pct_of_320kb_axi": 2.8711,
+      "total_symbols_audited": 71,
+      "forbidden_heap_symbols": 0
+    },
+    "full_dwt_benchmark_harness_elf": {
+      "elf_file": "stm32_deploy/c_int8_kernel/build/stm32h723_tcn_int8_bench_harness.elf",
+      "map_file": "stm32_deploy/c_int8_kernel/build/stm32h723_tcn_int8_bench_harness.map",
+      "sizes_bytes": {
+        "isr_vector": 64,
+        "text": 11096,
+        "rodata": 71860,
+        "data": 0,
+        "bss": 9416,
+        "flash_bytes": 83020,
+        "sram_bytes": 9416
+      },
+      "berkeley_sizes_bytes": {
+        "text": 83020,
+        "data": 0,
+        "bss": 9416,
+        "dec": 92436
+      },
+      "flash_kb": 81.07,
+      "sram_kb": 9.2,
+      "note": "Includes 46,080 B of embedded FP32 test vectors (10 x 9 x 128 floats) + DWT->CYCCNT harness.",
+      "total_symbols_audited": 78,
+      "forbidden_heap_symbols": 0
+    }
+  },
+  "physical_stm32h723_dwt_cyccnt_latency_ms": "PENDING_STM32H723_HARDWARE_RUN",
+  "physical_stm32h723_hardware_run_status": "PENDING_STM32H723_HARDWARE_RUN"
+}

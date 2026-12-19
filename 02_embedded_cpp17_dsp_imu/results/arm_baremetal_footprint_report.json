@@ -1,0 +1,417 @@
+{
+  "toolchain_bin": "/Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin",
+  "compiler_version": "arm-none-eabi-g++ (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623",
+  "size_version": "GNU size (GNU Tools for STM32 14.3.rel1.20251027-0700) 2.44.0.20250616",
+  "cxx_flags_common": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-fno-threadsafe-statics",
+    "-ffunction-sections",
+    "-fdata-sections"
+  ],
+  "targets": {
+    "cortex_m4f_stm32g474": {
+      "label": "ARM Cortex-M4F (STM32G474CET6, 512 KB Flash / 128 KB SRAM)",
+      "cpu_flags": [
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard"
+      ],
+      "flash_limit_bytes": 524288,
+      "sram_limit_bytes": 131072,
+      "modules": [
+        {
+          "id": "mod_ring_buffer",
+          "description": "RingBuffer<float, 256> (SPSC Lock-Free)",
+          "object_file": "build/arm_audit/cortex_m4f_stm32g474/mod_ring_buffer.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 412,
+            "rodata": 0,
+            "init_array": 0,
+            "data": 0,
+            "bss": 1216,
+            "flash_bytes": 412,
+            "sram_bytes": 1216
+          },
+          "undefined_symbols": [
+            "memcpy"
+          ],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_pingpong_dma",
+          "description": "PingPongDmaBuffer<float, 128> (32B Aligned)",
+          "object_file": "build/arm_audit/cortex_m4f_stm32g474/mod_pingpong_dma.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 560,
+            "rodata": 0,
+            "init_array": 0,
+            "data": 0,
+            "bss": 1152,
+            "flash_bytes": 560,
+            "sram_bytes": 1152
+          },
+          "undefined_symbols": [
+            "memcpy"
+          ],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_biquad_fp32",
+          "description": "BiquadCascade<1,2> FP32 (Notch+BP4+LP4)",
+          "object_file": "build/arm_audit/cortex_m4f_stm32g474/mod_biquad_fp32.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 2764,
+            "rodata": 0,
+            "init_array": 0,
+            "data": 140,
+            "bss": 0,
+            "flash_bytes": 2904,
+            "sram_bytes": 140
+          },
+          "undefined_symbols": [
+            "__aeabi_d2f",
+            "__aeabi_dadd",
+            "__aeabi_dcmplt",
+            "__aeabi_dcmpun",
+            "__aeabi_ddiv",
+            "__aeabi_dmul",
+            "__aeabi_dsub",
+            "__aeabi_f2d",
+            "__divdc3",
+            "__muldc3",
+            "atan",
+            "cabs",
+            "cos",
+            "csqrt",
+            "memset",
+            "sin",
+            "sqrt",
+            "tan"
+          ],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_biquad_q15",
+          "description": "BiquadCascadeQ15<2> (DF1 Fixed-Point)",
+          "object_file": "build/arm_audit/cortex_m4f_stm32g474/mod_biquad_q15.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 1988,
+            "rodata": 0,
+            "init_array": 0,
+            "data": 40,
+            "bss": 0,
+            "flash_bytes": 2028,
+            "sram_bytes": 40
+          },
+          "undefined_symbols": [
+            "__aeabi_d2iz",
+            "__aeabi_dadd",
+            "__aeabi_dcmpge",
+            "__aeabi_dcmple",
+            "__aeabi_dcmplt",
+            "__aeabi_ddiv",
+            "__aeabi_dmul",
+            "__aeabi_dsub",
+            "__aeabi_f2d",
+            "__aeabi_ui2d"
+          ],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_fir65",
+          "description": "FirFilter<65> (Mirrored Circular + Design)",
+          "object_file": "build/arm_audit/cortex_m4f_stm32g474/mod_fir65.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 1044,
+            "rodata": 0,
+            "init_array": 4,
+            "data": 0,
+            "bss": 800,
+            "flash_bytes": 1048,
+            "sram_bytes": 800
+          },
+          "undefined_symbols": [
+            "__aeabi_d2f",
+            "__aeabi_dadd",
+            "__aeabi_dcmpgt",
+            "__aeabi_dcmplt",
+            "__aeabi_ddiv",
+            "__aeabi_dmul",
+            "__aeabi_dsub",
+            "__aeabi_f2d",
+            "__aeabi_ui2d",
+            "cos",
+            "memcpy",
+            "memset",
+            "sin"
+          ],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_imu_framer_crc16",
+          "description": "ImuPacketParser + 58B Framer + CRC-16 LUT",
+          "object_file": "build/arm_audit/cortex_m4f_stm32g474/mod_imu_framer_crc16.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 552,
+            "rodata": 512,
+            "init_array": 0,
+            "data": 0,
+            "bss": 80,
+            "flash_bytes": 1064,
+            "sram_bytes": 80
+          },
+          "undefined_symbols": [],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_dual_imu_knee",
+          "description": "DualImuKneeEstimator (Comp. + PI Bias)",
+          "object_file": "build/arm_audit/cortex_m4f_stm32g474/mod_dual_imu_knee.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 532,
+            "rodata": 0,
+            "init_array": 4,
+            "data": 0,
+            "bss": 72,
+            "flash_bytes": 536,
+            "sram_bytes": 72
+          },
+          "undefined_symbols": [
+            "atan2f"
+          ],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        }
+      ],
+      "linked_elf": {
+        "elf_file": "build/arm_audit/cortex_m4f_stm32g474/edsp_full_pipeline_cortex_m4f_stm32g474.elf",
+        "map_file": "build/arm_audit/cortex_m4f_stm32g474/edsp_full_pipeline_cortex_m4f_stm32g474.map",
+        "sysv_sizes_bytes": {
+          "isr_vector": 64,
+          "text": 25012,
+          "rodata": 1120,
+          "init_array": 8,
+          "data": 260,
+          "bss": 3960,
+          "flash_bytes": 26464,
+          "sram_bytes": 4220
+        },
+        "berkeley_sizes_bytes": {
+          "text": 26204,
+          "data": 260,
+          "bss": 3960,
+          "dec": 30424
+        },
+        "flash_utilization_pct": 5.0476,
+        "sram_utilization_pct": 3.2196,
+        "total_symbols_audited": 142,
+        "forbidden_symbols_count": 0
+      }
+    },
+    "cortex_m7_stm32h723": {
+      "label": "ARM Cortex-M7 (STM32H723ZG, 1024 KB Flash / 320 KB AXI SRAM)",
+      "cpu_flags": [
+        "-mcpu=cortex-m7",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard"
+      ],
+      "flash_limit_bytes": 1048576,
+      "sram_limit_bytes": 327680,
+      "modules": [
+        {
+          "id": "mod_ring_buffer",
+          "description": "RingBuffer<float, 256> (SPSC Lock-Free)",
+          "object_file": "build/arm_audit/cortex_m7_stm32h723/mod_ring_buffer.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 408,
+            "rodata": 0,
+            "init_array": 0,
+            "data": 0,
+            "bss": 1216,
+            "flash_bytes": 408,
+            "sram_bytes": 1216
+          },
+          "undefined_symbols": [
+            "memcpy"
+          ],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_pingpong_dma",
+          "description": "PingPongDmaBuffer<float, 128> (32B Aligned)",
+          "object_file": "build/arm_audit/cortex_m7_stm32h723/mod_pingpong_dma.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 548,
+            "rodata": 0,
+            "init_array": 0,
+            "data": 0,
+            "bss": 1152,
+            "flash_bytes": 548,
+            "sram_bytes": 1152
+          },
+          "undefined_symbols": [
+            "memcpy"
+          ],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_biquad_fp32",
+          "description": "BiquadCascade<1,2> FP32 (Notch+BP4+LP4)",
+          "object_file": "build/arm_audit/cortex_m7_stm32h723/mod_biquad_fp32.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 1840,
+            "rodata": 0,
+            "init_array": 0,
+            "data": 140,
+            "bss": 0,
+            "flash_bytes": 1980,
+            "sram_bytes": 140
+          },
+          "undefined_symbols": [
+            "__divdc3",
+            "__muldc3",
+            "atan",
+            "cabs",
+            "cos",
+            "csqrt",
+            "memset",
+            "sin",
+            "sqrt",
+            "tan"
+          ],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_biquad_q15",
+          "description": "BiquadCascadeQ15<2> (DF1 Fixed-Point)",
+          "object_file": "build/arm_audit/cortex_m7_stm32h723/mod_biquad_q15.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 1812,
+            "rodata": 0,
+            "init_array": 0,
+            "data": 40,
+            "bss": 0,
+            "flash_bytes": 1852,
+            "sram_bytes": 40
+          },
+          "undefined_symbols": [],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_fir65",
+          "description": "FirFilter<65> (Mirrored Circular + Design)",
+          "object_file": "build/arm_audit/cortex_m7_stm32h723/mod_fir65.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 812,
+            "rodata": 0,
+            "init_array": 4,
+            "data": 0,
+            "bss": 800,
+            "flash_bytes": 816,
+            "sram_bytes": 800
+          },
+          "undefined_symbols": [
+            "cos",
+            "memcpy",
+            "memset",
+            "sin"
+          ],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_imu_framer_crc16",
+          "description": "ImuPacketParser + 58B Framer + CRC-16 LUT",
+          "object_file": "build/arm_audit/cortex_m7_stm32h723/mod_imu_framer_crc16.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 552,
+            "rodata": 512,
+            "init_array": 0,
+            "data": 0,
+            "bss": 80,
+            "flash_bytes": 1064,
+            "sram_bytes": 80
+          },
+          "undefined_symbols": [],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        },
+        {
+          "id": "mod_dual_imu_knee",
+          "description": "DualImuKneeEstimator (Comp. + PI Bias)",
+          "object_file": "build/arm_audit/cortex_m7_stm32h723/mod_dual_imu_knee.o",
+          "sizes_bytes": {
+            "isr_vector": 0,
+            "text": 532,
+            "rodata": 0,
+            "init_array": 4,
+            "data": 0,
+            "bss": 72,
+            "flash_bytes": 536,
+            "sram_bytes": 72
+          },
+          "undefined_symbols": [
+            "atan2f"
+          ],
+          "forbidden_symbols_count": 0,
+          "compiler_warnings": 0
+        }
+      ],
+      "linked_elf": {
+        "elf_file": "build/arm_audit/cortex_m7_stm32h723/edsp_full_pipeline_cortex_m7_stm32h723.elf",
+        "map_file": "build/arm_audit/cortex_m7_stm32h723/edsp_full_pipeline_cortex_m7_stm32h723.map",
+        "sysv_sizes_bytes": {
+          "isr_vector": 64,
+          "text": 15876,
+          "rodata": 1104,
+          "init_array": 8,
+          "data": 260,
+          "bss": 3960,
+          "flash_bytes": 17312,
+          "sram_bytes": 4220
+        },
+        "berkeley_sizes_bytes": {
+          "text": 17052,
+          "data": 260,
+          "bss": 3960,
+          "dec": 21272
+        },
+        "flash_utilization_pct": 1.651,
+        "sram_utilization_pct": 1.2878,
+        "total_symbols_audited": 100,
+        "forbidden_symbols_count": 0
+      }
+    }
+  }
+}

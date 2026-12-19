@@ -1,0 +1,6 @@
+model,trainable_params,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,roc_auc_mean,roc_auc_std,oof_accuracy,oof_roc_auc
+CSP + LogReg,N/A,0.5667,0.0346,0.5526,0.0266,0.6129,0.0491,0.5667,0.6022
+CSP + RBF-SVM,N/A,0.5578,0.0425,0.5381,0.0371,0.5973,0.0462,0.5578,0.5878
+EEGNet,2610,0.53,0.0312,0.5239,0.0344,0.5469,0.0265,0.53,0.5461
+ShallowConvNet,105602,0.5811,0.0448,0.5783,0.0419,0.6121,0.0581,0.5811,0.6139
+DilatedTCN,133058,0.5467,0.0741,0.519,0.0838,0.6002,0.0735,0.5467,0.5923

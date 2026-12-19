@@ -1,0 +1,16 @@
+* Wearable Dual-IMU G474 Rev 2.0 - VDDA Load-Step Transient (5mA -> 25mA ADC Burst)
+Vin in 0 DC 3.3
+* Rev 1.0 Undamped
+Rfb1_u in n_u1 0.35
+Lfb1_u n_u1 vdda_rev1 0.95u
+Rc_u vdda_rev1 c_u 0.03
+C_u c_u 0 1.1u
+Iload_u vdda_rev1 0 PULSE(5m 25m 5u 50n 50n 30u 80u)
+* Rev 2.0 Damped (+ R16=1.0R)
+Rfb1_d in n_d1 0.35
+Lfb1_d n_d1 n_d2 0.95u
+R16_d n_d2 vdda_rev2 1.0
+Rc_d vdda_rev2 c_d 0.03
+C_d c_d 0 1.1u
+Iload_d vdda_rev2 0 PULSE(5m 25m 5u 50n 50n 30u 80u)
+.end

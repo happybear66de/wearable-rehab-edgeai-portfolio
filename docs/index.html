@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guanxiong Wang | Wearable Sensing, Real-Time DSP &amp; Hardware Verification Dossier</title>
+  <meta name="description" content="Offline-safe technical verification dossier for Guanxiong Wang: wearable EEG/sEMG biosignal decoding, zero-heap Embedded C++17 DSP, KiCad 8 Rev 2.0 dual-IMU PCB, Ngspice 44.2, Build123d 3D enclosure, and INT8 Edge AI quantization.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#overview">
+        <span>Guanxiong Wang</span>
+        <span class="brand-sub">Hardware &amp; Biosignal Verification Dossier</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#overview" aria-current="true">Overview</a></li>
+          <li><a class="nav-link" href="#simulators">Simulators</a></li>
+          <li><a class="nav-link" href="#evidence">Evidence</a></li>
+          <li><a class="nav-link" href="#verification">Verification</a></li>
+          <li><a class="nav-link" href="#modules">Modules</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="masthead" id="overview" aria-labelledby="dossier-title">
+      <div class="container">
+        <div class="masthead-header">
+          <h1 id="dossier-title">Wearable Sensing, Real-Time DSP &amp; Hardware Verification</h1>
+          <p class="masthead-summary">
+            Reproducible 7-module rehabilitation robotics and biomechatronics engineering portfolio spanning EEG/sEMG &amp; 40-subject continuous gait biomechanics, MuJoCo 4.2.0 knee exoskeleton control, zero-heap Embedded C++17 &amp; 6-axis ES-EKF sensor fusion (ARM Cortex-M4F/M7 cross-compiled), native KiCad 8 / Ngspice 44.2 / Build123d hardware co-design, and Static INT8 Edge AI quantization.
+          </p>
+          <div class="masthead-meta">
+            <span><strong>Guanxiong Wang</strong>, MSc Electronic Communications &amp; Computer Engineering (UNNC, 2027) &amp; BEng (Hons, 2:1) Product Design &amp; Manufacture (2026)</span>
+            <span>Solo author, SPIE ICCVAA 2026: <a class="doi-link" href="https://doi.org/10.1117/12.3117928" target="_blank" rel="noopener noreferrer">doi:10.1117/12.3117928</a></span>
+          </div>
+          <div class="masthead-action">
+            <a class="primary-cta" href="#simulators">Explore live hardware &amp; DSP simulators</a>
+          </div>
+        </div>
+
+        <div class="transparency-ledger" aria-label="Verification transparency ledger">
+          <div class="ledger-column ledger-column--verified">
+            <h2 class="ledger-title">
+              <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+              Verified on Native Kernels &amp; Bench Suites
+            </h2>
+            <ul class="ledger-list">
+              <li><strong>Biosignals &amp; Gait Biomechanics (Modules 01 &amp; 05):</strong> EEGBCI (20 subj, 58.11%) &amp; UCI #481 sEMG (36 subj, 83.50% RF); UCI #278 knee regression (22 subj, RF 21.19&deg;, Causal DS-TCN 12.13 KB INT8) &amp; HuGaDB v2 (18 subj, 2-IMU 97.32% Macro-F1, 0.00% yaw drop); <strong>31/31 pytest</strong> passed.</li>
+              <li><strong>MuJoCo Control &amp; 6-Axis ES-EKF (Modules 06 &amp; 07):</strong> Real <strong>MuJoCo 4.2.0</strong> knee exoskeleton AAN control (-43.2% stumble torque, -47.0% gait work, <strong>27/27 pytest</strong>); 6-axis SO(3) ES-EKF (<strong>0.618&deg;</strong> nominal &amp; ferromagnetic vs 13.73&deg; 9-axis collapse, <strong>16/16 pytest</strong>).</li>
+              <li><strong>Embedded C++17 &amp; ARM Cortex-M4F/M7 ELFs (Modules 02, 03, 04, 07):</strong> <strong>7/7 ASan/UBSan</strong>, <strong>5/5 G474 HIL</strong>, <strong>0 heap symbols</strong> in real <span class="mono">arm-none-eabi-g++ 14.3.1</span> ELFs (G474 node 24.8 KB, ES-EKF 12.3 KB, C11 INT8 TCN M7 35.0 KB with 100.00% ORT parity across 2,947 UCI HAR windows).</li>
+              <li><strong>ECAD, SPICE &amp; 3D/2D MCAD (Module 03):</strong> Native KiCad 8.0.9 <strong>0 ERC / 0 DRC / 0 parity</strong>, native Ngspice 44.2 VDDA damping (+7.86 &rarr; -0.05 dB), OpenCASCADE 8-solid <strong>0 interference</strong>, <strong>0 FDM DFM defects</strong>, ISO DXF drawings, and <strong>6/6 RSS</strong> stack-up pass.</li>
+            </ul>
+          </div>
+
+          <div class="ledger-column ledger-column--pending">
+            <h2 class="ledger-title">
+              <span class="status-dot status-dot--pending" aria-hidden="true"></span>
+              Pending Physical Fabrication &amp; Hardware Run
+            </h2>
+            <ul class="ledger-list">
+              <li><strong>Rev 2.0 PCB &amp; Enclosure Bring-Up:</strong> JLCPCB 2-layer Gerbers, BOM (53 parts), CPL, and watertight FDM STLs are release-ready, pending physical SMT fabrication, 3D printing, ST-LINK SWD flashing, and lab oscilloscope verification (<span class="mono">BRINGUP_CHECKLIST.md</span>).</li>
+              <li><strong>STM32H723 On-Target Profiling:</strong> All 54 physical MCU latency, cycle, and measured SRAM cells remain explicitly marked <span class="mono">PENDING_STM32H723_HARDWARE_RUN</span> until flashed with the included <span class="mono">DWT-&gt;CYCCNT</span> C harness.</li>
+              <li><strong>Dataset &amp; Physics Simulation Disclosure:</strong> Modules 01, 04, and 05 evaluate open-access public human datasets (EEGBCI, UCI #481, UCI HAR, UCI #278, HuGaDB v2) under strict zero-leakage splits rather than hospital clinical recruitment; Module 06 reports real MuJoCo 4.2.0 multi-body physics simulation pending physical exoskeleton hardware testing.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="simulators" aria-labelledby="simulators-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="simulators-heading">Interactive Mixed-Signal &amp; Kinematic Simulators</h2>
+            <p class="section-desc">
+              Exact analytical transfer functions and C++17 complementary filter equations from this repository, rendered live in pure JavaScript and HTML5 Canvas with zero external libraries.
+            </p>
+          </div>
+        </div>
+
+        <div class="simulator-stack">
+          <!-- Widget 1: VDDA Ferrite Damping & Biosignal AFE Bode Explorer -->
+          <article class="simulator-unit" aria-labelledby="bode-sim-title">
+            <div class="simulator-bar">
+              <div>
+                <h3 id="bode-sim-title">VDDA Ferrite Resonance Damping &amp; Biosignal AFE Bode Explorer</h3>
+                <p class="simulator-sub">Exact Rev 2.0 Ngspice 44.2 RLC/RC complex transfer function <span class="mono">H(j&omega;)</span> magnitude and phase plots.</p>
+              </div>
+              <div class="segmented-control" role="tablist" aria-label="Circuit mode selector">
+                <button type="button" class="segmented-tab" role="tab" id="bode-mode-vdda" aria-selected="true" data-bode-mode="vdda">VDDA Ferrite RLC</button>
+                <button type="button" class="segmented-tab" role="tab" id="bode-mode-afe" aria-selected="false" data-bode-mode="afe">Biosignal AFE RC</button>
+              </div>
+            </div>
+
+            <div class="simulator-body">
+              <div class="simulator-controls">
+                <!-- VDDA Controls -->
+                <div id="vdda-controls">
+                  <div class="control-block">
+                    <div class="control-label-row">
+                      <label for="r-damp-slider">Series damping <span class="mono">R<sub>total</sub></span></label>
+                      <output id="r-damp-output" for="r-damp-slider">1.35 &Omega; (R16=1.00 &Omega;)</output>
+                    </div>
+                    <input id="r-damp-slider" type="range" min="0.35" max="3.35" step="0.05" value="1.35">
+                    <p class="control-hint">
+                      Sweeps <span class="mono">R<sub>DCR</sub> (0.35 &Omega;) + R16 (0.00 to 3.00 &Omega;)</span> with <span class="mono">FB1 L = 0.95 &micro;H</span>, <span class="mono">C6||C7 = 1.1 &micro;F</span> (<span class="mono">ESR = 30 m&Omega;</span>), and <span class="mono">R<sub>load</sub> = 220 &Omega;</span>.
+                    </p>
+                  </div>
+
+                  <div class="preset-group">
+                    <span class="preset-group-label">Hardware revision presets</span>
+                    <fieldset class="preset-radios">
+                      <legend class="sr-only">VDDA damping presets</legend>
+                      <label class="preset-option">
+                        <input type="radio" name="vdda-preset" value="0.35">
+                        <span><strong>Rev 1.0 Undamped (<span class="mono">R16 = 0 &Omega;</span>):</strong> +7.86 dB resonant peak near 150 kHz</span>
+                      </label>
+                      <label class="preset-option is-active">
+                        <input type="radio" name="vdda-preset" value="1.35" checked>
+                        <span><strong>Rev 2.0 Damped (<span class="mono">R16 = 1.0 &Omega;</span>):</strong> -0.05 dB flat response, -73.41 dB at 24 MHz</span>
+                      </label>
+                      <label class="preset-option">
+                        <input type="radio" name="vdda-preset" value="3.00">
+                        <span><strong>Overdamped (<span class="mono">R<sub>total</sub> = 3.0 &Omega;</span>):</strong> Higher DC drop across VDDA supply</span>
+                      </label>
+                    </fieldset>
+                  </div>
+                </div>
+
+                <!-- AFE Controls (Hidden unless AFE mode active) -->
+                <div id="afe-controls" hidden>
+                  <div class="control-block">
+                    <div class="control-label-row">
+                      <label for="afe-r-slider">Series resistor <span class="mono">R15</span></label>
+                      <output id="afe-r-output" for="afe-r-slider">1.00 k&Omega;</output>
+                    </div>
+                    <input id="afe-r-slider" type="range" min="200" max="5000" step="50" value="1000">
+                  </div>
+
+                  <div class="control-block">
+                    <div class="control-label-row">
+                      <label for="afe-c-slider">Filter capacitor <span class="mono">C17</span></label>
+                      <output id="afe-c-output" for="afe-c-slider">100 nF</output>
+                    </div>
+                    <input id="afe-c-slider" type="range" min="22" max="470" step="1" value="100">
+                    <p class="control-hint">
+                      Rev 2.0 nominal values (<span class="mono">R15 = 1 k&Omega;</span>, <span class="mono">C17 = 100 nF</span>, <span class="mono">ESR = 50 m&Omega;</span>) set <span class="mono">f<sub>-3dB</sub> = 1589.9 Hz</span> to pass 20–450 Hz sEMG cleanly while attenuating ADC aliasing.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-stage">
+                <div class="readout-strip" aria-live="polite">
+                  <div class="readout-cell">
+                    <span class="readout-label" id="bode-m1-label">Resonant peak gain</span>
+                    <span class="readout-value readout-value--ok" id="bode-m1-val">-0.05 dB</span>
+                  </div>
+                  <div class="readout-cell">
+                    <span class="readout-label" id="bode-m2-label">Quality factor Q / &zeta;</span>
+                    <span class="readout-value" id="bode-m2-val">Q = 0.67 (&zeta; = 0.75)</span>
+                  </div>
+                  <div class="readout-cell">
+                    <span class="readout-label" id="bode-m3-label">24 MHz HSE rejection</span>
+                    <span class="readout-value" id="bode-m3-val">-73.41 dB</span>
+                  </div>
+                  <div class="readout-cell">
+                    <span class="readout-label" id="bode-m4-label">DC drop @ 5 mA ADC</span>
+                    <span class="readout-value" id="bode-m4-val">6.8 mV</span>
+                  </div>
+                </div>
+
+                <div class="canvas-wrap">
+                  <canvas class="sim-canvas" id="bode-canvas" aria-label="Interactive Bode magnitude and phase plot for Rev 2.0 VDDA ferrite damping and biosignal AFE"></canvas>
+                  <div class="canvas-legend">
+                    <div class="legend-items" id="bode-legend">
+                      <span class="legend-item"><span class="legend-swatch" style="background:#006d70"></span>Active transfer magnitude &amp; phase</span>
+                      <span class="legend-item"><span class="legend-swatch legend-swatch--dashed" style="color:#c2410c"></span>Rev 1.0 undamped reference (+7.86 dB @ 150 kHz)</span>
+                      <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8"></span>24 MHz HSE clock marker</span>
+                    </div>
+                    <span class="mono" id="bode-formula-tag">f<sub>0</sub> = 1 / (2&pi;&radic;LC) = 155.7 kHz</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Widget 2: Dual-IMU Complementary Filter vs Gyro Drift Simulator -->
+          <article class="simulator-unit" aria-labelledby="imu-sim-title">
+            <div class="simulator-bar">
+              <div>
+                <h3 id="imu-sim-title">Dual-IMU Complementary Filter vs Gyro Drift Simulator</h3>
+                <p class="simulator-sub">Exact C++17 <span class="mono">edsp::DualImuKneeEstimator</span> running a 20 s, 200 Hz (0°–90°) squat sequence with &plusmn;5° common-mode sway.</p>
+              </div>
+              <button type="button" class="playback-toggle" id="imu-play-toggle" aria-pressed="true">Pause sweep</button>
+            </div>
+
+            <div class="simulator-body">
+              <div class="simulator-controls">
+                <div class="control-block">
+                  <div class="control-label-row">
+                    <label for="imu-bias-slider">Uncalibrated gyro bias</label>
+                    <output id="imu-bias-output" for="imu-bias-slider">1.80 deg/s</output>
+                  </div>
+                  <input id="imu-bias-slider" type="range" min="0" max="3.0" step="0.1" value="1.8">
+                  <p class="control-hint">Thigh bias <span class="mono">+b</span> and shank bias <span class="mono">-0.83b</span> create opposing integration drift across 20 s.</p>
+                </div>
+
+                <div class="control-block">
+                  <div class="control-label-row">
+                    <label for="imu-noise-slider">Accelerometer noise <span class="mono">&sigma;<sub>a</sub></span></label>
+                    <output id="imu-noise-output" for="imu-noise-slider">0.12 g</output>
+                  </div>
+                  <input id="imu-noise-slider" type="range" min="0.00" max="0.25" step="0.01" value="0.12">
+                </div>
+
+                <div class="control-block">
+                  <div class="control-label-row">
+                    <label for="imu-alpha-slider">Filter weight <span class="mono">&alpha;</span></label>
+                    <output id="imu-alpha-output" for="imu-alpha-slider">0.985 (&tau;=0.33 s)</output>
+                  </div>
+                  <input id="imu-alpha-slider" type="range" min="0.850" max="0.999" step="0.001" value="0.985">
+                  <p class="control-hint">Higher <span class="mono">&alpha;</span> trusts gyroscope integration and suppresses accelerometer vibration; lower <span class="mono">&alpha;</span> tracks gravity faster.</p>
+                </div>
+
+                <label class="switch-row" for="imu-ki-toggle">
+                  <span>PI gyro-bias observer (<span class="mono">k<sub>i</sub> = 1.0 s<sup>-2</sup></span>)</span>
+                  <input class="switch-input" id="imu-ki-toggle" type="checkbox" checked>
+                </label>
+              </div>
+
+              <div class="sim-stage">
+                <div class="readout-strip" aria-live="polite">
+                  <div class="readout-cell">
+                    <span class="readout-label">EDSP steady RMSE (t &ge; 3 s)</span>
+                    <span class="readout-value readout-value--ok" id="imu-est-rmse">0.81 deg</span>
+                  </div>
+                  <div class="readout-cell">
+                    <span class="readout-label">Pearson correlation r</span>
+                    <span class="readout-value" id="imu-pearson">0.9996</span>
+                  </div>
+                  <div class="readout-cell">
+                    <span class="readout-label">Raw accel RMSE</span>
+                    <span class="readout-value" id="imu-acc-rmse">9.82 deg</span>
+                  </div>
+                  <div class="readout-cell">
+                    <span class="readout-label">Raw gyro drift RMSE</span>
+                    <span class="readout-value readout-value--warn" id="imu-gyro-rmse">38.26 deg</span>
+                  </div>
+                </div>
+
+                <div class="canvas-wrap">
+                  <canvas class="sim-canvas sim-canvas--imu" id="imu-canvas" aria-label="Interactive dual-IMU squat knee flexion angle tracking comparison plot"></canvas>
+                  <div class="canvas-legend">
+                    <div class="legend-items">
+                      <span class="legend-item"><span class="legend-swatch legend-swatch--dashed" style="color:#162b40"></span>Ground truth (0°–90°)</span>
+                      <span class="legend-item"><span class="legend-swatch" style="background:#006d70"></span>EDSP complementary estimator</span>
+                      <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8"></span>Raw accelerometer</span>
+                      <span class="legend-item"><span class="legend-swatch" style="background:#c2410c"></span>Raw gyro integration (drifting)</span>
+                    </div>
+                    <span class="mono" id="imu-cutoff-tag">f<sub>c</sub> = 0.48 Hz @ 200 Hz</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="evidence" aria-labelledby="evidence-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="evidence-heading">Verified Engineering Evidence Gallery</h2>
+            <p class="section-desc">
+              Nineteen native figures, KiCad 8 vector renders, Ngspice 44.2 sweeps, Build123d cross-sections, ISO drawings, real 40-subject gait plots, MuJoCo 4.2.0 3D renders, and 6-axis ES-EKF stress benchmarks. Select any figure to inspect at full resolution.
+            </p>
+          </div>
+          <div class="segmented-control" role="tablist" aria-label="Filter evidence gallery by domain">
+            <button type="button" class="segmented-tab" role="tab" aria-selected="true" data-gallery-filter="all">All (19)</button>
+            <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-gallery-filter="pcb">PCB &amp; SPICE (3)</button>
+            <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-gallery-filter="cad">3D CAD &amp; Drawings (4)</button>
+            <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-gallery-filter="biosignal">Biosignals &amp; Gait (6)</button>
+            <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-gallery-filter="robotics">MuJoCo &amp; ES-EKF (4)</button>
+            <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-gallery-filter="edgeai">Edge AI INT8 (2)</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="evidence-item" data-category="pcb" data-pcb-surface="true">
+            <button type="button" class="evidence-trigger" data-lightbox-index="0" aria-label="Inspect Rev 2.0 PCB Top Copper and Silkscreen">
+              <div class="evidence-frame evidence-frame--pcb">
+                <img src="assets/kicad_native_top.svg" alt="Native KiCad 8 top copper and silkscreen vector render of the 54 by 36 mm Rev 2.0 wearable dual-IMU PCB">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">Rev 2.0 PCB Top Copper &amp; Silkscreen (Native KiCad 8.0.9)</h3>
+                <p class="evidence-metrics">54.0 &times; 36.0 &times; 1.6 mm 2-layer FR-4, 53 electrical parts + 4 M3 mounting holes, 85.4% signal routing on F.Cu, 0 ERC / 0 DRC / 0 parity issues.</p>
+                <span class="evidence-source">03_kicad_wearable_imu_pcb/renders/kicad_native_top.svg</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item" data-category="pcb" data-pcb-surface="true">
+            <button type="button" class="evidence-trigger" data-lightbox-index="1" aria-label="Inspect Rev 2.0 PCB Bottom Solid Ground Plane">
+              <div class="evidence-frame evidence-frame--pcb">
+                <img src="assets/kicad_native_bottom.svg" alt="Native KiCad 8 bottom mirrored solid ground plane render showing 1603.8 square millimeters continuous B.Cu pour">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">Rev 2.0 Continuous Bottom Ground Plane (B.Cu Mirrored)</h3>
+                <p class="evidence-metrics">Native pcbnew ZONE_FILLER 1,603.8 mm&sup2; unbroken GND return, 0 islands, 121 collision-checked vias (46 GND, min spacing 0.976 mm), 0 via-in-pad.</p>
+                <span class="evidence-source">03_kicad_wearable_imu_pcb/renders/kicad_native_bottom.svg</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide evidence-item--quad" data-category="pcb">
+            <button type="button" class="evidence-trigger" data-lightbox-index="2" aria-label="Inspect Native Ngspice 44.2 Mixed-Signal Verification">
+              <div class="evidence-frame">
+                <img src="assets/ngspice_mixed_signal_verification.png" alt="Four-panel Ngspice 44.2 plot comparing biosignal AFE RC anti-aliasing Bode and step response alongside VDDA ferrite Rev 1.0 undamped versus Rev 2.0 damped AC and 20 mA load step">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">Native Ngspice 44.2 AC &amp; Transient Mixed-Signal Verification</h3>
+                <p class="evidence-metrics">AFE RC -3 dB = 1589.88 Hz (220.0 &micro;s rise); VDDA ferrite resonance damped from +7.863 dB @ 149.62 kHz (Rev 1.0) to -0.053 dB (Rev 2.0 + R16 = 1 &Omega;) while retaining -73.41 dB @ 24 MHz.</p>
+                <span class="evidence-source">03_kicad_wearable_imu_pcb/spice/ngspice_mixed_signal_verification.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item" data-category="cad">
+            <button type="button" class="evidence-trigger" data-lightbox-index="3" aria-label="Inspect Build123d 3D Knee-Brace Enclosure Multiview">
+              <div class="evidence-frame">
+                <img src="assets/wearable_knee_enclosure_assembly_views.png" alt="Four-view orthographic and isometric OpenCASCADE render of the 60 by 42 by 22 mm wearable knee-brace enclosure with 25 mm Velcro strap wings">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">Build123d 3D Knee-Brace Enclosure Multiview Assembly</h3>
+                <p class="evidence-metrics">60.0 &times; 42.0 &times; 22.0 mm pod (54.8 mm with 25 mm Velcro strap wings), 8-solid OpenCASCADE STEP with 0.0 mm&sup3; interference and 0 floating parts.</p>
+                <span class="evidence-source">03_kicad_wearable_imu_pcb/enclosure/wearable_knee_enclosure_assembly_views.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item" data-category="cad">
+            <button type="button" class="evidence-trigger" data-lightbox-index="4" aria-label="Inspect 3D Enclosure Quarter Cross-Section">
+              <div class="evidence-frame">
+                <img src="assets/wearable_knee_enclosure_assembly_section_views.png" alt="Quarter cross-section CAD render showing internal 502535 LiPo cradle, Rev 2.0 PCB clearance, interlocking lip, and M3 heat-set boss stack">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">3D Enclosure Internal Packaging Quarter Cross-Section</h3>
+                <p class="evidence-metrics">502535 1S 400 mAh LiPo bottom cradle, 2.0 mm under-PCB clearance, 1.20/1.25 mm interlocking seam at Z = 13.4 mm, and 4&times; M3&times;14 SHCS bosses.</p>
+                <span class="evidence-source">03_kicad_wearable_imu_pcb/enclosure/wearable_knee_enclosure_assembly_section_views.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item" data-category="cad">
+            <button type="button" class="evidence-trigger" data-lightbox-index="5" aria-label="Inspect Base Shell ISO Manufacturing Drawing">
+              <div class="evidence-frame">
+                <img src="assets/base_shell_manufacturing_drawing.png" alt="Third-angle ISO manufacturing drawing of the knee-brace base shell with tolerances, strap wing dimensions, and FDM DFM notes">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">Base Shell ISO Manufacturing Drawing &amp; FDM DFM Notes</h3>
+                <p class="evidence-metrics">Support-free FDM (0.184% overhang &lt; 5%, min wall 1.20 mm, 0 defects), 46.0 &times; 28.0 mm M3 insert pitch, watertight 10,076-triangle STL.</p>
+                <span class="evidence-source">03_kicad_wearable_imu_pcb/enclosure/drawings/base_shell_manufacturing_drawing.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item" data-category="cad">
+            <button type="button" class="evidence-trigger" data-lightbox-index="6" aria-label="Inspect Top Lid ISO Manufacturing Drawing">
+              <div class="evidence-frame">
+                <img src="assets/top_lid_manufacturing_drawing.png" alt="Third-angle ISO manufacturing drawing of the knee-brace top lid showing M3 countersinks, tactile button ports, and LED lightpipes">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">Top Lid ISO Manufacturing Drawing &amp; Port Alignment</h3>
+                <p class="evidence-metrics">Upside-down support-free FDM (0.891% overhang, min wall 1.25 mm, 0 defects), aligned SW1/SW2 actuator ports &amp; D2/D3/D4 lightpipes, 13,536-triangle STL.</p>
+                <span class="evidence-source">03_kicad_wearable_imu_pcb/enclosure/drawings/top_lid_manufacturing_drawing.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="biosignal">
+            <button type="button" class="evidence-trigger" data-lightbox-index="7" aria-label="Inspect PhysioNet EEGBCI DSP PSD and DWT Analysis">
+              <div class="evidence-frame">
+                <img src="assets/eeg_dsp_psd_and_dwt.png" alt="Three-panel PhysioNet EEGBCI figure showing 64-channel 60 Hz notch PSD suppression, C3 and C4 contralateral mu-band ERD across 20 subjects, and 4-level db4 DWT sub-band energy">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">PhysioNet EEGBCI DSP Pipeline: 60 Hz Notch, C3/C4 Mu ERD &amp; db4 DWT</h3>
+                <p class="evidence-metrics">60 Hz notch mean suppression 61.98 dB (S001R04), contralateral C3/C4 10–13 Hz mu-band ERD across 20 subjects, 98.7% DWT energy concentrated in sensorimotor sub-bands.</p>
+                <span class="evidence-source">01_biosignal_semg_eeg_decoding/figures/eeg_dsp_psd_and_dwt.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="biosignal">
+            <button type="button" class="evidence-trigger" data-lightbox-index="8" aria-label="Inspect PhysioNet EEGBCI 5-Fold Cross-Subject Decoding Comparison">
+              <div class="evidence-frame">
+                <img src="assets/eeg_cross_subject_comparison.png" alt="PhysioNet EEGBCI 20-subject 5-fold subject-independent GroupKFold accuracy and ROC comparison across five decoders">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">PhysioNet EEGBCI 20-Subject 5-Fold Zero-Leakage Comparison</h3>
+                <p class="evidence-metrics">ShallowConvNet leads at 58.11% &plusmn; 4.48% (OOF AUC 61.39%) over CSP+LogReg (56.67%, AUC 61.29%), DilatedTCN (54.67%), and EEGNet (53.00%).</p>
+                <span class="evidence-source">01_biosignal_semg_eeg_decoding/figures/eeg_cross_subject_comparison.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="biosignal">
+            <button type="button" class="evidence-trigger" data-lightbox-index="9" aria-label="Inspect UCI 481 8-Channel sEMG DSP Envelope and PSD">
+              <div class="evidence-frame">
+                <img src="assets/semg_dsp_envelope_and_psd.png" alt="Three-panel UCI 481 forearm 8-channel sEMG DSP figure showing raw versus filtered trace, RMS envelope, and 50 Hz notched PSD after 200 Hz uniform resampling">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">UCI #481 8-Ch Forearm sEMG Timestamp Forensics, RMS Envelope &amp; PSD</h3>
+                <p class="evidence-metrics">Identified irregular PC polling (961.86 Hz) vs Myo BLE zero-order hold (104.32 Hz); resampled contiguous bouts to 200 Hz with 50 Hz notch and 10–90 Hz Butterworth BP.</p>
+                <span class="evidence-source">01_biosignal_semg_eeg_decoding/figures/semg_dsp_envelope_and_psd.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="biosignal">
+            <button type="button" class="evidence-trigger" data-lightbox-index="10" aria-label="Inspect UCI 481 36-Subject 6-Fold sEMG Gesture Benchmark">
+              <div class="evidence-frame">
+                <img src="assets/semg_cross_subject_comparison.png" alt="UCI 481 36-subject 6-fold cross-subject sEMG accuracy bar comparison and 6-class out-of-fold confusion matrix">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">UCI #481 36-Subject 6-Fold Cross-Subject sEMG Benchmark</h3>
+                <p class="evidence-metrics">Hudgins+DWT Random Forest achieves 83.50% &plusmn; 3.68% (OvR AUC 97.64%) across 6,495 windows; Simple1DCNN (37.8k params) matches closely at 83.30%.</p>
+                <span class="evidence-source">01_biosignal_semg_eeg_decoding/figures/semg_cross_subject_comparison.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="edgeai">
+            <button type="button" class="evidence-trigger" data-lightbox-index="11" aria-label="Inspect Edge AI Memory Footprint and Compute Pareto Frontier">
+              <div class="evidence-frame">
+                <img src="assets/pareto_footprint_vs_accuracy.png" alt="Two-panel Pareto frontier plotting analytical INT8 weight footprint and compute MACs against unseen-subject UCI HAR accuracy and Macro-F1">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">Edge AI Memory Footprint &amp; Compute Pareto Frontier (UCI HAR)</h3>
+                <p class="evidence-metrics">DepthwiseSepTCN PTQ-INT8 reaches 95.89% unseen-subject accuracy (2,947 windows) in 20.26 KB INT8 weights and 713.6K MACs; UltraTiny1DCNN QAT-INT8 hits 93.79% in 6.80 KB.</p>
+                <span class="evidence-source">04_edge_ai_quantization_benchmark/figures/pareto_footprint_vs_accuracy.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="edgeai">
+            <button type="button" class="evidence-trigger" data-lightbox-index="12" aria-label="Inspect FP32 to INT8 Logit Quantization Error and Confusion Matrix">
+              <div class="evidence-frame">
+                <img src="assets/quantization_error_and_cm.png" alt="Two-panel plot showing FP32 versus INT8 logit quantization error distribution and the 6-class confusion matrix for DepthwiseSepTCN PTQ-INT8 on 2947 unseen windows">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">FP32-to-INT8 Logit Quantization Error &amp; Unseen-Subject Confusion Matrix</h3>
+                <p class="evidence-metrics">PyTorch-to-ONNX parity max_abs_err &le; 2.74e-6; standalone C11 INT8 kernel matches ONNX Runtime INT8 on 2,947/2,947 (100.00%) unseen windows (ARM M7 ELF 34.96 KB Flash / 9.19 KB SRAM).</p>
+                <span class="evidence-source">04_edge_ai_quantization_benchmark/figures/quantization_error_and_cm.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="biosignal">
+            <button type="button" class="evidence-trigger" data-lightbox-index="13" aria-label="Inspect UCI 278 Lower-Limb Forensic Audit and Continuous Knee Trajectories">
+              <div class="evidence-frame">
+                <img src="assets/fig1_uci278_audit_and_trajectories.png" alt="Four-panel UCI 278 forensic audit showing 60 Hz notch PSD, 20 inverted electrogoniometers canonicalized, and unseen healthy and knee-pathology continuous knee flexion tracking">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">UCI #278 Forensic Audit &amp; Unseen Continuous Knee-Angle Tracking (22 Subjects)</h3>
+                <p class="evidence-metrics">Caught 2 SHA-256 cross-subject duplicates &amp; 20 inverted electrogoniometers; RF RMSE 21.19&deg; (r = 0.788); Causal DS-TCN (12.13 KB INT8) cuts 0-shot healthy-to-pathology error by -4.50&deg; vs Ridge.</p>
+                <span class="evidence-source">05_sparse_imu_gait_knee_biomechanics/figures/fig1_uci278_audit_and_trajectories.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="biosignal">
+            <button type="button" class="evidence-trigger" data-lightbox-index="14" aria-label="Inspect HuGaDB v2 Sparse IMU Placement, SO3 Misalignment and Yaw Invariance">
+              <div class="evidence-frame">
+                <img src="assets/fig3_hugadb_sparse_imu_and_misalignment.png" alt="Three-panel HuGaDB v2 18-subject ablation comparing 6-IMU vs 2-IMU knee placement, 20 degree SO3 mounting misalignment, and 0 to 180 degree ferromagnetic yaw immunity">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">HuGaDB v2 Sparse Lower-Limb IMU, SO(3) Misalignment &amp; Yaw Invariance (18 Subjects)</h3>
+                <p class="evidence-metrics">2-IMU knee pair retains 97.32% Macro-F1 (-1.05% vs 6-IMU 98.37% for -67% sensors); Hybrid SO(3)-Aug holds 96.92% at 20&deg; tilt; 6-axis magnetometer-free stays 93.82% flat (0.00% drop vs -25.4% 9-axis collapse).</p>
+                <span class="evidence-source">05_sparse_imu_gait_knee_biomechanics/figures/fig3_hugadb_sparse_imu_and_misalignment.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="robotics">
+            <button type="button" class="evidence-trigger" data-lightbox-index="15" aria-label="Inspect MuJoCo 4.2.0 Multi-Body Knee Exoskeleton 3D Keyframes">
+              <div class="evidence-frame">
+                <img src="assets/mujoco_exoskeleton_keyframes.png" alt="Real MuJoCo 4.2.0 3D offscreen rendered 2 by 4 keyframe strip of anthropometric lower limb and wearable knee exoskeleton during squat and gait with telemetry">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">Real MuJoCo 4.2.0 3D Knee Exoskeleton Keyframes (Dual-IMU + AAN Closed-Loop)</h3>
+                <p class="evidence-metrics">1 kHz RK4 dynamics, 500 Hz magnetometer-free Dual-IMU closed-loop (0.22&deg; squat / 0.52&deg; gait SS RMSE), &plusmn;15 N&middot;m safety torque clamp across 56 rollouts; 27/27 pytest passed.</p>
+                <span class="evidence-source">06_mujoco_knee_exoskeleton_control/figures/mujoco_exoskeleton_keyframes.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="robotics">
+            <button type="button" class="evidence-trigger" data-lightbox-index="16" aria-label="Inspect MuJoCo External Stumble Impulse Compliance and pHRI Pareto Frontier">
+              <div class="evidence-frame">
+                <img src="assets/fig3_stumble_compliance_pareto.png" alt="Three-panel MuJoCo stumble compliance analysis showing knee deflection, reactive torque spike, and Compliance-Accuracy Pareto frontier comparing Rigid PD, Fixed Impedance, and AAN Adaptive">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">MuJoCo Stumble Impulse (8 N&middot;m, 80 ms) Compliance &amp; pHRI Safety Pareto</h3>
+                <p class="evidence-metrics">AAN Adaptive Impedance cuts peak reactive stumble torque by -43.2% vs Rigid PD (5.28 vs 9.30 N&middot;m), reduces gait work by 47.0% (19.67 vs 37.14 J), and degrades only +0.09&deg; under &plusmn;5&deg; strap slip.</p>
+                <span class="evidence-source">06_mujoco_knee_exoskeleton_control/figures/fig3_stumble_compliance_pareto.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="robotics">
+            <button type="button" class="evidence-trigger" data-lightbox-index="17" aria-label="Inspect Indoor Ferromagnetic Disturbance 9-Axis Collapse vs 6-Axis ES-EKF">
+              <div class="evidence-frame">
+                <img src="assets/fig1_ferromagnetic_9axis_vs_6axis.png" alt="Three-panel ferromagnetic stress test showing 9-axis Madgwick MARG collapsing to 63 degree peak error near hospital steel while 6-axis ES-EKF maintains 0.62 degree RMSE">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">Indoor Ferromagnetic Stress Test: 9-Axis MARG Collapse vs 6-Axis ES-EKF</h3>
+                <p class="evidence-metrics">Under +45–80 &micro;T hospital steel anomalies, 6-axis SO(3) ES-EKF maintains 0.618&deg; RMSE (exact 0.0000&deg; magnetic delta) while 9-axis Madgwick collapses to 13.73&deg; RMSE (77.17&deg; peak divergence).</p>
+                <span class="evidence-source">07_esekf_magnetometer_free_imu_fusion/figures/fig1_ferromagnetic_9axis_vs_6axis.png</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="evidence-item evidence-item--wide" data-category="robotics">
+            <button type="button" class="evidence-trigger" data-lightbox-index="18" aria-label="Inspect 5-Scenario IMU Sensor Fusion RMSE Heatmap">
+              <div class="evidence-frame">
+                <img src="assets/fig4_benchmark_summary_heatmap.png" alt="Heatmap comparing knee flexion RMSE across 5 clinical stress scenarios for 5 quaternion sensor fusion estimators showing ES-EKF ranks first in every scenario">
+              </div>
+              <figcaption class="evidence-caption">
+                <h3 class="evidence-title">5-Scenario Sensor Fusion Benchmark &amp; ARM Cortex-M4F ES-EKF Verification</h3>
+                <p class="evidence-metrics">ES-EKF ranks #1 across all 5 stress tests (0.62&deg; nominal/magnetic, 0.93&deg; 3–4g shock, 2.74&deg; tilt/wobble, 1.49&deg; +4.17% clock drift); C++17 ARM M4F ELF = 12.3 KB (12,636 B) Flash / 564 B SRAM (16/16 pytest).</p>
+                <span class="evidence-source">07_esekf_magnetometer_free_imu_fusion/figures/fig4_benchmark_summary_heatmap.png</span>
+              </figcaption>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="verification" aria-labelledby="verification-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="verification-heading">Full Technical Verification Matrix</h2>
+            <p class="section-desc">
+              Verbatim audit outputs across automated test suites, static symbol audits, native CAD/SPICE kernels, mechanical tolerance stack-ups, and ARM Cortex-M cross-compilation.
+            </p>
+          </div>
+          <div class="segmented-control" role="tablist" aria-label="Verification table view">
+            <button type="button" class="segmented-tab" role="tab" id="tab-matrix" aria-selected="true" aria-controls="panel-matrix">All Subsystems (10)</button>
+            <button type="button" class="segmented-tab" role="tab" id="tab-rss" aria-selected="false" aria-controls="panel-rss">RSS Stack-Up (6/6)</button>
+            <button type="button" class="segmented-tab" role="tab" id="tab-arm" aria-selected="false" aria-controls="panel-arm">ARM ELF Footprint</button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Full Verification Matrix -->
+        <div class="table-panel" id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix">
+          <div class="table-scroll" tabindex="0">
+            <table class="data-table">
+              <caption class="sr-only">Complete verification matrix across software, firmware, ECAD, SPICE, 3D MCAD, and Edge AI modules</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Engineering Subsystem</th>
+                  <th scope="col">Toolchain &amp; Kernel</th>
+                  <th scope="col">Automated Checks</th>
+                  <th scope="col">Measured Ground-Truth Metrics</th>
+                  <th scope="col">Verification Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    Biosignal EEG &amp; sEMG Decoding
+                    <span class="cell-sub">01_biosignal_semg_eeg_decoding</span>
+                  </th>
+                  <td>Python, PyTorch, MNE, SciPy, PyWavelets</td>
+                  <td class="mono">pytest 14/14 PASSED</td>
+                  <td>
+                    EEGBCI 20-subj 5-fold GroupKFold: <strong>ShallowConvNet 58.11% &plusmn; 4.48%</strong> (OOF AUC 61.39%), 60 Hz notch <strong>61.98 dB</strong>; UCI #481 36-subj 6-fold sEMG: <strong>Hudgins+DWT+RF 83.50% &plusmn; 3.68%</strong> (AUC 97.64%), Simple1DCNN 83.30%.
+                  </td>
+                  <td>
+                    <span class="status-cell status-cell--verified">
+                      <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+                      Bench Verified
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Zero-Heap Embedded C++17 DSP
+                    <span class="cell-sub">02_embedded_cpp17_dsp_imu</span>
+                  </th>
+                  <td>Apple clang 17.0.0 (-std=c++17 -O2 -Werror -fno-exceptions -fno-rtti) &amp; ARM GCC 14.3.1</td>
+                  <td class="mono">ASan/UBSan 7/7 PASS<br>0 heap allocs (hook + nm -u)</td>
+                  <td>
+                    50 Hz notch <strong>96.79 dB</strong>, 65-tap FIR stopband <strong>65.20 dB</strong>, Q15 vs FP32 SNR <strong>80.93 dB</strong>, CRC-16 <strong>1000/1000</strong> corrupt rejected, squat steady RMSE <strong>0.812&deg;</strong> (r = 0.9996), 4th-ord Biquad <strong>302.53 M samples/s</strong>.
+                  </td>
+                  <td>
+                    <span class="status-cell status-cell--verified">
+                      <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+                      Bench &amp; ELF Verified
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Rev 2.0 Wearable Dual-IMU PCB
+                    <span class="cell-sub">03_kicad_wearable_imu_pcb/kicad</span>
+                  </th>
+                  <td>Native KiCad 8.0.9 CLI &amp; pcbnew ZONE_FILLER</td>
+                  <td class="mono">0 ERC err / 0 warn<br>0 DRC / 0 uncon / 0 parity</td>
+                  <td>
+                    54.0 &times; 36.0 &times; 1.6 mm 2L FR-4, 53 electrical parts + 4 M3 holes, 1,603.8 mm&sup2; B.Cu GND plane, Power netclass 0.25 mm clearance, 121 vias (min pitch 0.976 mm), Gerbers/BOM/CPL/STEP exported.
+                  </td>
+                  <td>
+                    <span class="status-cell status-cell--pending">
+                      <span class="status-dot status-dot--pending" aria-hidden="true"></span>
+                      Pending JLCPCB Fab
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Mixed-Signal SPICE Verification
+                    <span class="cell-sub">03_kicad_wearable_imu_pcb/spice</span>
+                  </th>
+                  <td>Native Ngspice 44.2 (libngspice.0.dylib)</td>
+                  <td class="mono">5 SPICE netlists<br>AC + Transient PASS</td>
+                  <td>
+                    AFE RC f<sub>-3dB</sub> = <strong>1589.88 Hz</strong> (220.0 &micro;s step rise); VDDA ferrite peak damped <strong>+7.863 dB @ 149.62 kHz</strong> &rarr; <strong>-0.053 dB</strong> (+R16 = 1 &Omega;) with <strong>-73.41 dB @ 24 MHz</strong>; AP2112K thermal envelope &le; 120–150 mA (T<sub>J</sub> = 98.57 &deg;C @ 120 mA).
+                  </td>
+                  <td>
+                    <span class="status-cell status-cell--verified">
+                      <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+                      Native Kernel Verified
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    3D Knee-Brace Enclosure &amp; Drawings
+                    <span class="cell-sub">03_kicad_wearable_imu_pcb/enclosure</span>
+                  </th>
+                  <td>Build123d / OpenCASCADE B-Rep &amp; FDM DFM</td>
+                  <td class="mono">8-solid 0 interference<br>FDM DFM 0 defects<br>6/6 RSS PASS</td>
+                  <td>
+                    60.0 &times; 42.0 &times; 22.0 mm pod (54.8 mm with 25 mm Velcro wings), 0.0 mm&sup3; overlap, 0 floating parts; Base overhang 0.184% (1.20 mm wall), Lid overhang 0.891% (1.25 mm wall); watertight STLs + ISO DXF/PDF/PNG drawings.
+                  </td>
+                  <td>
+                    <span class="status-cell status-cell--pending">
+                      <span class="status-dot status-dot--pending" aria-hidden="true"></span>
+                      Pending 3D Print
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    STM32G474 Rev 2.0 Firmware Bridge
+                    <span class="cell-sub">03_kicad_wearable_imu_pcb/firmware_stm32g474</span>
+                  </th>
+                  <td>arm-none-eabi-g++ 14.3.1 (Cortex-M4F) &amp; Host HIL</td>
+                  <td class="mono">HIL ASan/UBSan 5/5 PASS<br>0 heap/EH/RTTI (110 syms)</td>
+                  <td>
+                    Bare-metal ELF: <strong>25,400 B Flash</strong> (4.84% of 512 KB), <strong>3,548 B SRAM</strong> (2.71% of 128 KB); HIL 10 s squat: <strong>2,000/2,000</strong> CRC-16 UART packets, <strong>0.514&deg;</strong> knee RMSE, <strong>65.49 dB</strong> ADC DMA 50 Hz rejection.
+                  </td>
+                  <td>
+                    <span class="status-cell status-cell--pending">
+                      <span class="status-dot status-dot--pending" aria-hidden="true"></span>
+                      Pending PCB Bring-Up
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Edge AI Static INT8 Quantization
+                    <span class="cell-sub">04_edge_ai_quantization_benchmark</span>
+                  </th>
+                  <td>PyTorch, ONNX opset 17, ONNX Runtime QDQ, STEdgeAI CLI</td>
+                  <td class="mono">pytest 8/8 PASSED<br>100% PyTorch/ONNX match</td>
+                  <td>
+                    UCI HAR (9 unseen subj, 2,947 windows): <strong>DepthwiseSepTCN PTQ-INT8 95.89%</strong> (-0.07% vs FP32) at <strong>20.26 KB</strong> INT8 weights; standalone C11 INT8 kernel hits <strong>2,947/2,947 (100.00%)</strong> ORT parity &amp; compiles to <strong>35,800 B Flash / 9,408 B SRAM</strong> on ARM Cortex-M7.
+                  </td>
+                  <td>
+                    <span class="status-cell status-cell--pending">
+                      <span class="status-dot status-dot--pending" aria-hidden="true"></span>
+                      ELF Verified; H723 WIP
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Sparse IMU &amp; Continuous Gait Biomechanics
+                    <span class="cell-sub">05_sparse_imu_gait_knee_biomechanics</span>
+                  </th>
+                  <td>Python, PyTorch, SciPy, ONNX INT8 (UCI #278 + HuGaDB v2)</td>
+                  <td class="mono">pytest 17/17 PASSED<br>0.0 exact TCN causality</td>
+                  <td>
+                    UCI #278 (22 subj): RF <strong>21.19&deg; (r = 0.788)</strong>, Causal DS-TCN <strong>12.13 KB INT8</strong> (-4.50&deg; vs Ridge on 0-shot healthy&rarr;pathology); HuGaDB v2 (18 subj): 2-IMU <strong>97.32% Macro-F1</strong>, Hybrid SO(3)-Aug 96.92% @ 20&deg; tilt, 6-axis yaw drop <strong>0.00%</strong>.
+                  </td>
+                  <td>
+                    <span class="status-cell status-cell--verified">
+                      <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+                      Bench Verified
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    MuJoCo 4.2.0 Knee Exoskeleton Control
+                    <span class="cell-sub">06_mujoco_knee_exoskeleton_control</span>
+                  </th>
+                  <td>DeepMind MuJoCo 4.2.0 (1 kHz RK4, native 3D Renderer)</td>
+                  <td class="mono">pytest 27/27 PASSED<br>56 rollouts |&tau;| &le; 15 N&middot;m</td>
+                  <td>
+                    Dual-IMU closed-loop <strong>0.22&deg; squat / 0.52&deg; gait</strong> SS RMSE; AAN Adaptive Impedance cuts stumble impact torque <strong>-43.2%</strong> (5.28 vs 9.30 N&middot;m), saves <strong>47.0%</strong> gait work, and degrades only +0.09&deg; under &plusmn;5&deg; strap slip.
+                  </td>
+                  <td>
+                    <span class="status-cell status-cell--verified">
+                      <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+                      Physics Sim Verified
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    6-Axis SO(3) ES-EKF Sensor Fusion
+                    <span class="cell-sub">07_esekf_magnetometer_free_imu_fusion</span>
+                  </th>
+                  <td>Python + Zero-Heap C++17 &amp; ARM GCC 14.3.1 (Cortex-M4F)</td>
+                  <td class="mono">pytest 16/16 PASSED<br>ASan + ARM 0-heap PASS</td>
+                  <td>
+                    Ranks #1 across all 5 stress tests: <strong>0.618&deg;</strong> nominal &amp; +80 &micro;T magnetic (0.0000&deg; delta vs 13.73&deg; 9-axis), <strong>0.930&deg;</strong> 3–4g shock, <strong>1.492&deg;</strong> +4.17% clock drift; C++17 parity <strong>0.00078&deg;</strong>, ARM M4F ELF <strong>12,636 B Flash / 564 B SRAM</strong>.
+                  </td>
+                  <td>
+                    <span class="status-cell status-cell--verified">
+                      <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+                      Bench &amp; ELF Verified
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Every numerical figure above is copied verbatim from local execution logs and JSON audit reports dated 2026-12-18 to 2026-12-19. No physical STM32H723 timing cells or unfabricated PCB bench measurements are filled in advance.
+          </p>
+        </div>
+
+        <!-- Panel 2: 6/6 RSS Mechanical Tolerance Stack-Up -->
+        <div class="table-panel" id="panel-rss" role="tabpanel" aria-labelledby="tab-rss" hidden>
+          <div class="table-scroll" tabindex="0">
+            <table class="data-table">
+              <caption class="sr-only">Rev 2.0 wearable knee-brace enclosure worst-case and RSS 3-sigma tolerance stack-up audit</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Loop ID</th>
+                  <th scope="col" class="num-col">Nominal (mm)</th>
+                  <th scope="col" class="num-col">WC Min..Max (mm)</th>
+                  <th scope="col" class="num-col">RSS 3&sigma; Min..Max (mm)</th>
+                  <th scope="col" class="num-col">Min Spec (mm)</th>
+                  <th scope="col">WC / RSS</th>
+                  <th scope="col">Engineering Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="mono">L1_LIPO_TO_PCB_THT_CLEARANCE</th>
+                  <td class="num-col">+1.500</td>
+                  <td class="num-col">+1.180 .. +1.820</td>
+                  <td class="num-col">+1.267 .. +1.733</td>
+                  <td class="num-col">+0.50</td>
+                  <td><span class="status-cell status-cell--verified">PASS / PASS</span></td>
+                  <td>J2/J5 THT pins at Y = +15.4 mm sit outside 502535 LiPo footprint (Y = &plusmn;12.5 mm); +2.00 mm nominal direct over-battery margin.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">L2_HEADER_AND_JST_PH_HEADROOM</th>
+                  <td class="num-col">+0.660</td>
+                  <td class="num-col">+0.260 .. +1.060</td>
+                  <td class="num-col">+0.425 .. +0.894</td>
+                  <td class="num-col">+0.20</td>
+                  <td><span class="status-cell status-cell--verified">PASS / PASS</span></td>
+                  <td>Z-axis clearance from tallest populated headers J2/J5 (+8.54 mm) and mated J1 JST-PH (+8.0 mm) to lid roof (Z = 19.8 mm).</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">L3_INTERLOCKING_LIP_RADIAL_FIT</th>
+                  <td class="num-col">+0.150</td>
+                  <td class="num-col">-0.090 .. +0.390</td>
+                  <td class="num-col">-0.020 .. +0.320</td>
+                  <td class="num-col">-0.05</td>
+                  <td><span class="status-cell status-cell--pending">MARGINAL / PASS</span></td>
+                  <td>Passes RSS 3&sigma; (-0.020 &ge; -0.05 mm); apply -0.05 mm XY Horizontal Expansion in slicer if printer exhibits &gt;0.12 mm extrusion bulge.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">L4_M3X14_THREAD_ENGAGEMENT</th>
+                  <td class="num-col">+1.200</td>
+                  <td class="num-col">+0.870 .. +1.530</td>
+                  <td class="num-col">+0.966 .. +1.434</td>
+                  <td class="num-col">+0.50</td>
+                  <td><span class="status-cell status-cell--verified">PASS / PASS</span></td>
+                  <td>ISO 4762 M3&times;14 SHCS bottoming margin inside M3&times;5 brass heat-set insert bore (nominal 4.00 mm engagement).</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">L5_M3_FASTENER_RADIAL_ALIGN</th>
+                  <td class="num-col">+0.125</td>
+                  <td class="num-col">-0.030 .. +0.280</td>
+                  <td class="num-col">+0.027 .. +0.223</td>
+                  <td class="num-col">-0.04</td>
+                  <td><span class="status-cell status-cell--verified">PASS / PASS</span></td>
+                  <td>Radial assembly float of M3 screw shank (2.95 mm) through Rev 2.0 PCB M3 NPTH (3.20 mm) and Lid bore (3.40 mm).</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">L6_USBC_PORT_VERTICAL_ALIGN</th>
+                  <td class="num-col">+0.900</td>
+                  <td class="num-col">+0.500 .. +1.300</td>
+                  <td class="num-col">+0.665 .. +1.135</td>
+                  <td class="num-col">+0.30</td>
+                  <td><span class="status-cell status-cell--verified">PASS / PASS</span></td>
+                  <td>Vertical top clearance between J6 USB-C receptacle shell top (Z = 13.8 mm) and enclosure cutout top (Z = 15.9 mm).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Assumed tolerances: desktop FDM (0.4 mm nozzle, 0.2 mm layer, XY &plusmn;0.12–0.15 mm, Z &plusmn;0.10–0.15 mm), JLCPCB 2-layer FR-4 (1.60 &plusmn; 0.10 mm, NPTH &plusmn;0.05 mm), ISO 4762 M3&times;14 (&plusmn;0.15 mm), and 502535 1S LiPo (5.0 &plusmn; 0.20 mm plus +0.50 mm EOL swelling budget).
+          </p>
+        </div>
+
+        <!-- Panel 3: Bare-Metal ARM Cortex-M4F & M7 ELF Footprint -->
+        <div class="table-panel" id="panel-arm" role="tabpanel" aria-labelledby="tab-arm" hidden>
+          <div class="table-scroll" tabindex="0">
+            <table class="data-table">
+              <caption class="sr-only">Bare-metal ARM GCC 14.3.1 Flash and SRAM footprint across Cortex-M4F and Cortex-M7</caption>
+              <thead>
+                <tr>
+                  <th scope="col">EDSP Module / Bare-Metal Image</th>
+                  <th scope="col" class="num-col">M4F Flash (B)</th>
+                  <th scope="col" class="num-col">M4F SRAM (B)</th>
+                  <th scope="col" class="num-col">M7 Flash (B)</th>
+                  <th scope="col" class="num-col">M7 SRAM (B)</th>
+                  <th scope="col">ARM nm Heap/EH/RTTI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="mono">RingBuffer&lt;float, 256&gt;</th>
+                  <td class="num-col">412</td>
+                  <td class="num-col">1,216</td>
+                  <td class="num-col">408</td>
+                  <td class="num-col">1,216</td>
+                  <td><span class="status-cell status-cell--verified">0 PASS</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">PingPongDmaBuffer&lt;float, 128&gt; (32B Aligned)</th>
+                  <td class="num-col">560</td>
+                  <td class="num-col">1,152</td>
+                  <td class="num-col">548</td>
+                  <td class="num-col">1,152</td>
+                  <td><span class="status-cell status-cell--verified">0 PASS</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">BiquadCascade&lt;1,2&gt; FP32 (Notch + BP4 + LP4)</th>
+                  <td class="num-col">2,904</td>
+                  <td class="num-col">140</td>
+                  <td class="num-col">1,980</td>
+                  <td class="num-col">140</td>
+                  <td><span class="status-cell status-cell--verified">0 PASS</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">BiquadCascadeQ15&lt;2&gt; (DF1 Fixed-Point)</th>
+                  <td class="num-col">2,028</td>
+                  <td class="num-col">40</td>
+                  <td class="num-col">1,852</td>
+                  <td class="num-col">40</td>
+                  <td><span class="status-cell status-cell--verified">0 PASS</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">FirFilter&lt;65&gt; (Mirrored Circular + Design)</th>
+                  <td class="num-col">1,048</td>
+                  <td class="num-col">800</td>
+                  <td class="num-col">816</td>
+                  <td class="num-col">800</td>
+                  <td><span class="status-cell status-cell--verified">0 PASS</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">ImuPacketParser + 58B Framer + CRC-16 LUT</th>
+                  <td class="num-col">1,064</td>
+                  <td class="num-col">80</td>
+                  <td class="num-col">1,064</td>
+                  <td class="num-col">80</td>
+                  <td><span class="status-cell status-cell--verified">0 PASS</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">DualImuKneeEstimator (Comp. + PI Bias)</th>
+                  <td class="num-col">536</td>
+                  <td class="num-col">72</td>
+                  <td class="num-col">536</td>
+                  <td class="num-col">72</td>
+                  <td><span class="status-cell status-cell--verified">0 PASS</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Full Linked EDSP Bare-Metal ELF (All 7 + Startup + libm)</th>
+                  <td class="num-col"><strong>26,464</strong> (5.05%)</td>
+                  <td class="num-col"><strong>4,220</strong> (3.22%)</td>
+                  <td class="num-col"><strong>17,312</strong> (1.65%)</td>
+                  <td class="num-col"><strong>4,220</strong> (1.29%)</td>
+                  <td><span class="status-cell status-cell--verified">0 PASS</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Unified STM32G474 Rev 2.0 Wearable Node ELF</th>
+                  <td class="num-col"><strong>25,400</strong> (4.84%)</td>
+                  <td class="num-col"><strong>3,548</strong> (2.71%)</td>
+                  <td class="num-col">N/A (G474 target)</td>
+                  <td class="num-col">N/A</td>
+                  <td><span class="status-cell status-cell--verified">0 PASS</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">6-Axis SO(3) ES-EKF Dual-IMU ELF (Module 07)</th>
+                  <td class="num-col"><strong>12,636</strong> (2.41%)</td>
+                  <td class="num-col"><strong>564</strong> (0.43%)</td>
+                  <td class="num-col">N/A (G474 target)</td>
+                  <td class="num-col">N/A</td>
+                  <td><span class="status-cell status-cell--verified">0 PASS</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Pure-C11 INT8 DepthwiseSepTCN Kernel ELF (Module 04)</th>
+                  <td class="num-col">N/A (H723 target)</td>
+                  <td class="num-col">N/A</td>
+                  <td class="num-col"><strong>35,800</strong> (3.41%)</td>
+                  <td class="num-col"><strong>9,408</strong> (2.87%)</td>
+                  <td><span class="status-cell status-cell--verified">0 PASS</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Compiled via STMicroelectronics GNU Tools for STM32 <span class="mono">arm-none-eabi-g++ 14.3.1</span> with <span class="mono">-fno-exceptions -fno-rtti -fno-threadsafe-statics --specs=nano.specs --specs=nosys.specs -Wl,--gc-sections</span>. Cortex-M7 (<span class="mono">fpv5-d16</span>) saves 9,152 B Flash over M4F (<span class="mono">fpv4-sp-d16</span>) via hardware FP64 filter design instructions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modules" aria-labelledby="modules-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="modules-heading">Engineering Modules &amp; Research Foundation</h2>
+            <p class="section-desc">
+              Seven self-contained, reproducible repositories engineered directly from wearable rehabilitation hardware constraints and linked to solo-authored SPIE 2026 research.
+            </p>
+          </div>
+        </div>
+
+        <div class="modules-grid">
+          <article class="module-block">
+            <span class="module-path">01_biosignal_semg_eeg_decoding/</span>
+            <h3>Cross-Subject EEG &amp; Forearm sEMG Decoding</h3>
+            <p>
+              Zero-leakage <span class="mono">GroupKFold</span> biosignal DSP and PyTorch decoding benchmark across PhysioNet EEGBCI (20 subjects, 64 channels) and UCI #481 Myo forearm sEMG (36 subjects, 8 channels, 6 gestures).
+            </p>
+            <ul class="module-points">
+              <li>Verified zero-phase Butterworth SOS bandpass, 50/60 Hz IIR notch (61.98 dB EEG suppression), CAR, Hudgins TD features, and db4 DWT sub-bands.</li>
+              <li>Diagnosed UCI Myo timestamp jitter (961.86 Hz PC polling vs 104.32 Hz BLE zero-order hold) and resampled contiguous bouts to 200 Hz.</li>
+              <li>ShallowConvNet 58.11% EEG accuracy; Hudgins+DWT RF 83.50% (97.64% AUC) and Simple1DCNN 83.30% sEMG accuracy; includes turnkey Colab notebook.</li>
+            </ul>
+            <p class="module-status-line module-status-line--verified">
+              <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+              Bench Verified (14/14 pytest, public open-source benchmarks)
+            </p>
+          </article>
+
+          <article class="module-block">
+            <span class="module-path">02_embedded_cpp17_dsp_imu/</span>
+            <h3>Zero-Heap Embedded C++17 DSP &amp; Dual-IMU Kinematics</h3>
+            <p>
+              Header-only bare-metal C++17 DSP and binary telemetry library built for Cortex-M4F/M7 microcontrollers without heap allocation, exceptions, or RTTI.
+            </p>
+            <ul class="module-points">
+              <li>Lock-free SPSC <span class="mono">RingBuffer</span> (acquire/release atomics) and 32-byte D-Cache aligned <span class="mono">PingPongDmaBuffer</span> for circular ADC DMA.</li>
+              <li>DF2T FP32 and DF1 Q15 biquad cascades (96.79 dB 50 Hz notch, 80.93 dB Q15 SNR), 65-tap mirrored FIR (65.20 dB stopband), and CRC-16/CCITT-FALSE 58-byte IMU framer.</li>
+              <li>Dual-IMU complementary knee estimator with PI gyro-bias observer achieves 0.812&deg; steady-state RMSE (r = 0.9996); 0 heap symbols in ARM M4F/M7 ELFs.</li>
+            </ul>
+            <p class="module-status-line module-status-line--verified">
+              <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+              Bench &amp; ARM ELF Verified (7/7 ASan/UBSan, 0 heap allocs)
+            </p>
+          </article>
+
+          <article class="module-block">
+            <span class="module-path">03_kicad_wearable_imu_pcb/</span>
+            <h3>Rev 2.0 KiCad 8 PCB, Ngspice 44.2, 3D CAD &amp; G474 Firmware</h3>
+            <p>
+              Complete 54 &times; 36 mm 2-layer STM32G474CET6 dual-IMU and analog biosignal node co-designed across ECAD, SPICE simulation, parametric 3D enclosure CAD, and bare-metal C++17 firmware.
+            </p>
+            <ul class="module-points">
+              <li>On-board ICM-42688-P (SPI1 + PB0 EXTI0 DRDY), off-board SPI2 IMU port (4&times; 22 &Omega; damping), 1.59 kHz RC AAF into PA0 ADC1, USB-C + ESD, and AN1149 1S LiPo power path.</li>
+              <li>Ngspice 44.2 confirms R16 = 1.0 &Omega; eliminates Rev 1.0 VDDA ferrite peaking (+7.86 dB &rarr; -0.05 dB) while preserving -73.41 dB at 24 MHz.</li>
+              <li>Build123d 60 &times; 42 &times; 22 mm knee-brace housing passes OpenCASCADE 8-solid 0-interference, 0-defect FDM DFM, and 6/6 RSS stack-up audits.</li>
+            </ul>
+            <p class="module-status-line module-status-line--pending">
+              <span class="status-dot status-dot--pending" aria-hidden="true"></span>
+              Native Kernel &amp; HIL Verified; Pending Physical Fabrication &amp; Bring-Up
+            </p>
+          </article>
+
+          <article class="module-block">
+            <span class="module-path">04_edge_ai_quantization_benchmark/</span>
+            <h3>Wearable IMU Edge AI Static INT8 Quantization</h3>
+            <p>
+              Reproducible PyTorch to opset-17 BN-fused ONNX to Static INT8 QDQ (PTQ/QAT) pipeline targeting ARM Cortex-M7 (STM32H723ZG) deployment on 30-subject UCI HAR inertial streams.
+            </p>
+            <ul class="module-points">
+              <li>Train-only per-channel z-score normalization (21 train / 9 unseen test subjects, 2,947 windows) exported to C99 header <span class="mono">norm_stats.h</span>.</li>
+              <li><span class="mono">DepthwiseSepTCN PTQ-INT8</span> reaches 95.89% accuracy (-0.07% vs FP32) at 20.26 KB INT8 weights and 713.6K MACs; <span class="mono">UltraTiny1DCNN QAT-INT8</span> hits 93.79% in 6.80 KB.</li>
+              <li>Includes STEdgeAI Core CLI script, 10 unseen C test vectors, Google Colab notebook, and 550 MHz <span class="mono">DWT-&gt;CYCCNT</span> C benchmark harness.</li>
+            </ul>
+            <p class="module-status-line module-status-line--pending">
+              <span class="status-dot status-dot--pending" aria-hidden="true"></span>
+              Host ONNX &amp; C11 ARM M7 ELF Verified (8/8 pytest); Pending Physical STM32H723 Run
+            </p>
+          </article>
+
+          <article class="module-block">
+            <span class="module-path">05_sparse_imu_gait_knee_biomechanics/</span>
+            <h3>40-Subject Continuous Knee Regression &amp; Sparse IMU Ablation</h3>
+            <p>
+              Forensic zero-leakage gait biomechanics benchmark across real UCI #278 (22 healthy/pathology subjects) and HuGaDB v2 (18 subjects, 6 lower-limb IMUs, 35,429 windows).
+            </p>
+            <ul class="module-points">
+              <li>Uncovered 2 SHA-256 cross-subject duplicates &amp; 20 inverted electrogoniometers in UCI #278; RF achieves 21.19&deg; RMSE (r = 0.788); strictly causal DS-TCN (12.13 KB INT8) beats Ridge by -4.50&deg; on 0-shot healthy-to-pathology shift.</li>
+              <li>2-IMU knee-spanning setup holds 97.32% Macro-F1 (-1.05% vs 6-IMU); Hybrid SO(3)-Aug retains 96.92% at 20&deg; misalignment; magnetometer-free 6-axis holds 0.00% drop across 0–180&deg; yaw.</li>
+            </ul>
+            <p class="module-status-line module-status-line--verified">
+              <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+              Bench Verified (17/17 pytest, 2 real public human datasets + Colab)
+            </p>
+          </article>
+
+          <article class="module-block">
+            <span class="module-path">06_mujoco_knee_exoskeleton_control/</span>
+            <h3>MuJoCo 4.2.0 Knee Exoskeleton AAN Impedance Control</h3>
+            <p>
+              Real DeepMind MuJoCo multi-body lower-limb and wearable QDD knee-exoskeleton physics engine with closed-loop magnetometer-free Dual-IMU state estimation.
+            </p>
+            <ul class="module-points">
+              <li>Evaluated Unassisted, Rigid PD, Fixed Impedance, and Assist-as-Needed (AAN) across squat, Winter gait, and 8 N&middot;m / 80 ms stumble impulses under &plusmn;15 N&middot;m safety saturation.</li>
+              <li>AAN lowers peak stumble interaction torque by 43.2% (5.28 vs 9.30 N&middot;m), cuts gait mechanical work by 47.0%, and degrades only +0.09&deg; across &plusmn;5&deg; strap slippage.</li>
+            </ul>
+            <p class="module-status-line module-status-line--verified">
+              <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+              MuJoCo Physics Verified (27/27 pytest, native 3D offscreen renders)
+            </p>
+          </article>
+
+          <article class="module-block">
+            <span class="module-path">07_esekf_magnetometer_free_imu_fusion/</span>
+            <h3>6-Axis SO(3) ES-EKF Fusion &amp; ARM Cortex-M4F Implementation</h3>
+            <p>
+              Multiplicative 6-state Error-State Extended Kalman Filter with shock-envelope adaptive covariance gating and Seel (2014) hinge-axis calibration benchmarked against 4 standard filters.
+            </p>
+            <ul class="module-points">
+              <li>Ranks #1 across all 5 clinical stress scenarios: 0.618&deg; nominal &amp; +80 &micro;T hospital steel (0.0000&deg; delta vs 13.73&deg; 9-axis), 0.930&deg; 3–4g shocks, 2.736&deg; tilt/wobble, and 1.492&deg; +4.17% clock drift.</li>
+              <li>Zero-heap C++17 port achieves 0.00078&deg; parity (340.6 ns/step) and cross-compiles to 12,636 B Flash / 564 B SRAM on ARM Cortex-M4F with 0 heap/EH/RTTI symbols.</li>
+            </ul>
+            <p class="module-status-line module-status-line--verified">
+              <span class="status-dot status-dot--verified" aria-hidden="true"></span>
+              Bench &amp; ARM M4F ELF Verified (16/16 pytest + ASan/UBSan)
+            </p>
+          </article>
+        </div>
+
+        <aside class="foundation-band" aria-labelledby="spie-foundation-title">
+          <h3 id="spie-foundation-title">Solo-Authored Publication &amp; Wearable Knee-Brace Origin (SPIE ICCVAA 2026)</h3>
+          <p>
+            G. Wang, "Research on vision-sensor-language multimodal model for knee joint risk early warning in squat training," in <em>Proc. ICCVAA 2026 (SPIE)</em>, Jul. 2026. <a class="doi-link" href="https://doi.org/10.1117/12.3117928" target="_blank" rel="noopener noreferrer">https://doi.org/10.1117/12.3117928</a>
+          </p>
+          <p>
+            Motivated by earlier SolidWorks smart knee-brace prototyping (30 user surveys, 5 interviews, 5-participant strap-slippage pilot) and 12-channel dual-IMU squat modeling (1,435 simulated samples plus a 90-sample, 6-participant feasibility evaluation), the four modules above close the full engineering loop from physiological filtering and deterministic C++17 firmware to fabrication-ready PCB/MCAD co-design and INT8 edge deployment.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Guanxiong Wang &middot; Academic Engineering Verification Dossier (2026-12-19)</p>
+      <p>100% offline-safe static build &middot; Zero external CDN fetches &middot; All verification statuses disclosed verbatim</p>
+    </div>
+  </footer>
+
+  <!-- Native <dialog> Lightbox for High-Resolution Figure Inspection -->
+  <dialog class="lightbox-dialog" id="evidence-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <h2 class="lightbox-heading" id="lightbox-title">Evidence inspection</h2>
+      <div class="lightbox-actions">
+        <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Previous figure">Previous</button>
+        <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Next figure">Next</button>
+        <button type="button" class="lightbox-btn" id="lightbox-close" aria-label="Close lightbox">Close</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-footer">
+      <p class="lightbox-desc" id="lightbox-desc"></p>
+      <p class="lightbox-meta" id="lightbox-meta"></p>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

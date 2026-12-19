@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "wearable_local")(type "KiCad")(uri "${KIPRJMOD}/wearable_local.kicad_sym")(options "")(descr "Project-local sensors for Wearable Dual-IMU PCB"))
+)

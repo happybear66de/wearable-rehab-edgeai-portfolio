@@ -1,0 +1,29 @@
+{
+  "compiler": "arm-none-eabi-g++ (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623",
+  "target_mcu": "STM32G474CET6",
+  "architecture": "ARM Cortex-M4F (-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard)",
+  "elf_file": "build/stm32g474_wearable_node.elf",
+  "sections_bytes": {
+    "isr_vector": 128,
+    "text": 24004,
+    "rodata": 1184,
+    "init_array": 4,
+    "data": 80,
+    "bss": 3468
+  },
+  "flash_bytes": 25400,
+  "flash_limit_bytes": 524288,
+  "flash_utilization_pct": 4.8447,
+  "sram_bytes": 3548,
+  "sram_limit_bytes": 131072,
+  "sram_utilization_pct": 2.7069,
+  "total_symbols_audited": 110,
+  "forbidden_heap_eh_rtti_symbols": 0,
+  "verified_isr_symbols": [
+    "Reset_Handler",
+    "EXTI0_IRQHandler",
+    "DMA1_Channel1_IRQHandler",
+    "main"
+  ],
+  "hardware_bringup_status": "ARM_CORTEX_M4F_CROSS_COMPILED_AND_HOST_HIL_VERIFIED_PENDING_PHYSICAL_REV2_PCB"
+}

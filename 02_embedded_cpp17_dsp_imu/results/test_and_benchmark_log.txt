@@ -1,0 +1,136 @@
+=== Environment & Toolchain ===
+Darwin juanjuandeMacBook-Air.local 24.3.0 Darwin Kernel Version 24.3.0: Thu Jan  2 20:31:46 PST 2025; root:xnu-11215.81.4~4/RELEASE_ARM64_T8132 arm64
+CPU: Apple M4
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+Target: arm64-apple-darwin24.3.0
+Thread model: posix
+
+rm -rf build
+clang++ -std=c++17 -O2 -Wall -Wextra -Werror -fno-exceptions -fno-rtti -Iinclude src/realtime_stream_demo.cpp -o build/edsp_stream_demo
+clang++ -std=c++17 -O2 -Wall -Wextra -Werror -fno-exceptions -fno-rtti -Iinclude tests/test_edsp_suite.cpp -o build/test_edsp_suite_opt -pthread
+clang++ -std=c++17 -O1 -g -Wall -Wextra -Werror -fno-exceptions -fno-rtti -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude tests/test_edsp_suite.cpp -o build/test_edsp_suite_asan -pthread
+clang++ -std=c++17 -O2 -Wall -Wextra -Werror -fno-exceptions -fno-rtti -Iinclude -c tests/static_zero_alloc_audit.cpp -o build/static_zero_alloc_audit.o
+
+=== Static Symbol Audit (nm -u build/static_zero_alloc_audit.o) ===
+___divdc3
+___muldc3
+___sincos_stret
+___stack_chk_fail
+___stack_chk_guard
+_atan
+_atan2
+_atan2f
+_bzero
+_cos
+_hypot
+_memcpy
+_sin
+_tan
+[PASS] 0 heap allocator symbols, 0 C++ exception/RTTI symbols in library object.
+
+=== Running ASan + UBSan Suite ===
+================================================================
+ EDSP Embedded C++17 Verification Suite (ASan + UBSan Build)
+================================================================
+
+[TEST 1] Zero Heap Allocation Audit
+  ASan build active        : custom operator new hook deferred to -O2 build (alloc_count = 0, ASan memory audit active)
+
+[TEST 2] SPSC RingBuffer & Ping-Pong DMA Integrity
+  RingBuffer block stream  : 100000 samples, mismatches = 0, overruns = 0
+  RingBuffer overrun test  : 50 excess pushes -> overrun_count = 50
+  RingBuffer 2-thread SPSC : 100000 samples, order_errors = 0, checksum OK
+  PingPongDmaBuffer<128>   : 100096 samples (391 HT + 391 TC), mismatches = 0, alt_errors = 0, overrun_detect = OK
+
+[TEST 3] Frequency Response Sweep (Notch, Butterworth 4th, 65-Tap FIR)
+  50Hz Notch (fs=1kHz, Q=20): 10Hz=-0.000 dB | 25Hz=-0.005 dB | 50Hz=-96.79 dB (atten 96.79 dB) | 100Hz=-0.004 dB | 200Hz=-0.001 dB
+  4th-Order Butter LP (100Hz): 10Hz=+0.000 dB | 50Hz=-0.014 dB | 100Hz=-3.010 dB | 300Hz=-50.16 dB | 400Hz=-78.12 dB
+  4th-Order Butter BP (20-150Hz): 2Hz=-42.29 dB | 20Hz=-3.010 dB | 55Hz=-0.000 dB | 150Hz=-3.010 dB | 350Hz=-25.58 dB | 400Hz=-33.47 dB
+  65-Tap FIR LP (fs=8kHz, fc=700Hz, Blackman-Harris): 200Hz=-0.0001 dB | 300Hz=-0.0048 dB | 700Hz=-6.02 dB | 1100Hz=-65.20 dB (atten 65.20 dB) | 2000Hz=-119.40 dB
+
+[TEST 4] Q15 Fixed-Point vs FP32 Biquad Accuracy
+  2nd-Order Butter LP Q15 vs FP32: r = 1.000000 | RMSE = 0.000026 (0.87 LSB) | MaxErr = 0.000065 | SNR = 80.93 dB
+  4th-Order Butter LP Q15 vs FP32: r = 1.000000 | RMSE = 0.000033 (1.08 LSB) | MaxErr = 0.000075 | SNR = 79.07 dB
+
+[TEST 5] Dual-IMU Binary Framing & CRC-16/CCITT Integrity
+  CRC-16/CCITT("123456789"): 0x29B1 (expected 0x29B1)
+  Valid 12-ch packets      : 1000 / 1000 bit-exact decoded (with 0xAA resync stress)
+  Corrupted packets        : 1000 / 1000 rejected (100.00%), false_accepts = 0
+
+[TEST 6] Dual-IMU Knee Flexion Estimation (0-90 deg Squat)
+  Raw Accel-Only Baseline  : RMSE = 9.819 deg (sigma_a = 0.12 g)
+  Raw Gyro-Only Baseline   : RMSE = 38.262 deg, final drift = 66.25 deg (biases +1.8/-1.5 deg/s)
+  DualImuKneeEstimator     : Full RMSE = 0.909 deg | Steady-State RMSE (t>=3s) = 0.812 deg | MaxErr(ss) = 2.129 deg | Pearson r = 0.999598
+  Converged Gyro Biases    : thigh = +2.022 deg/s (true +1.800) | shank = -1.458 deg/s (true -1.500)
+
+[TEST 7] Real-Time DSP & IMU Microbenchmarks
+  BiquadCascade<2> (4th-ord FP32) :   4.88 ns/sample | 204.84 M samples/sec (500000 iters)
+  BiquadCascadeQ15<2> (4th Q15)   :  13.72 ns/sample |  72.90 M samples/sec (500000 iters)
+  FirFilter<65> (65-tap FP32)     :  78.03 ns/sample |  12.82 M samples/sec (200000 iters)
+  DualImuKneeEstimator::update    :  21.91 ns/frame  |  45.64 M frames/sec  (200000 iters)
+  ImuPacketParser (58B + CRC-16)  : 312.68 ns/packet |   3.20 M packets/sec (100000 iters)
+
+================================================================
+ ALL 7 TEST SUITES PASSED (0 failed assertions)
+================================================================
+
+=== Running -O2 Zero-Alloc & Benchmark Suite ===
+================================================================
+ EDSP Embedded C++17 Verification Suite (-O2, Zero-Alloc Audit)
+================================================================
+
+[TEST 1] Zero Heap Allocation Audit
+  operator new interceptor : ACTIVE (self-check probe = 1 alloc)
+  Runtime DSP/DMA/IMU calls: alloc_count = 0, alloc_bytes = 0
+
+[TEST 2] SPSC RingBuffer & Ping-Pong DMA Integrity
+  RingBuffer block stream  : 100000 samples, mismatches = 0, overruns = 0
+  RingBuffer overrun test  : 50 excess pushes -> overrun_count = 50
+  RingBuffer 2-thread SPSC : 100000 samples, order_errors = 0, checksum OK
+  PingPongDmaBuffer<128>   : 100096 samples (391 HT + 391 TC), mismatches = 0, alt_errors = 0, overrun_detect = OK
+
+[TEST 3] Frequency Response Sweep (Notch, Butterworth 4th, 65-Tap FIR)
+  50Hz Notch (fs=1kHz, Q=20): 10Hz=-0.000 dB | 25Hz=-0.005 dB | 50Hz=-96.79 dB (atten 96.79 dB) | 100Hz=-0.004 dB | 200Hz=-0.001 dB
+  4th-Order Butter LP (100Hz): 10Hz=+0.000 dB | 50Hz=-0.014 dB | 100Hz=-3.010 dB | 300Hz=-50.16 dB | 400Hz=-78.12 dB
+  4th-Order Butter BP (20-150Hz): 2Hz=-42.29 dB | 20Hz=-3.010 dB | 55Hz=-0.000 dB | 150Hz=-3.010 dB | 350Hz=-25.58 dB | 400Hz=-33.47 dB
+  65-Tap FIR LP (fs=8kHz, fc=700Hz, Blackman-Harris): 200Hz=-0.0001 dB | 300Hz=-0.0048 dB | 700Hz=-6.02 dB | 1100Hz=-65.20 dB (atten 65.20 dB) | 2000Hz=-119.40 dB
+
+[TEST 4] Q15 Fixed-Point vs FP32 Biquad Accuracy
+  2nd-Order Butter LP Q15 vs FP32: r = 1.000000 | RMSE = 0.000026 (0.87 LSB) | MaxErr = 0.000065 | SNR = 80.93 dB
+  4th-Order Butter LP Q15 vs FP32: r = 1.000000 | RMSE = 0.000033 (1.08 LSB) | MaxErr = 0.000075 | SNR = 79.07 dB
+
+[TEST 5] Dual-IMU Binary Framing & CRC-16/CCITT Integrity
+  CRC-16/CCITT("123456789"): 0x29B1 (expected 0x29B1)
+  Valid 12-ch packets      : 1000 / 1000 bit-exact decoded (with 0xAA resync stress)
+  Corrupted packets        : 1000 / 1000 rejected (100.00%), false_accepts = 0
+
+[TEST 6] Dual-IMU Knee Flexion Estimation (0-90 deg Squat)
+  Raw Accel-Only Baseline  : RMSE = 9.819 deg (sigma_a = 0.12 g)
+  Raw Gyro-Only Baseline   : RMSE = 38.262 deg, final drift = 66.25 deg (biases +1.8/-1.5 deg/s)
+  DualImuKneeEstimator     : Full RMSE = 0.909 deg | Steady-State RMSE (t>=3s) = 0.812 deg | MaxErr(ss) = 2.129 deg | Pearson r = 0.999598
+  Converged Gyro Biases    : thigh = +2.022 deg/s (true +1.800) | shank = -1.458 deg/s (true -1.500)
+
+[TEST 7] Real-Time DSP & IMU Microbenchmarks
+  BiquadCascade<2> (4th-ord FP32) :   3.31 ns/sample | 302.53 M samples/sec (5000000 iters)
+  BiquadCascadeQ15<2> (4th Q15)   :   4.60 ns/sample | 217.47 M samples/sec (5000000 iters)
+  FirFilter<65> (65-tap FP32)     :  10.82 ns/sample |  92.40 M samples/sec (2000000 iters)
+  DualImuKneeEstimator::update    :   5.72 ns/frame  | 174.95 M frames/sec  (2000000 iters)
+  ImuPacketParser (58B + CRC-16)  : 191.20 ns/packet |   5.23 M packets/sec (500000 iters)
+
+================================================================
+ ALL 7 TEST SUITES PASSED (0 failed assertions)
+================================================================
+
+=== Running Real-Time Stream Demo ===
+=== EDSP Real-Time Stream Demo Summary ===
+Biosignal Pipeline : PingPongDmaBuffer<128> -> 50Hz Notch -> 4th-Order Butterworth BP (20-150 Hz)
+  Samples Processed: 10112 (HT ISRs: 40, TC ISRs: 39, Overruns: 0)
+  50 Hz Rejection  : 64.22 dB (steady-state DFT ratio)
+  DSP Throughput   : 6.27 ns/sample (159.55 M samples/sec)
+
+Dual-IMU Pipeline  : 58B Framed UART + CRC-16 -> DualImuKneeEstimator
+  Packets Sent     : 2023 | Valid: 2003 | Corrupted Injected: 20 | CRC Rejected: 20
+  Knee Angle RMSE  : 0.816 deg (0-90 deg squat, t >= 2s)
+  Est. Gyro Biases : thigh=1.319 deg/s (true +1.500), shank=-1.161 deg/s (true -1.200)
+  Frame Throughput : 241.15 ns/frame (4.15 M frames/sec)
+  CSV Exported To  : results/stream_demo_output.csv

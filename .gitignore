@@ -1,0 +1,38 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# C/C++ & ARM build binaries (tracked JSON/TXT footprint reports stay in results/)
+**/build/
+*.o
+*.elf
+*.map
+*.dSYM/
+
+# KiCad local backups & lock files
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.lck
+fp-info-cache
+
+# Large raw datasets (re-downloaded automatically by scripts)
+01_biosignal_semg_eeg_decoding/data/
+04_edge_ai_quantization_benchmark/data/
+05_sparse_imu_gait_knee_biomechanics/data/
+
+# Private local study / interview notes & staging helper (kept on local disk, excluded from public GitHub)
+CV_诚实更新指南与边界红线.md
+仓库中文导览_本地自用.md
+*/INTERVIEW_WALKTHROUGH.md
+prepare_github_staging.sh

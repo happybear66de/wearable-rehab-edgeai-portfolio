@@ -1,0 +1,21 @@
+========================================================================
+ STM32G474CET6 (ARM Cortex-M4F) Rev 2.0 Wearable Firmware ELF Audit
+========================================================================
+Compiler          : arm-none-eabi-g++ (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623
+Target MCU        : STM32G474CET6 (LQFP-48, 512 KB Flash, 128 KB SRAM)
+ELF Image         : build/stm32g474_wearable_node.elf
+Flash Footprint   : 25400 bytes (24.80 KB, 4.84% of 512 KB)
+  .isr_vector     : 128 B
+  .text           : 24004 B
+  .rodata         : 1184 B
+  .init_array     : 4 B
+  .data (LMA)     : 80 B
+SRAM Footprint    : 3548 bytes (3.46 KB, 2.71% of 128 KB)
+  .data           : 80 B
+  .bss            : 3468 B
+Symbol Audit      : 110 symbols inspected -> 0 heap/exception/RTTI symbols (PASS)
+ISR Handlers      : Reset_Handler, EXTI0_IRQHandler (PB0), DMA1_Channel1_IRQHandler (PA0) PRESENT
+
+Verbatim arm-none-eabi-size (Berkeley):
+text	   data	    bss	    dec	    hex	filename
+  25320	     80	   3468	  28868	   70c4	03_kicad_wearable_imu_pcb/firmware_stm32g474/build/stm32g474_wearable_node.elf

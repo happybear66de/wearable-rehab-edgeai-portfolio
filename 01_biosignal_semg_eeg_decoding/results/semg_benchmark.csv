@@ -1,0 +1,6 @@
+model,trainable_params,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,roc_auc_ovr_mean,roc_auc_ovr_std,oof_accuracy,oof_macro_f1
+Hudgins+DWT + RF,N/A,0.835,0.0368,0.8348,0.0388,0.9764,0.0101,0.8353,0.8357
+Hudgins+DWT + RBF-SVM,N/A,0.8239,0.037,0.8238,0.0382,0.9706,0.0142,0.8243,0.8247
+Simple1DCNN,37830,0.833,0.0447,0.8329,0.0449,0.9723,0.0123,0.8331,0.833
+DilatedTCN,165894,0.8134,0.039,0.8134,0.0391,0.9645,0.0143,0.8135,0.8135
+CNNBiGRU,137670,0.8134,0.034,0.8133,0.0343,0.9602,0.019,0.8135,0.8135

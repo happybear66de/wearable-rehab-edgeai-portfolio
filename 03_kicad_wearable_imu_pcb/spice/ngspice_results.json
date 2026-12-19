@@ -1,0 +1,36 @@
+{
+  "simulator": "Ngspice 44.2 (KiCad 8.0.9 bundled libngspice.0.dylib)",
+  "simulations": {
+    "afe_rc_filter": {
+      "components": "R15=1kOhm (C21190), C17=100nF (C14663, ESR=50mOhm), R_adc=1MOhm",
+      "f_3db_hz": 1589.88,
+      "peaking_db": -0.0087,
+      "gain_500hz_db": -0.417,
+      "gain_10khz_db": -16.073,
+      "gain_50khz_db": -29.947,
+      "step_rise_10_90_us": 220.0
+    },
+    "vdda_ferrite_filter": {
+      "rev1_undamped_peak_db": 7.863,
+      "rev1_undamped_peak_khz": 149.62,
+      "rev2_damped_r16_1ohm_peak_db": -0.053,
+      "rev1_gain_10mhz_db": -65.07,
+      "rev2_gain_10mhz_db": -65.07,
+      "rev2_gain_24mhz_hse_db": -73.41,
+      "loadstep_20mA_rev1_pp_mv": 32.7,
+      "loadstep_20mA_rev2_pp_mv": 29.58,
+      "loadstep_20mA_rev1_droop_mv": 19.84,
+      "loadstep_20mA_rev2_droop_mv": 28.29
+    },
+    "ldo_ap2112k_120mA": {
+      "psrr_1khz_db": 63.79,
+      "psrr_100khz_db": 33.71,
+      "psrr_1mhz_db": 39.14,
+      "vout_ripple_mvpp_for_100mvpp_vin_1khz": 0.065,
+      "vout_ripple_mvpp_for_100mvpp_vin_100khz": 2.063,
+      "thermal_120mA_5v25_tj_c": 98.57,
+      "thermal_250mA_5v25_tj_c": 161.95,
+      "thermal_limit_note": "GemCAD physics sizer: SOT-23-5 RthJA=250C/W, Ta=40C -> safe continuous USB-powered load <=120-150mA (Tj=98.6C @120mA vs 162.0C violation @250mA)."
+    }
+  }
+}

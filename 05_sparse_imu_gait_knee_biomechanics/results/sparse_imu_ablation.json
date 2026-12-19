@@ -1,0 +1,1331 @@
+{
+  "dataset": "HuGaDB v2 (18 subjects, 363 valid files, 8 active locomotion/transition classes)",
+  "protocol": {
+    "cv": "6-fold subject-independent GroupKFold (15 train -> 3 unseen test subjects/fold)",
+    "window_samples": 48,
+    "window_duration_s": 0.816,
+    "stride_samples": 24,
+    "n_total_windows": 35429,
+    "class_window_counts": {
+      "Walking": 11679,
+      "Running": 2646,
+      "Stairs Up": 4982,
+      "Stairs Down": 4306,
+      "Sitting": 2950,
+      "Sitting Down": 355,
+      "Standing Up": 438,
+      "Standing": 8073
+    },
+    "seed": 42,
+    "total_elapsed_s": 1014.7
+  },
+  "placement_ablation": {
+    "6_IMU_Bilateral_Full": {
+      "label": "6 IMUs: Bilateral Foot+Shank+Thigh (36 ch)",
+      "imu_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "n_imus": 6,
+      "use_emg": false,
+      "n_raw_channels": 36,
+      "n_features": 891,
+      "accuracy_mean": 0.9839,
+      "accuracy_std": 0.0102,
+      "macro_f1_mean": 0.9837,
+      "macro_f1_std": 0.0097,
+      "oof_accuracy": 0.984,
+      "oof_macro_f1": 0.9838,
+      "per_class_oof_f1": {
+        "Walking": 0.9843,
+        "Running": 0.9821,
+        "Stairs Up": 0.9664,
+        "Stairs Down": 0.9708,
+        "Sitting": 0.999,
+        "Sitting Down": 0.9901,
+        "Standing Up": 0.9816,
+        "Standing": 0.9965
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "test_subjects": [
+            "S02",
+            "S06",
+            "S11"
+          ],
+          "accuracy": 0.9852,
+          "macro_f1": 0.9888
+        },
+        {
+          "fold": 1,
+          "test_subjects": [
+            "S01",
+            "S09",
+            "S12"
+          ],
+          "accuracy": 0.9931,
+          "macro_f1": 0.9917
+        },
+        {
+          "fold": 2,
+          "test_subjects": [
+            "S04",
+            "S07",
+            "S10"
+          ],
+          "accuracy": 0.9888,
+          "macro_f1": 0.9835
+        },
+        {
+          "fold": 3,
+          "test_subjects": [
+            "S05",
+            "S17",
+            "S18"
+          ],
+          "accuracy": 0.9807,
+          "macro_f1": 0.9759
+        },
+        {
+          "fold": 4,
+          "test_subjects": [
+            "S03",
+            "S08",
+            "S13"
+          ],
+          "accuracy": 0.9631,
+          "macro_f1": 0.9669
+        },
+        {
+          "fold": 5,
+          "test_subjects": [
+            "S14",
+            "S15",
+            "S16"
+          ],
+          "accuracy": 0.9927,
+          "macro_f1": 0.9954
+        }
+      ],
+      "elapsed_s": 109.6
+    },
+    "3_IMU_Unilateral_RightLeg": {
+      "label": "3 IMUs: Right Foot+Shank+Thigh (18 ch)",
+      "imu_indices": [
+        0,
+        1,
+        2
+      ],
+      "n_imus": 3,
+      "use_emg": false,
+      "n_raw_channels": 18,
+      "n_features": 405,
+      "accuracy_mean": 0.9779,
+      "accuracy_std": 0.0103,
+      "macro_f1_mean": 0.9773,
+      "macro_f1_std": 0.0118,
+      "oof_accuracy": 0.9779,
+      "oof_macro_f1": 0.9773,
+      "per_class_oof_f1": {
+        "Walking": 0.9801,
+        "Running": 0.9809,
+        "Stairs Up": 0.9523,
+        "Stairs Down": 0.9566,
+        "Sitting": 0.9978,
+        "Sitting Down": 0.9802,
+        "Standing Up": 0.977,
+        "Standing": 0.9936
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "test_subjects": [
+            "S02",
+            "S06",
+            "S11"
+          ],
+          "accuracy": 0.9804,
+          "macro_f1": 0.985
+        },
+        {
+          "fold": 1,
+          "test_subjects": [
+            "S01",
+            "S09",
+            "S12"
+          ],
+          "accuracy": 0.9859,
+          "macro_f1": 0.9844
+        },
+        {
+          "fold": 2,
+          "test_subjects": [
+            "S04",
+            "S07",
+            "S10"
+          ],
+          "accuracy": 0.985,
+          "macro_f1": 0.9789
+        },
+        {
+          "fold": 3,
+          "test_subjects": [
+            "S05",
+            "S17",
+            "S18"
+          ],
+          "accuracy": 0.9685,
+          "macro_f1": 0.9604
+        },
+        {
+          "fold": 4,
+          "test_subjects": [
+            "S03",
+            "S08",
+            "S13"
+          ],
+          "accuracy": 0.9598,
+          "macro_f1": 0.9629
+        },
+        {
+          "fold": 5,
+          "test_subjects": [
+            "S14",
+            "S15",
+            "S16"
+          ],
+          "accuracy": 0.9879,
+          "macro_f1": 0.9922
+        }
+      ],
+      "elapsed_s": 65.89
+    },
+    "2_IMU_Knee_Thigh_Shank": {
+      "label": "2 IMUs: Right Thigh+Shank Knee-Spanning (12 ch)",
+      "imu_indices": [
+        1,
+        2
+      ],
+      "n_imus": 2,
+      "use_emg": false,
+      "n_raw_channels": 12,
+      "n_features": 261,
+      "accuracy_mean": 0.9729,
+      "accuracy_std": 0.0117,
+      "macro_f1_mean": 0.9732,
+      "macro_f1_std": 0.0133,
+      "oof_accuracy": 0.9728,
+      "oof_macro_f1": 0.9732,
+      "per_class_oof_f1": {
+        "Walking": 0.9739,
+        "Running": 0.9797,
+        "Stairs Up": 0.9457,
+        "Stairs Down": 0.9394,
+        "Sitting": 0.9983,
+        "Sitting Down": 0.9802,
+        "Standing Up": 0.9748,
+        "Standing": 0.9936
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "test_subjects": [
+            "S02",
+            "S06",
+            "S11"
+          ],
+          "accuracy": 0.9782,
+          "macro_f1": 0.9814
+        },
+        {
+          "fold": 1,
+          "test_subjects": [
+            "S01",
+            "S09",
+            "S12"
+          ],
+          "accuracy": 0.9825,
+          "macro_f1": 0.9831
+        },
+        {
+          "fold": 2,
+          "test_subjects": [
+            "S04",
+            "S07",
+            "S10"
+          ],
+          "accuracy": 0.9784,
+          "macro_f1": 0.9732
+        },
+        {
+          "fold": 3,
+          "test_subjects": [
+            "S05",
+            "S17",
+            "S18"
+          ],
+          "accuracy": 0.9574,
+          "macro_f1": 0.9516
+        },
+        {
+          "fold": 4,
+          "test_subjects": [
+            "S03",
+            "S08",
+            "S13"
+          ],
+          "accuracy": 0.956,
+          "macro_f1": 0.9604
+        },
+        {
+          "fold": 5,
+          "test_subjects": [
+            "S14",
+            "S15",
+            "S16"
+          ],
+          "accuracy": 0.9851,
+          "macro_f1": 0.9896
+        }
+      ],
+      "elapsed_s": 51.23
+    },
+    "2_IMU_Plus_2_EMG": {
+      "label": "2 IMUs (RT+RS) + 2 Quad EMG (14 ch)",
+      "imu_indices": [
+        1,
+        2
+      ],
+      "n_imus": 2,
+      "use_emg": true,
+      "n_raw_channels": 14,
+      "n_features": 279,
+      "accuracy_mean": 0.9719,
+      "accuracy_std": 0.0124,
+      "macro_f1_mean": 0.9727,
+      "macro_f1_std": 0.0136,
+      "oof_accuracy": 0.9718,
+      "oof_macro_f1": 0.9726,
+      "per_class_oof_f1": {
+        "Walking": 0.9733,
+        "Running": 0.9782,
+        "Stairs Up": 0.9431,
+        "Stairs Down": 0.9362,
+        "Sitting": 0.9985,
+        "Sitting Down": 0.983,
+        "Standing Up": 0.9748,
+        "Standing": 0.9936
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "test_subjects": [
+            "S02",
+            "S06",
+            "S11"
+          ],
+          "accuracy": 0.9778,
+          "macro_f1": 0.982
+        },
+        {
+          "fold": 1,
+          "test_subjects": [
+            "S01",
+            "S09",
+            "S12"
+          ],
+          "accuracy": 0.9825,
+          "macro_f1": 0.9825
+        },
+        {
+          "fold": 2,
+          "test_subjects": [
+            "S04",
+            "S07",
+            "S10"
+          ],
+          "accuracy": 0.9779,
+          "macro_f1": 0.9729
+        },
+        {
+          "fold": 3,
+          "test_subjects": [
+            "S05",
+            "S17",
+            "S18"
+          ],
+          "accuracy": 0.9529,
+          "macro_f1": 0.9497
+        },
+        {
+          "fold": 4,
+          "test_subjects": [
+            "S03",
+            "S08",
+            "S13"
+          ],
+          "accuracy": 0.9567,
+          "macro_f1": 0.9607
+        },
+        {
+          "fold": 5,
+          "test_subjects": [
+            "S14",
+            "S15",
+            "S16"
+          ],
+          "accuracy": 0.9838,
+          "macro_f1": 0.9887
+        }
+      ],
+      "elapsed_s": 47.65
+    },
+    "1_IMU_Shank_Only": {
+      "label": "1 IMU: Right Shank/Shin Only (6 ch)",
+      "imu_indices": [
+        1
+      ],
+      "n_imus": 1,
+      "use_emg": false,
+      "n_raw_channels": 6,
+      "n_features": 126,
+      "accuracy_mean": 0.9298,
+      "accuracy_std": 0.0257,
+      "macro_f1_mean": 0.8782,
+      "macro_f1_std": 0.0423,
+      "oof_accuracy": 0.929,
+      "oof_macro_f1": 0.8794,
+      "per_class_oof_f1": {
+        "Walking": 0.969,
+        "Running": 0.9513,
+        "Stairs Up": 0.9413,
+        "Stairs Down": 0.9007,
+        "Sitting": 0.7977,
+        "Sitting Down": 0.7903,
+        "Standing Up": 0.7547,
+        "Standing": 0.9306
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "test_subjects": [
+            "S02",
+            "S06",
+            "S11"
+          ],
+          "accuracy": 0.9548,
+          "macro_f1": 0.8909
+        },
+        {
+          "fold": 1,
+          "test_subjects": [
+            "S01",
+            "S09",
+            "S12"
+          ],
+          "accuracy": 0.9505,
+          "macro_f1": 0.9212
+        },
+        {
+          "fold": 2,
+          "test_subjects": [
+            "S04",
+            "S07",
+            "S10"
+          ],
+          "accuracy": 0.8992,
+          "macro_f1": 0.8077
+        },
+        {
+          "fold": 3,
+          "test_subjects": [
+            "S05",
+            "S17",
+            "S18"
+          ],
+          "accuracy": 0.8933,
+          "macro_f1": 0.8371
+        },
+        {
+          "fold": 4,
+          "test_subjects": [
+            "S03",
+            "S08",
+            "S13"
+          ],
+          "accuracy": 0.9259,
+          "macro_f1": 0.8907
+        },
+        {
+          "fold": 5,
+          "test_subjects": [
+            "S14",
+            "S15",
+            "S16"
+          ],
+          "accuracy": 0.955,
+          "macro_f1": 0.9219
+        }
+      ],
+      "elapsed_s": 35.43
+    },
+    "1_IMU_Thigh_Only": {
+      "label": "1 IMU: Right Thigh Only (6 ch)",
+      "imu_indices": [
+        2
+      ],
+      "n_imus": 1,
+      "use_emg": false,
+      "n_raw_channels": 6,
+      "n_features": 126,
+      "accuracy_mean": 0.9656,
+      "accuracy_std": 0.0073,
+      "macro_f1_mean": 0.9669,
+      "macro_f1_std": 0.0087,
+      "oof_accuracy": 0.9657,
+      "oof_macro_f1": 0.9677,
+      "per_class_oof_f1": {
+        "Walking": 0.965,
+        "Running": 0.976,
+        "Stairs Up": 0.9292,
+        "Stairs Down": 0.9253,
+        "Sitting": 0.9985,
+        "Sitting Down": 0.9788,
+        "Standing Up": 0.9748,
+        "Standing": 0.9939
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "test_subjects": [
+            "S02",
+            "S06",
+            "S11"
+          ],
+          "accuracy": 0.9628,
+          "macro_f1": 0.9668
+        },
+        {
+          "fold": 1,
+          "test_subjects": [
+            "S01",
+            "S09",
+            "S12"
+          ],
+          "accuracy": 0.9733,
+          "macro_f1": 0.9763
+        },
+        {
+          "fold": 2,
+          "test_subjects": [
+            "S04",
+            "S07",
+            "S10"
+          ],
+          "accuracy": 0.9696,
+          "macro_f1": 0.9632
+        },
+        {
+          "fold": 3,
+          "test_subjects": [
+            "S05",
+            "S17",
+            "S18"
+          ],
+          "accuracy": 0.9648,
+          "macro_f1": 0.9576
+        },
+        {
+          "fold": 4,
+          "test_subjects": [
+            "S03",
+            "S08",
+            "S13"
+          ],
+          "accuracy": 0.9514,
+          "macro_f1": 0.9573
+        },
+        {
+          "fold": 5,
+          "test_subjects": [
+            "S14",
+            "S15",
+            "S16"
+          ],
+          "accuracy": 0.9717,
+          "macro_f1": 0.9802
+        }
+      ],
+      "elapsed_s": 32.42
+    },
+    "1_IMU_Foot_Only": {
+      "label": "1 IMU: Right Foot Only (6 ch)",
+      "imu_indices": [
+        0
+      ],
+      "n_imus": 1,
+      "use_emg": false,
+      "n_raw_channels": 6,
+      "n_features": 126,
+      "accuracy_mean": 0.8816,
+      "accuracy_std": 0.0259,
+      "macro_f1_mean": 0.7866,
+      "macro_f1_std": 0.0401,
+      "oof_accuracy": 0.8809,
+      "oof_macro_f1": 0.7918,
+      "per_class_oof_f1": {
+        "Walking": 0.9656,
+        "Running": 0.9854,
+        "Stairs Up": 0.8932,
+        "Stairs Down": 0.9,
+        "Sitting": 0.5281,
+        "Sitting Down": 0.6164,
+        "Standing Up": 0.5954,
+        "Standing": 0.8505
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "test_subjects": [
+            "S02",
+            "S06",
+            "S11"
+          ],
+          "accuracy": 0.89,
+          "macro_f1": 0.7449
+        },
+        {
+          "fold": 1,
+          "test_subjects": [
+            "S01",
+            "S09",
+            "S12"
+          ],
+          "accuracy": 0.864,
+          "macro_f1": 0.7708
+        },
+        {
+          "fold": 2,
+          "test_subjects": [
+            "S04",
+            "S07",
+            "S10"
+          ],
+          "accuracy": 0.902,
+          "macro_f1": 0.7915
+        },
+        {
+          "fold": 3,
+          "test_subjects": [
+            "S05",
+            "S17",
+            "S18"
+          ],
+          "accuracy": 0.8391,
+          "macro_f1": 0.7548
+        },
+        {
+          "fold": 4,
+          "test_subjects": [
+            "S03",
+            "S08",
+            "S13"
+          ],
+          "accuracy": 0.8757,
+          "macro_f1": 0.7894
+        },
+        {
+          "fold": 5,
+          "test_subjects": [
+            "S14",
+            "S15",
+            "S16"
+          ],
+          "accuracy": 0.9187,
+          "macro_f1": 0.868
+        }
+      ],
+      "elapsed_s": 34.77
+    }
+  },
+  "confusion_matrices": {
+    "6_IMU_Bilateral_Full": {
+      "labels": [
+        "Walking",
+        "Running",
+        "Stairs Up",
+        "Stairs Down",
+        "Sitting",
+        "Sitting Down",
+        "Standing Up",
+        "Standing"
+      ],
+      "matrix": [
+        [
+          11504,
+          11,
+          93,
+          56,
+          0,
+          0,
+          0,
+          15
+        ],
+        [
+          16,
+          2628,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          83,
+          54,
+          4832,
+          10,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          73,
+          13,
+          91,
+          4127,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2949,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          349,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          427,
+          7
+        ],
+        [
+          18,
+          0,
+          1,
+          2,
+          0,
+          0,
+          5,
+          8047
+        ]
+      ]
+    },
+    "2_IMU_Knee_Thigh_Shank": {
+      "labels": [
+        "Walking",
+        "Running",
+        "Stairs Up",
+        "Stairs Down",
+        "Sitting",
+        "Sitting Down",
+        "Standing Up",
+        "Standing"
+      ],
+      "matrix": [
+        [
+          11367,
+          11,
+          173,
+          106,
+          0,
+          0,
+          1,
+          21
+        ],
+        [
+          17,
+          2627,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          92,
+          50,
+          4708,
+          106,
+          0,
+          0,
+          2,
+          24
+        ],
+        [
+          167,
+          29,
+          93,
+          4006,
+          0,
+          1,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          2947,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          2,
+          346,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          425,
+          8
+        ],
+        [
+          22,
+          0,
+          0,
+          1,
+          0,
+          4,
+          6,
+          8040
+        ]
+      ]
+    },
+    "1_IMU_Shank_Only": {
+      "labels": [
+        "Walking",
+        "Running",
+        "Stairs Up",
+        "Stairs Down",
+        "Sitting",
+        "Sitting Down",
+        "Standing Up",
+        "Standing"
+      ],
+      "matrix": [
+        [
+          11327,
+          13,
+          180,
+          135,
+          0,
+          8,
+          4,
+          12
+        ],
+        [
+          21,
+          2607,
+          1,
+          15,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          79,
+          41,
+          4702,
+          134,
+          0,
+          10,
+          8,
+          8
+        ],
+        [
+          241,
+          174,
+          116,
+          3764,
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          4,
+          1,
+          2165,
+          10,
+          36,
+          724
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          12,
+          292,
+          40,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          31,
+          28,
+          343,
+          36
+        ],
+        [
+          21,
+          0,
+          4,
+          2,
+          270,
+          25,
+          39,
+          7712
+        ]
+      ]
+    }
+  },
+  "so3_misalignment_2imu_rt_rs": {
+    "imu_indices": [
+      1,
+      2
+    ],
+    "angles_deg": [
+      0.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0
+    ],
+    "empirical_max_abs_invariance_error_at_20deg": 0.0009765625,
+    "strategies": {
+      "Raw_3Axis_Baseline": [
+        {
+          "angle_deg": 0.0,
+          "oof_accuracy": 0.9703,
+          "oof_macro_f1": 0.972,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 5.0,
+          "oof_accuracy": 0.9634,
+          "oof_macro_f1": 0.9669,
+          "delta_macro_f1_vs_0deg": -0.0051
+        },
+        {
+          "angle_deg": 10.0,
+          "oof_accuracy": 0.9635,
+          "oof_macro_f1": 0.9667,
+          "delta_macro_f1_vs_0deg": -0.0053
+        },
+        {
+          "angle_deg": 15.0,
+          "oof_accuracy": 0.9292,
+          "oof_macro_f1": 0.9409,
+          "delta_macro_f1_vs_0deg": -0.0311
+        },
+        {
+          "angle_deg": 20.0,
+          "oof_accuracy": 0.9024,
+          "oof_macro_f1": 0.9189,
+          "delta_macro_f1_vs_0deg": -0.0531
+        }
+      ],
+      "Raw_3Axis_SO3_Aug": [
+        {
+          "angle_deg": 0.0,
+          "oof_accuracy": 0.9729,
+          "oof_macro_f1": 0.9741,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 5.0,
+          "oof_accuracy": 0.9704,
+          "oof_macro_f1": 0.9726,
+          "delta_macro_f1_vs_0deg": -0.0015
+        },
+        {
+          "angle_deg": 10.0,
+          "oof_accuracy": 0.9703,
+          "oof_macro_f1": 0.972,
+          "delta_macro_f1_vs_0deg": -0.0021
+        },
+        {
+          "angle_deg": 15.0,
+          "oof_accuracy": 0.9539,
+          "oof_macro_f1": 0.9583,
+          "delta_macro_f1_vs_0deg": -0.0158
+        },
+        {
+          "angle_deg": 20.0,
+          "oof_accuracy": 0.9544,
+          "oof_macro_f1": 0.9576,
+          "delta_macro_f1_vs_0deg": -0.0165
+        }
+      ],
+      "Gravity_Invariant_6Axis": [
+        {
+          "angle_deg": 0.0,
+          "oof_accuracy": 0.9601,
+          "oof_macro_f1": 0.9394,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 5.0,
+          "oof_accuracy": 0.9601,
+          "oof_macro_f1": 0.9394,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 10.0,
+          "oof_accuracy": 0.9601,
+          "oof_macro_f1": 0.9394,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 15.0,
+          "oof_accuracy": 0.9601,
+          "oof_macro_f1": 0.9394,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 20.0,
+          "oof_accuracy": 0.9601,
+          "oof_macro_f1": 0.9394,
+          "delta_macro_f1_vs_0deg": 0.0
+        }
+      ],
+      "Hybrid_SO3_Aug_6Axis": [
+        {
+          "angle_deg": 0.0,
+          "oof_accuracy": 0.9744,
+          "oof_macro_f1": 0.9758,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 5.0,
+          "oof_accuracy": 0.9739,
+          "oof_macro_f1": 0.9754,
+          "delta_macro_f1_vs_0deg": -0.0004
+        },
+        {
+          "angle_deg": 10.0,
+          "oof_accuracy": 0.9743,
+          "oof_macro_f1": 0.9757,
+          "delta_macro_f1_vs_0deg": -0.0002
+        },
+        {
+          "angle_deg": 15.0,
+          "oof_accuracy": 0.9726,
+          "oof_macro_f1": 0.9732,
+          "delta_macro_f1_vs_0deg": -0.0026
+        },
+        {
+          "angle_deg": 20.0,
+          "oof_accuracy": 0.9697,
+          "oof_macro_f1": 0.9692,
+          "delta_macro_f1_vs_0deg": -0.0066
+        }
+      ]
+    }
+  },
+  "so3_misalignment_1imu_rs": {
+    "imu_indices": [
+      1
+    ],
+    "angles_deg": [
+      0.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0
+    ],
+    "empirical_max_abs_invariance_error_at_20deg": 0.0009765625,
+    "strategies": {
+      "Raw_3Axis_Baseline": [
+        {
+          "angle_deg": 0.0,
+          "oof_accuracy": 0.9236,
+          "oof_macro_f1": 0.8654,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 5.0,
+          "oof_accuracy": 0.905,
+          "oof_macro_f1": 0.8472,
+          "delta_macro_f1_vs_0deg": -0.0182
+        },
+        {
+          "angle_deg": 10.0,
+          "oof_accuracy": 0.8795,
+          "oof_macro_f1": 0.8187,
+          "delta_macro_f1_vs_0deg": -0.0467
+        },
+        {
+          "angle_deg": 15.0,
+          "oof_accuracy": 0.865,
+          "oof_macro_f1": 0.7934,
+          "delta_macro_f1_vs_0deg": -0.072
+        },
+        {
+          "angle_deg": 20.0,
+          "oof_accuracy": 0.7657,
+          "oof_macro_f1": 0.7218,
+          "delta_macro_f1_vs_0deg": -0.1436
+        }
+      ],
+      "Raw_3Axis_SO3_Aug": [
+        {
+          "angle_deg": 0.0,
+          "oof_accuracy": 0.9276,
+          "oof_macro_f1": 0.8664,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 5.0,
+          "oof_accuracy": 0.92,
+          "oof_macro_f1": 0.8602,
+          "delta_macro_f1_vs_0deg": -0.0061
+        },
+        {
+          "angle_deg": 10.0,
+          "oof_accuracy": 0.9073,
+          "oof_macro_f1": 0.8442,
+          "delta_macro_f1_vs_0deg": -0.0222
+        },
+        {
+          "angle_deg": 15.0,
+          "oof_accuracy": 0.9013,
+          "oof_macro_f1": 0.8345,
+          "delta_macro_f1_vs_0deg": -0.0319
+        },
+        {
+          "angle_deg": 20.0,
+          "oof_accuracy": 0.8416,
+          "oof_macro_f1": 0.7908,
+          "delta_macro_f1_vs_0deg": -0.0755
+        }
+      ],
+      "Gravity_Invariant_6Axis": [
+        {
+          "angle_deg": 0.0,
+          "oof_accuracy": 0.8876,
+          "oof_macro_f1": 0.8176,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 5.0,
+          "oof_accuracy": 0.8876,
+          "oof_macro_f1": 0.8176,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 10.0,
+          "oof_accuracy": 0.8876,
+          "oof_macro_f1": 0.8176,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 15.0,
+          "oof_accuracy": 0.8876,
+          "oof_macro_f1": 0.8176,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 20.0,
+          "oof_accuracy": 0.8876,
+          "oof_macro_f1": 0.8176,
+          "delta_macro_f1_vs_0deg": 0.0
+        }
+      ],
+      "Hybrid_SO3_Aug_6Axis": [
+        {
+          "angle_deg": 0.0,
+          "oof_accuracy": 0.9292,
+          "oof_macro_f1": 0.8794,
+          "delta_macro_f1_vs_0deg": 0.0
+        },
+        {
+          "angle_deg": 5.0,
+          "oof_accuracy": 0.9231,
+          "oof_macro_f1": 0.8728,
+          "delta_macro_f1_vs_0deg": -0.0066
+        },
+        {
+          "angle_deg": 10.0,
+          "oof_accuracy": 0.9148,
+          "oof_macro_f1": 0.8623,
+          "delta_macro_f1_vs_0deg": -0.0171
+        },
+        {
+          "angle_deg": 15.0,
+          "oof_accuracy": 0.9097,
+          "oof_macro_f1": 0.8559,
+          "delta_macro_f1_vs_0deg": -0.0236
+        },
+        {
+          "angle_deg": 20.0,
+          "oof_accuracy": 0.8951,
+          "oof_macro_f1": 0.8472,
+          "delta_macro_f1_vs_0deg": -0.0322
+        }
+      ]
+    }
+  },
+  "ferromagnetic_yaw_disturbance": {
+    "imu_indices": [
+      1,
+      2
+    ],
+    "yaw_angles_deg": [
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      90.0,
+      180.0
+    ],
+    "empirical_max_abs_yaw_invariance_error_at_90deg": 0.0,
+    "Heading_Dependent_9Axis_Proxy": [
+      {
+        "yaw_error_deg": 0.0,
+        "oof_accuracy": 0.9505,
+        "oof_macro_f1": 0.9479,
+        "delta_macro_f1_vs_0deg": 0.0
+      },
+      {
+        "yaw_error_deg": 15.0,
+        "oof_accuracy": 0.949,
+        "oof_macro_f1": 0.9448,
+        "delta_macro_f1_vs_0deg": -0.0031
+      },
+      {
+        "yaw_error_deg": 30.0,
+        "oof_accuracy": 0.9404,
+        "oof_macro_f1": 0.936,
+        "delta_macro_f1_vs_0deg": -0.0119
+      },
+      {
+        "yaw_error_deg": 45.0,
+        "oof_accuracy": 0.9195,
+        "oof_macro_f1": 0.9111,
+        "delta_macro_f1_vs_0deg": -0.0368
+      },
+      {
+        "yaw_error_deg": 60.0,
+        "oof_accuracy": 0.8911,
+        "oof_macro_f1": 0.8631,
+        "delta_macro_f1_vs_0deg": -0.0848
+      },
+      {
+        "yaw_error_deg": 90.0,
+        "oof_accuracy": 0.7862,
+        "oof_macro_f1": 0.6939,
+        "delta_macro_f1_vs_0deg": -0.254
+      },
+      {
+        "yaw_error_deg": 180.0,
+        "oof_accuracy": 0.9213,
+        "oof_macro_f1": 0.7051,
+        "delta_macro_f1_vs_0deg": -0.2428
+      }
+    ],
+    "Magnetometer_Free_6Axis": [
+      {
+        "yaw_error_deg": 0.0,
+        "oof_accuracy": 0.96,
+        "oof_macro_f1": 0.9382,
+        "delta_macro_f1_vs_0deg": 0.0
+      },
+      {
+        "yaw_error_deg": 15.0,
+        "oof_accuracy": 0.96,
+        "oof_macro_f1": 0.9382,
+        "delta_macro_f1_vs_0deg": 0.0
+      },
+      {
+        "yaw_error_deg": 30.0,
+        "oof_accuracy": 0.96,
+        "oof_macro_f1": 0.9382,
+        "delta_macro_f1_vs_0deg": 0.0
+      },
+      {
+        "yaw_error_deg": 45.0,
+        "oof_accuracy": 0.96,
+        "oof_macro_f1": 0.9382,
+        "delta_macro_f1_vs_0deg": 0.0
+      },
+      {
+        "yaw_error_deg": 60.0,
+        "oof_accuracy": 0.96,
+        "oof_macro_f1": 0.9382,
+        "delta_macro_f1_vs_0deg": 0.0
+      },
+      {
+        "yaw_error_deg": 90.0,
+        "oof_accuracy": 0.96,
+        "oof_macro_f1": 0.9382,
+        "delta_macro_f1_vs_0deg": 0.0
+      },
+      {
+        "yaw_error_deg": 180.0,
+        "oof_accuracy": 0.96,
+        "oof_macro_f1": 0.9382,
+        "delta_macro_f1_vs_0deg": 0.0
+      }
+    ]
+  }
+}

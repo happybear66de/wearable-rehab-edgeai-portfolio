@@ -1,0 +1,63 @@
+================================================================================
+ DepthwiseSepTCN PTQ-INT8: Pure-C Kernel Parity & ARM Cortex-M7 Footprint Audit
+================================================================================
+ARM Compiler : arm-none-eabi-gcc (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623
+ARM Flags    : -mcpu=cortex-m7 -mthumb -mfpu=fpv5-d16 -mfloat-abi=hard -std=c11 -O3 -Wall -Wextra -Werror -ffunction-sections -fdata-sections
+Target MCU   : STM32H723ZG (ARM Cortex-M7, 1024 KB Flash / 320 KB AXI SRAM)
+
+--- 1. Host Numerical & Accuracy Parity (ALL 2,947 Real Unseen UCI HAR Windows) ---
+Pure-C INT8 Kernel Accuracy  : 95.89% (Macro-F1: 95.89%)
+ONNX Runtime INT8 Accuracy   : 95.89% (Macro-F1: 95.89%)
+ONNX Runtime FP32 Accuracy   : 95.96%
+Top-1 Agreement vs ORT INT8  : 2947 / 2947 (100.00%)
+Top-1 Agreement vs ORT FP32  : 99.66%
+Mean |dLogit| vs ORT INT8    : 0.001419
+Max  |dLogit| vs ORT INT8    : 0.030309
+Mean Cosine Sim vs ORT INT8  : 0.999994
+Host ASan + UBSan Status     : 0 errors, 0 compiler warnings
+
+=== Pure-C INT8 Kernel: 10 Embedded Sample Test Vectors ===
+Static Activation Arena: 8192 bytes (8.00 KB)
+  vec[0] idx=  79 | true=0 | ort_int8=0 | c_int8=0 | max|dz|=0.000005
+  vec[1] idx=2888 | true=0 | ort_int8=0 | c_int8=0 | max|dz|=0.000004
+  vec[2] idx= 133 | true=1 | ort_int8=1 | c_int8=1 | max|dz|=0.000004
+  vec[3] idx=2946 | true=1 | ort_int8=1 | c_int8=1 | max|dz|=0.000004
+  vec[4] idx= 109 | true=2 | ort_int8=2 | c_int8=2 | max|dz|=0.030312
+  vec[5] idx=2936 | true=2 | ort_int8=2 | c_int8=2 | max|dz|=0.030310
+  vec[6] idx=  32 | true=3 | ort_int8=3 | c_int8=3 | max|dz|=0.000005
+  vec[7] idx=2822 | true=3 | ort_int8=3 | c_int8=3 | max|dz|=0.000004
+  vec[8] idx=   0 | true=4 | ort_int8=4 | c_int8=4 | max|dz|=0.000004
+  vec[9] idx=  55 | true=5 | ort_int8=5 | c_int8=5 | max|dz|=0.000005
+  -> Top-1 Match vs ORT INT8 : 10 / 10
+  -> Top-1 Acc vs GroundTruth: 10 / 10
+  -> Mean |dLogit| vs ORT    : 0.001013
+  -> Max  |dLogit| vs ORT    : 0.030312
+
+--- 2. Real Bare-Metal ARM Cortex-M7 Footprint (arm-none-eabi-size + nm) ---
+A) Kernel Object (tcn_int8_infer.o):
+     .text (pure-C INT8 ops)   :  10504 bytes
+     .rodata (INT8 wt+b+Q31)   :  25526 bytes
+     .bss (static act arena)   :   8192 bytes (8.00 KB)
+     Total Kernel Flash        :  36030 bytes (35.19 KB)
+     Total Kernel Static SRAM  :   8192 bytes (8.00 KB)
+     Heap Symbols (nm -u)      : 0 PASS (0 undefined symbols checked)
+
+B) Deployable Kernel-Only Bare-Metal ELF (stm32h723_tcn_int8_kernel_only.elf):
+     Flash (.isr+.text+.rodata+.data):  35800 bytes (34.96 KB, 3.41% of 1024 KB)
+     SRAM  (.data + .bss arena+I/O)  :   9408 bytes (9.19 KB, 2.87% of 320 KB AXI)
+     Heap Symbols (nm)               : 0 PASS (71 symbols checked)
+Verbatim arm-none-eabi-size (Berkeley):
+text	   data	    bss	    dec	    hex	filename
+  35800	      0	   9408	  45208	   b098	04_edge_ai_quantization_benchmark/stm32_deploy/c_int8_kernel/build/stm32h723_tcn_int8_kernel_only.elf
+
+C) Full DWT->CYCCNT Benchmark Harness ELF (stm32h723_tcn_int8_bench_harness.elf):
+     Flash (incl. 46,080 B 10-vec fixture):  83020 bytes (81.07 KB)
+     SRAM  (.data + .bss arena + I/O)     :   9416 bytes (9.20 KB)
+     Heap Symbols (nm)                    : 0 PASS (78 symbols checked)
+Verbatim arm-none-eabi-size (Berkeley):
+text	   data	    bss	    dec	    hex	filename
+  83020	      0	   9416	  92436	  16914	04_edge_ai_quantization_benchmark/stm32_deploy/c_int8_kernel/build/stm32h723_tcn_int8_bench_harness.elf
+
+--- 3. Physical Hardware Timing Status ---
+STM32H723ZG DWT->CYCCNT Wall-Clock Latency : PENDING_STM32H723_HARDWARE_RUN
+================================================================================

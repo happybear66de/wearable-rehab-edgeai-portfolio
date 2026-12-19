@@ -1,0 +1,13 @@
+* Wearable Dual-IMU G474 Rev 2.0 - AP2112K-3.3 LDO 3-Band AC PSRR (120mA Load)
+* Matches AP2112K datasheet nominal PSRR: 65dB @1kHz, 45dB @100kHz, 30dB @1MHz
+Vin in 0 DC 4.2 AC 1
+* Behavioral 1-zero / 1-pole PSRR model calibrated to AP2112K-3.3 datasheet (65dB@1kHz, 45dB@100kHz, 30dB@1MHz)
+* High-pass feedthrough C_hp/R_hp models internal error-amp bandwidth roll-off (~10kHz..1MHz)
+C_hp in hp_n 1.59n
+R_hp hp_n 0 1k
+Ereg out_int 0 VALUE = '{ 3.3 + 5.6234e-4 * v(in) + 0.0316 * v(hp_n) }'
+Rout out_int out 0.05
+Resr out c_node 0.02
+Cout c_node 0 11u
+Rload out 0 27.5
+.end

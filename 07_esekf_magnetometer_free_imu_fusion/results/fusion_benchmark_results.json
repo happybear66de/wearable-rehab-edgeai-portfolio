@@ -1,0 +1,379 @@
+{
+  "benchmark_config": {
+    "sampling_rate_hz": 500.0,
+    "duration_s": 60.0,
+    "n_samples_per_scenario": 30000,
+    "eval_window_s": [
+      2.0,
+      60.0
+    ],
+    "clock_drift_offset_pct": 4.17,
+    "clock_drift_reference": "STM32H723 EEEE4150 57.29 kHz actual vs 55.0 kHz nominal"
+  },
+  "scenarios": {
+    "S1_nominal_gait_squat": {
+      "title": "S1: Nominal Gait & 0-90\u00b0 Squat",
+      "description": "Clean ICM-42688-P noise + \u00b12.0 deg/s gyro bias + real centripetal limb accel",
+      "dt_true_s": 0.002,
+      "dt_estimator_s": 0.002,
+      "estimators": {
+        "Complementary6Axis": {
+          "knee_rmse_deg": 6.6521,
+          "knee_mae_deg": 4.5062,
+          "knee_max_err_deg": 15.1871,
+          "shank_tilt_rmse_deg": 11.3035,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 34.71
+        },
+        "Madgwick6Axis": {
+          "knee_rmse_deg": 9.8535,
+          "knee_mae_deg": 7.1734,
+          "knee_max_err_deg": 20.9417,
+          "shank_tilt_rmse_deg": 8.7515,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 112.4
+        },
+        "Madgwick9Axis": {
+          "knee_rmse_deg": 9.4869,
+          "knee_mae_deg": 6.9215,
+          "knee_max_err_deg": 21.0144,
+          "shank_tilt_rmse_deg": 8.2388,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 123.112577,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 89.16
+        },
+        "Mahony6Axis": {
+          "knee_rmse_deg": 2.2518,
+          "knee_mae_deg": 1.3823,
+          "knee_max_err_deg": 7.0627,
+          "shank_tilt_rmse_deg": 3.8003,
+          "gyro_bias_err_xy_dps": 0.4565,
+          "gyro_bias_err_3d_dps": 1.5029,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 181.66
+        },
+        "ErrorStateEKF6Axis": {
+          "knee_rmse_deg": 0.6183,
+          "knee_mae_deg": 0.3862,
+          "knee_max_err_deg": 2.4658,
+          "shank_tilt_rmse_deg": 0.9106,
+          "gyro_bias_err_xy_dps": 0.1948,
+          "gyro_bias_err_3d_dps": 0.6427,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 366.22
+        }
+      }
+    },
+    "S2_indoor_ferromagnetic": {
+      "title": "S2: Indoor Ferromagnetic Anomaly",
+      "description": "+45\u201380 \u00b5T hospital bed & steel doorframe magnetic field distortions",
+      "dt_true_s": 0.002,
+      "dt_estimator_s": 0.002,
+      "estimators": {
+        "Complementary6Axis": {
+          "knee_rmse_deg": 6.6521,
+          "knee_mae_deg": 4.5062,
+          "knee_max_err_deg": 15.1871,
+          "shank_tilt_rmse_deg": 11.3035,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 42.11
+        },
+        "Madgwick6Axis": {
+          "knee_rmse_deg": 9.8535,
+          "knee_mae_deg": 7.1734,
+          "knee_max_err_deg": 20.9417,
+          "shank_tilt_rmse_deg": 8.7515,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 121.0
+        },
+        "Madgwick9Axis": {
+          "knee_rmse_deg": 13.7294,
+          "knee_mae_deg": 10.0604,
+          "knee_max_err_deg": 63.0756,
+          "shank_tilt_rmse_deg": 14.9038,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 101.22783,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 93.16
+        },
+        "Mahony6Axis": {
+          "knee_rmse_deg": 2.2518,
+          "knee_mae_deg": 1.3823,
+          "knee_max_err_deg": 7.0627,
+          "shank_tilt_rmse_deg": 3.8003,
+          "gyro_bias_err_xy_dps": 0.4565,
+          "gyro_bias_err_3d_dps": 1.5029,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 148.21
+        },
+        "ErrorStateEKF6Axis": {
+          "knee_rmse_deg": 0.6183,
+          "knee_mae_deg": 0.3862,
+          "knee_max_err_deg": 2.4658,
+          "shank_tilt_rmse_deg": 0.9106,
+          "gyro_bias_err_xy_dps": 0.1948,
+          "gyro_bias_err_3d_dps": 0.6427,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 318.55
+        }
+      }
+    },
+    "S3_high_dynamic_heel_strike": {
+      "title": "S3: High-Dynamic 3\u20134 g Heel-Strike Shocks",
+      "description": "3.7 g damped heel-strike impacts + brisk gait & high linear acceleration",
+      "dt_true_s": 0.002,
+      "dt_estimator_s": 0.002,
+      "estimators": {
+        "Complementary6Axis": {
+          "knee_rmse_deg": 6.6426,
+          "knee_mae_deg": 4.3166,
+          "knee_max_err_deg": 20.7054,
+          "shank_tilt_rmse_deg": 14.3672,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 35.23
+        },
+        "Madgwick6Axis": {
+          "knee_rmse_deg": 18.2515,
+          "knee_mae_deg": 13.3739,
+          "knee_max_err_deg": 39.642,
+          "shank_tilt_rmse_deg": 14.7916,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 100.05
+        },
+        "Madgwick9Axis": {
+          "knee_rmse_deg": 17.7304,
+          "knee_mae_deg": 12.9476,
+          "knee_max_err_deg": 39.5686,
+          "shank_tilt_rmse_deg": 13.9128,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 149.041582,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 81.78
+        },
+        "Mahony6Axis": {
+          "knee_rmse_deg": 4.5782,
+          "knee_mae_deg": 3.2686,
+          "knee_max_err_deg": 11.0111,
+          "shank_tilt_rmse_deg": 5.9275,
+          "gyro_bias_err_xy_dps": 0.9108,
+          "gyro_bias_err_3d_dps": 2.4868,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 157.26
+        },
+        "ErrorStateEKF6Axis": {
+          "knee_rmse_deg": 0.9302,
+          "knee_mae_deg": 0.7418,
+          "knee_max_err_deg": 3.2804,
+          "shank_tilt_rmse_deg": 2.0625,
+          "gyro_bias_err_xy_dps": 0.5754,
+          "gyro_bias_err_3d_dps": 1.9475,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 7.74,
+          "runtime_us_per_step": 306.03
+        }
+      }
+    },
+    "S4_soft_tissue_misalignment": {
+      "title": "S4: Soft-Tissue Wobble & 5\u201310\u00b0 Mounting Tilt",
+      "description": "5.5\u20139.0\u00b0 Velcro mounting misalignment + harmonic soft-tissue wobble & strap creep",
+      "dt_true_s": 0.002,
+      "dt_estimator_s": 0.002,
+      "estimators": {
+        "Complementary6Axis": {
+          "knee_rmse_deg": 7.7291,
+          "knee_mae_deg": 5.9626,
+          "knee_max_err_deg": 19.5675,
+          "shank_tilt_rmse_deg": 11.3008,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 33.07
+        },
+        "Madgwick6Axis": {
+          "knee_rmse_deg": 8.6047,
+          "knee_mae_deg": 7.0282,
+          "knee_max_err_deg": 18.989,
+          "shank_tilt_rmse_deg": 7.7879,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 96.54
+        },
+        "Madgwick9Axis": {
+          "knee_rmse_deg": 6.965,
+          "knee_mae_deg": 5.9447,
+          "knee_max_err_deg": 15.4356,
+          "shank_tilt_rmse_deg": 7.5233,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 116.479504,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 81.18
+        },
+        "Mahony6Axis": {
+          "knee_rmse_deg": 4.3796,
+          "knee_mae_deg": 3.5724,
+          "knee_max_err_deg": 12.2013,
+          "shank_tilt_rmse_deg": 3.8187,
+          "gyro_bias_err_xy_dps": 0.2673,
+          "gyro_bias_err_3d_dps": 1.182,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 155.18
+        },
+        "ErrorStateEKF6Axis": {
+          "knee_rmse_deg": 2.7364,
+          "knee_mae_deg": 2.3085,
+          "knee_max_err_deg": 6.5385,
+          "shank_tilt_rmse_deg": 0.9913,
+          "gyro_bias_err_xy_dps": 0.2215,
+          "gyro_bias_err_3d_dps": 0.9459,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 304.39
+        }
+      }
+    },
+    "S5_clock_drift_4p17pct": {
+      "title": "S5: +4.17% Uncalibrated Clock Drift",
+      "description": "Hardware \u0394t mismatch (+4.17%, analogue of STM32H723 57.29 kHz vs 55.0 kHz)",
+      "dt_true_s": 0.002,
+      "dt_estimator_s": 0.0020834,
+      "estimators": {
+        "Complementary6Axis": {
+          "knee_rmse_deg": 6.7453,
+          "knee_mae_deg": 4.557,
+          "knee_max_err_deg": 15.3307,
+          "shank_tilt_rmse_deg": 11.5484,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 34.27
+        },
+        "Madgwick6Axis": {
+          "knee_rmse_deg": 10.0209,
+          "knee_mae_deg": 7.2936,
+          "knee_max_err_deg": 21.4621,
+          "shank_tilt_rmse_deg": 9.0326,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 97.65
+        },
+        "Madgwick9Axis": {
+          "knee_rmse_deg": 9.7274,
+          "knee_mae_deg": 7.098,
+          "knee_max_err_deg": 21.5349,
+          "shank_tilt_rmse_deg": 8.5666,
+          "gyro_bias_err_xy_dps": 2.7782,
+          "gyro_bias_err_3d_dps": 3.1814,
+          "yaw_drift_leakage_deg": 126.90511,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 80.48
+        },
+        "Mahony6Axis": {
+          "knee_rmse_deg": 2.4087,
+          "knee_mae_deg": 1.7713,
+          "knee_max_err_deg": 7.2937,
+          "shank_tilt_rmse_deg": 3.9168,
+          "gyro_bias_err_xy_dps": 0.4836,
+          "gyro_bias_err_3d_dps": 1.5742,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 153.82
+        },
+        "ErrorStateEKF6Axis": {
+          "knee_rmse_deg": 1.4923,
+          "knee_mae_deg": 1.2003,
+          "knee_max_err_deg": 3.5518,
+          "shank_tilt_rmse_deg": 1.2432,
+          "gyro_bias_err_xy_dps": 0.1489,
+          "gyro_bias_err_3d_dps": 0.4735,
+          "yaw_drift_leakage_deg": 0.0,
+          "accel_gated_pct": 0.0,
+          "runtime_us_per_step": 305.5
+        }
+      }
+    }
+  },
+  "magnetic_corruption_delta_deg": {
+    "Complementary6Axis": 0.0,
+    "Madgwick6Axis": 0.0,
+    "Madgwick9Axis": 77.16554,
+    "Mahony6Axis": 0.0,
+    "ErrorStateEKF6Axis": 0.0
+  },
+  "clock_drift_ablation": {
+    "Complementary6Axis": {
+      "uncalibrated_plus_4p17pct_rmse_deg": 6.7453,
+      "calibrated_dt_rmse_deg": 6.6521,
+      "rmse_degradation_deg": 0.0932,
+      "rmse_degradation_pct": 1.4,
+      "uncalibrated_max_err_deg": 15.3307,
+      "calibrated_max_err_deg": 15.1871
+    },
+    "Madgwick6Axis": {
+      "uncalibrated_plus_4p17pct_rmse_deg": 10.0209,
+      "calibrated_dt_rmse_deg": 9.8535,
+      "rmse_degradation_deg": 0.1674,
+      "rmse_degradation_pct": 1.7,
+      "uncalibrated_max_err_deg": 21.4621,
+      "calibrated_max_err_deg": 20.9417
+    },
+    "Madgwick9Axis": {
+      "uncalibrated_plus_4p17pct_rmse_deg": 9.7274,
+      "calibrated_dt_rmse_deg": 9.4869,
+      "rmse_degradation_deg": 0.2405,
+      "rmse_degradation_pct": 2.54,
+      "uncalibrated_max_err_deg": 21.5349,
+      "calibrated_max_err_deg": 21.0144
+    },
+    "Mahony6Axis": {
+      "uncalibrated_plus_4p17pct_rmse_deg": 2.4087,
+      "calibrated_dt_rmse_deg": 2.2518,
+      "rmse_degradation_deg": 0.1569,
+      "rmse_degradation_pct": 6.97,
+      "uncalibrated_max_err_deg": 7.2937,
+      "calibrated_max_err_deg": 7.0627
+    },
+    "ErrorStateEKF6Axis": {
+      "uncalibrated_plus_4p17pct_rmse_deg": 1.4923,
+      "calibrated_dt_rmse_deg": 0.6183,
+      "rmse_degradation_deg": 0.874,
+      "rmse_degradation_pct": 141.36,
+      "uncalibrated_max_err_deg": 3.5518,
+      "calibrated_max_err_deg": 2.4658
+    }
+  }
+}

@@ -1,0 +1,236 @@
+<!--
+  Anthropometric Lower-Limb + Wearable Knee Exoskeleton MJCF Model
+  ================================================================
+  Coordinate Convention (Sagittal Plane, matches Module 02 EDSP Dual-IMU):
+    +X : Anterior (forward)
+    +Y : Lateral (right-hand rotation about +Y pitches +Z toward +X)
+    +Z : Superior (upward; gravity = [0, 0, -9.81] m/s^2)
+
+  Joint Sign Convention:
+    hip_joint  (axis 0 1 0): negative = hip flexion (thigh swings forward toward +X)
+    knee_joint (axis 0 1 0): positive = knee flexion (shank swings backward toward -X)
+                             range = [0 deg, 130 deg] = [0.0, 2.268928] rad
+    Therefore, relative sagittal pitch satisfies:
+      theta_knee = phi_shank - phi_thigh >= 0
+
+  Anthropometry (70 kg adult, Winter 2009 scaling):
+    Thigh : L = 0.42 m, m = 7.0 kg (CoM at 43.3% from hip = -0.182 m)
+    Shank : L = 0.41 m, m = 3.2 kg (CoM at 43.3% from knee = -0.178 m)
+    Foot  : L = 0.24 m, m = 1.0 kg (CoM anterior-distal from ankle)
+    Wearable Knee Brace (carbon/Al-7075 cuffs + QDD actuator): 0.90 kg total
+      - Thigh cuff + upright + IMU pod : 0.30 kg
+      - Knee actuator housing (QDD/SEA): 0.35 kg (coaxial with knee hinge)
+      - Shank cuff + upright + IMU pod : 0.25 kg
+-->
+<mujoco model="wearable_knee_exoskeleton">
+  <compiler angle="radian" inertiafromgeom="false" autolimits="true"/>
+
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="RK4"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <headlight diffuse="0.65 0.65 0.68" ambient="0.32 0.32 0.35" specular="0.25 0.25 0.25"/>
+    <rgba haze="0.14 0.17 0.22 1"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient"
+             rgb1="0.95 0.96 0.98" rgb2="0.82 0.86 0.92" width="512" height="512"/>
+    <texture name="floor_tex" type="2d" builtin="checker"
+             rgb1="0.88 0.90 0.93" rgb2="0.80 0.83 0.87" width="512" height="512"
+             mark="edge" markrgb="0.72 0.75 0.80"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="8 8" texuniform="true"
+              reflectance="0.02"/>
+    <material name="frame_mat" rgba="0.24 0.28 0.34 1.0" specular="0.35" shininess="0.45"/>
+    <material name="pelvis_mat" rgba="0.30 0.36 0.44 1.0" specular="0.25" shininess="0.3"/>
+    <material name="limb_mat" rgba="0.80 0.69 0.61 1.0" specular="0.12" shininess="0.18"/>
+    <material name="joint_skin_mat" rgba="0.75 0.64 0.56 1.0" specular="0.12" shininess="0.18"/>
+    <material name="foot_mat" rgba="0.20 0.24 0.30 1.0" specular="0.2" shininess="0.25"/>
+    <material name="carbon_cuff_mat" rgba="0.13 0.15 0.19 1.0" specular="0.45" shininess="0.6"/>
+    <material name="alloy_strut_mat" rgba="0.66 0.72 0.79 1.0" specular="0.65" shininess="0.75"/>
+    <material name="actuator_housing_mat" rgba="0.10 0.44 0.72 1.0" specular="0.6" shininess="0.7"/>
+    <material name="actuator_accent_mat" rgba="0.93 0.48 0.12 1.0" specular="0.5" shininess="0.5"/>
+    <material name="imu_pod_mat" rgba="0.06 0.56 0.44 1.0" specular="0.5" shininess="0.6"/>
+    <material name="strap_mat" rgba="0.18 0.22 0.28 1.0" specular="0.1" shininess="0.1"/>
+  </asset>
+
+  <worldbody>
+    <!-- Studio Lighting -->
+    <light name="key_light" pos="1.8 -2.2 2.8" dir="-0.5 0.6 -0.7"
+           diffuse="0.72 0.72 0.76" specular="0.25 0.25 0.25" castshadow="true"/>
+    <light name="fill_light" pos="-1.5 -1.8 1.6" dir="0.5 0.6 -0.3"
+           diffuse="0.34 0.36 0.40" specular="0.08 0.08 0.08" castshadow="false"/>
+
+    <!-- Lab Floor -->
+    <geom name="floor" type="plane" pos="0 0 0" size="3.0 3.0 0.05"
+          material="floor_mat" contype="0" conaffinity="0"/>
+
+    <!-- Fixed Rehab Suspension / Test Rig Post (behind pelvis for visual grounding) -->
+    <geom name="rig_base" type="box" pos="-0.38 0.0 0.02" size="0.20 0.18 0.02"
+          material="frame_mat" contype="0" conaffinity="0"/>
+    <geom name="rig_column" type="cylinder" pos="-0.38 0.0 0.60" size="0.026 0.58"
+          material="frame_mat" contype="0" conaffinity="0"/>
+    <geom name="rig_arm" type="capsule" fromto="-0.38 0.0 1.15 -0.05 0.0 1.15" size="0.022"
+          material="frame_mat" contype="0" conaffinity="0"/>
+
+    <!-- Cameras for clean sagittal & 3/4 inspection renders -->
+    <camera name="sagittal_view" pos="0.06 -1.95 0.64" xyaxes="1 0 0 0 0 1" fovy="44"/>
+    <camera name="three_quarter_view" pos="0.82 -1.78 0.76"
+            xyaxes="0.90 0.43 0 -0.05 0.11 0.99" fovy="44"/>
+
+    <!-- Pelvis / Fixed Hip Support Block -->
+    <body name="pelvis" pos="0 0 1.08">
+      <geom name="pelvis_geom" type="box" pos="-0.01 0.0 0.085" size="0.095 0.105 0.055"
+            material="pelvis_mat" contype="0" conaffinity="0"/>
+      <geom name="pelvis_hip_yoke" type="cylinder" pos="0 0 0.015" size="0.068 0.032"
+            material="pelvis_mat" contype="0" conaffinity="0"/>
+      <geom name="hip_joint_cap" type="cylinder" pos="0 0 0" zaxis="0 1 0" size="0.058 0.080"
+            material="joint_skin_mat" contype="0" conaffinity="0"/>
+
+      <!-- ==================== THIGH SEGMENT (L = 0.42 m, m = 7.0 kg) ==================== -->
+      <body name="thigh" pos="0 0 0">
+        <!-- Anthropometric human thigh inertia: m=7.0 kg, CoM=-0.182 m, Iyy=m*(0.323*L)^2 -->
+        <inertial pos="0 0 -0.182" mass="7.0" diaginertia="0.1288 0.1288 0.0220"/>
+
+        <!-- Hip sagittal flexion/extension hinge: negative = flexion (forward) -->
+        <joint name="hip_joint" type="hinge" pos="0 0 0" axis="0 1 0"
+               limited="true" range="-1.745329 0.523599"
+               damping="0.60" armature="0.02"/>
+
+        <!-- Human thigh visual anatomy -->
+        <geom name="thigh_geom" type="capsule" fromto="0 0 -0.02 0 0 -0.40" size="0.064"
+              material="limb_mat" contype="0" conaffinity="0"/>
+        <geom name="knee_condyle_geom" type="sphere" pos="0 0 -0.42" size="0.056"
+              material="joint_skin_mat" contype="0" conaffinity="0"/>
+
+        <!-- Wearable Exoskeleton: Thigh Carbon Cuff + Lateral Upright + Knee Actuator Housing -->
+        <body name="exo_thigh_brace" pos="0 0 0">
+          <!-- Cuff & strut (0.30 kg) + Coaxial knee QDD actuator (0.35 kg) = 0.65 kg -->
+          <inertial pos="0.01 -0.055 -0.31" mass="0.65" diaginertia="0.0095 0.0095 0.0025"/>
+
+          <!-- Thigh carbon brace cuff shell & Velcro straps -->
+          <geom name="exo_thigh_cuff_shell" type="cylinder" pos="0 0 -0.22" size="0.072 0.052"
+                material="carbon_cuff_mat" contype="0" conaffinity="0"/>
+          <geom name="exo_thigh_strap_top" type="cylinder" pos="0 0 -0.178" size="0.075 0.011"
+                material="strap_mat" contype="0" conaffinity="0"/>
+          <geom name="exo_thigh_strap_bot" type="cylinder" pos="0 0 -0.262" size="0.075 0.011"
+                material="strap_mat" contype="0" conaffinity="0"/>
+
+          <!-- Lateral mounting boss + aluminum upright bar connecting cuff to coaxial knee motor -->
+          <geom name="exo_thigh_cuff_boss" type="box" pos="0 -0.078 -0.22" size="0.018 0.012 0.026"
+                material="carbon_cuff_mat" contype="0" conaffinity="0"/>
+          <geom name="exo_thigh_strut" type="box" pos="0 -0.086 -0.32" size="0.014 0.007 0.105"
+                material="alloy_strut_mat" contype="0" conaffinity="0"/>
+
+          <!-- Coaxial Brushless QDD/SEA Knee Actuator Housing -->
+          <geom name="exo_knee_motor_body" type="cylinder" pos="0 -0.095 -0.42" zaxis="0 1 0"
+                size="0.046 0.022" material="actuator_housing_mat" contype="0" conaffinity="0"/>
+          <geom name="exo_knee_motor_ring" type="cylinder" pos="0 -0.118 -0.42" zaxis="0 1 0"
+                size="0.032 0.005" material="actuator_accent_mat" contype="0" conaffinity="0"/>
+
+          <!-- Thigh On-Body 6-Axis IMU Sensor Pod (ICM-42688-P) -->
+          <geom name="thigh_imu_box" type="box" pos="0.078 0.0 -0.22" size="0.010 0.018 0.022"
+                material="imu_pod_mat" contype="0" conaffinity="0"/>
+          <!-- IMU site frame: +X anterior, +Y lateral, +Z superior along thigh -->
+          <site name="thigh_imu_site" pos="0.078 0.0 -0.22" size="0.004" rgba="0.15 0.95 0.55 1"/>
+        </body>
+
+        <!-- ==================== SHANK SEGMENT (L = 0.41 m, m = 3.2 kg) ==================== -->
+        <body name="shank" pos="0 0 -0.42">
+          <!-- Anthropometric human shank inertia: m=3.2 kg, CoM=-0.178 m, Iyy=m*(0.302*L)^2 -->
+          <inertial pos="0 0 -0.178" mass="3.2" diaginertia="0.0491 0.0491 0.0080"/>
+
+          <!--
+            Anatomically bounded knee hinge: [0 deg, 130 deg] = [0.0, 2.268928] rad
+            Positive rotation about +Y = anatomical knee flexion (shank swings backward).
+            Passive viscoelastic knee parameters:
+              stiffness = 0.80 N*m/rad, springref = 0.1745 rad (10 deg resting flexion)
+              damping   = 0.40 N*m*s/rad
+              armature  = 0.025 kg*m^2 (reflected QDD gearbox rotor inertia)
+          -->
+          <joint name="knee_joint" type="hinge" pos="0 0 0" axis="0 1 0"
+                 limited="true" range="0.0 2.268928"
+                 stiffness="0.80" springref="0.174533"
+                 damping="0.40" armature="0.025"
+                 solreflimit="0.015 1.0" solimplimit="0.92 0.98 0.001"/>
+
+          <!-- Human shank visual anatomy -->
+          <geom name="shank_geom" type="capsule" fromto="0 0 -0.02 0 0 -0.39" size="0.048"
+                material="limb_mat" contype="0" conaffinity="0"/>
+          <geom name="ankle_geom" type="sphere" pos="0 0 -0.41" size="0.040"
+                material="joint_skin_mat" contype="0" conaffinity="0"/>
+
+          <!-- Wearable Exoskeleton: Shank Carbon Cuff + Lateral Upright + Shank IMU Pod -->
+          <body name="exo_shank_brace" pos="0 0 0">
+            <!-- Shank brace hardware mass = 0.25 kg -->
+            <inertial pos="0.005 -0.055 -0.15" mass="0.25" diaginertia="0.0030 0.0030 0.0010"/>
+
+            <!-- Lateral aluminum upright connecting actuator output arm to shank cuff -->
+            <geom name="exo_output_crank" type="cylinder" pos="0 -0.088 0" zaxis="0 1 0"
+                  size="0.024 0.012" material="alloy_strut_mat" contype="0" conaffinity="0"/>
+            <geom name="exo_shank_strut" type="box" pos="0 -0.078 -0.092" size="0.013 0.007 0.095"
+                  material="alloy_strut_mat" contype="0" conaffinity="0"/>
+            <geom name="exo_shank_cuff_boss" type="box" pos="0 -0.064 -0.18" size="0.016 0.016 0.024"
+                  material="carbon_cuff_mat" contype="0" conaffinity="0"/>
+
+            <!-- Shank carbon cuff & Velcro straps -->
+            <geom name="exo_shank_cuff_shell" type="cylinder" pos="0 0 -0.18" size="0.056 0.048"
+                  material="carbon_cuff_mat" contype="0" conaffinity="0"/>
+            <geom name="exo_shank_strap_top" type="cylinder" pos="0 0 -0.145" size="0.059 0.010"
+                  material="strap_mat" contype="0" conaffinity="0"/>
+            <geom name="exo_shank_strap_bot" type="cylinder" pos="0 0 -0.215" size="0.059 0.010"
+                  material="strap_mat" contype="0" conaffinity="0"/>
+
+            <!-- Shank On-Body 6-Axis IMU Sensor Pod (ICM-42688-P) -->
+            <geom name="shank_imu_box" type="box" pos="0.060 0.0 -0.18" size="0.010 0.016 0.020"
+                  material="imu_pod_mat" contype="0" conaffinity="0"/>
+            <!-- IMU site frame: +X anterior, +Y lateral, +Z superior along shank -->
+            <site name="shank_imu_site" pos="0.060 0.0 -0.18" size="0.004" rgba="0.15 0.95 0.55 1"/>
+          </body>
+
+          <!-- ==================== FOOT SEGMENT (m = 1.0 kg) ==================== -->
+          <body name="foot" pos="0 0 -0.41">
+            <!-- Anthropometric foot rigidly held in neutral anatomical ankle posture -->
+            <inertial pos="0.055 0 -0.035" mass="1.0" diaginertia="0.0018 0.0055 0.0052"/>
+            <geom name="foot_sole" type="box" pos="0.055 0 -0.042" size="0.115 0.044 0.024"
+                  material="foot_mat" contype="0" conaffinity="0"/>
+            <geom name="foot_bridge" type="capsule" fromto="-0.02 0 -0.02 0.12 0 -0.035" size="0.032"
+                  material="foot_mat" contype="0" conaffinity="0"/>
+            <site name="foot_toe_site" pos="0.17 0 -0.042" size="0.006" rgba="0.9 0.3 0.2 0"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- Hip trajectory actuator (BWS gait / squat frame hip motion) -->
+    <motor name="hip_drive_torque" joint="hip_joint" gear="1"
+           ctrllimited="true" ctrlrange="-90 90"/>
+
+    <!-- Weakened human patient voluntary muscle torque on knee joint -->
+    <motor name="human_muscle_torque" joint="knee_joint" gear="1"
+           ctrllimited="true" ctrlrange="-60 60"/>
+
+    <!-- Wearable knee exoskeleton actuator (strict +-15 N*m safety saturation) -->
+    <motor name="exo_assist_torque" joint="knee_joint" gear="1"
+           ctrllimited="true" ctrlrange="-15 15"/>
+  </actuator>
+
+  <sensor>
+    <!-- On-body thigh cuff 6-axis IMU -->
+    <accelerometer name="thigh_accel" site="thigh_imu_site"/>
+    <gyro          name="thigh_gyro"  site="thigh_imu_site"/>
+
+    <!-- On-body shank cuff 6-axis IMU -->
+    <accelerometer name="shank_accel" site="shank_imu_site"/>
+    <gyro          name="shank_gyro"  site="shank_imu_site"/>
+
+    <!-- Ground-truth joint encoders for benchmarking & comparison -->
+    <jointpos name="knee_pos_gt" joint="knee_joint"/>
+    <jointvel name="knee_vel_gt" joint="knee_joint"/>
+    <jointpos name="hip_pos_gt"  joint="hip_joint"/>
+    <jointvel name="hip_vel_gt"  joint="hip_joint"/>
+  </sensor>
+</mujoco>

@@ -1,0 +1,7 @@
+* Wearable Dual-IMU G474 Rev 2.0 - Biosignal AFE Anti-Aliasing RC Filter (AC)
+Vin in 0 DC 0 AC 1
+R15 in out 1000
+Resr out c_int 0.05
+C17 c_int 0 100n
+R_adc_in out 0 1Meg
+.end

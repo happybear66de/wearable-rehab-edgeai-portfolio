@@ -1,0 +1,6 @@
+(version 1)
+
+(rule "Fine-pitch official IC intra-footprint pad-to-pad clearance (U1 LQFP-48 / U4 LGA-14 / J6 USB-C)"
+    (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && (A.memberOfFootprint('U1') || A.memberOfFootprint('U4') || A.memberOfFootprint('J6'))")
+    (constraint clearance (min 0.15mm))
+)

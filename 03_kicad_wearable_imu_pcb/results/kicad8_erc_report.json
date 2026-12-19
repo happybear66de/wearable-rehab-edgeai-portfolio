@@ -1,0 +1,14 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-19T14:40:53+0800",
+    "kicad_version": "8.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/ab5a482c-d753-53ad-bf86-99cbaa3a0a59",
+            "violations": []
+        }
+    ],
+    "source": "wearable_dual_imu_g474.kicad_sch"
+}

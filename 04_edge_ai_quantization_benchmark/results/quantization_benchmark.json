@@ -1,0 +1,1533 @@
+{
+  "metadata": {
+    "project": "Wearable IMU Edge AI Quantization & Cortex-M7 Profiler Benchmark",
+    "target_mcu": "STM32H723ZG (ARM Cortex-M7 @ 550 MHz, 1024 KB Flash, 564 KB SRAM)",
+    "hardware_measurement_policy": "ALL PC/PyTorch/ONNX metrics are 100% real measured values. ALL physical STM32H723 board metrics are explicitly marked 'PENDING_STM32H723_HARDWARE_RUN' until the user flashes the physical board.",
+    "host_platform": "macOS-15.3-arm64-arm-64bit",
+    "host_machine": "arm64",
+    "python_version": "3.9.6",
+    "torch_version": "2.8.0",
+    "onnx_version": "1.19.1",
+    "onnxruntime_version": "1.19.2",
+    "train_device": "mps",
+    "seed": 42,
+    "calibration_samples": 256,
+    "quantization_spec": {
+      "format": "QDQ",
+      "weight_type": "QInt8 (per-channel symmetric)",
+      "activation_type": "QInt8 (per-tensor asymmetric)",
+      "calibration_method": "MinMax (256 stratified real training windows)"
+    }
+  },
+  "dataset": {
+    "dataset": "UCI Human Activity Recognition Using Smartphones",
+    "source_url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip",
+    "sampling_rate_hz": 50,
+    "window_samples": 128,
+    "num_channels": 9,
+    "num_classes": 6,
+    "train_windows": 7352,
+    "test_windows": 2947,
+    "train_subjects": [
+      1,
+      3,
+      5,
+      6,
+      7,
+      8,
+      11,
+      14,
+      15,
+      16,
+      17,
+      19,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "test_subjects": [
+      2,
+      4,
+      9,
+      10,
+      12,
+      13,
+      18,
+      20,
+      24
+    ],
+    "channel_names": [
+      "body_acc_x",
+      "body_acc_y",
+      "body_acc_z",
+      "body_gyro_x",
+      "body_gyro_y",
+      "body_gyro_z",
+      "total_acc_x",
+      "total_acc_y",
+      "total_acc_z"
+    ],
+    "class_names": [
+      "Walking",
+      "Walking Upstairs",
+      "Walking Downstairs",
+      "Sitting",
+      "Standing",
+      "Laying"
+    ],
+    "mean": [
+      -0.000636303040664643,
+      -0.00029229687061160803,
+      -0.00027529941871762276,
+      0.0005064646829850972,
+      -0.0008237808360718191,
+      0.00011294844443909824,
+      0.8047492504119873,
+      0.028755486011505127,
+      0.08649801462888718
+    ],
+    "std": [
+      0.19484634697437286,
+      0.12242747843265533,
+      0.10687880963087082,
+      0.4068150520324707,
+      0.3818543255329132,
+      0.255743145942688,
+      0.4141119420528412,
+      0.39099541306495667,
+      0.35776880383491516
+    ],
+    "inv_std": [
+      5.132249355316162,
+      8.16810131072998,
+      9.356391906738281,
+      2.4581193923950195,
+      2.6187996864318848,
+      3.910173177719116,
+      2.4148058891296387,
+      2.55757474899292,
+      2.7951011657714844
+    ],
+    "note": "Computed strictly on the 21 training subjects (7,352 windows); zero test leakage."
+  },
+  "best_int8_model": {
+    "label": "DepthwiseSepTCN PTQ-INT8",
+    "onnx_file": "depthwisesep_tcn_int8_qdq.onnx",
+    "test_accuracy_pct": 95.8941,
+    "test_macro_f1_pct": 95.8947,
+    "weights_kb_analytical": 20.2559,
+    "onnx_file_kb": 54.66,
+    "macs": 713600,
+    "confusion_matrix": [
+      [
+        474,
+        0,
+        22,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        453,
+        10,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        420,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        431,
+        59,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        21,
+        511,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        537
+      ]
+    ],
+    "class_names": [
+      "Walking",
+      "Walking Upstairs",
+      "Walking Downstairs",
+      "Sitting",
+      "Standing",
+      "Laying"
+    ],
+    "exported_stm32_test_vector_indices": [
+      79,
+      2888,
+      133,
+      2946,
+      109,
+      2936,
+      32,
+      2822,
+      0,
+      55
+    ]
+  },
+  "benchmark_table": [
+    {
+      "model": "UltraTiny1DCNN",
+      "slug": "ultratiny_1dcnn",
+      "params": 6966,
+      "macs": 153792,
+      "macs_millions": 0.153792,
+      "flops": 307584,
+      "peak_act_layer": "features.0.conv",
+      "variant": "FP32",
+      "onnx_file": "ultratiny_1dcnn_fp32.onnx",
+      "onnx_file_kb": 29.47,
+      "weights_kb_analytical": 27.2109,
+      "peak_act_kb_analytical": 8.5,
+      "test_accuracy_pct": 93.8921,
+      "test_macro_f1_pct": 93.989,
+      "delta_acc_vs_fp32_pct": 0.0,
+      "delta_f1_vs_fp32_pct": 0.0,
+      "logit_mean_abs_err": 0.0,
+      "logit_max_abs_err": 0.0,
+      "logit_cosine_sim": 1.0,
+      "pred_agreement_vs_fp32_pct": 100.0,
+      "host_ort_mean_ms": 0.01046,
+      "host_ort_median_ms": 0.01025,
+      "host_ort_p95_ms": 0.01087,
+      "stm32h723_board_latency_ms": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_flash_kb": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_ram_kb": "PENDING_STM32H723_HARDWARE_RUN"
+    },
+    {
+      "model": "UltraTiny1DCNN",
+      "slug": "ultratiny_1dcnn",
+      "params": 6966,
+      "macs": 153792,
+      "macs_millions": 0.153792,
+      "flops": 307584,
+      "peak_act_layer": "features.0.conv",
+      "variant": "PTQ-INT8",
+      "onnx_file": "ultratiny_1dcnn_int8_qdq.onnx",
+      "onnx_file_kb": 18.73,
+      "weights_kb_analytical": 6.8027,
+      "peak_act_kb_analytical": 2.125,
+      "test_accuracy_pct": 93.7224,
+      "test_macro_f1_pct": 93.8198,
+      "delta_acc_vs_fp32_pct": -0.1697,
+      "delta_f1_vs_fp32_pct": -0.1692,
+      "logit_mean_abs_err": 0.022579,
+      "logit_max_abs_err": 1.465024,
+      "logit_cosine_sim": 0.999836,
+      "pred_agreement_vs_fp32_pct": 99.6267,
+      "host_ort_mean_ms": 0.00977,
+      "host_ort_median_ms": 0.00917,
+      "host_ort_p95_ms": 0.00967,
+      "stm32h723_board_latency_ms": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_flash_kb": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_ram_kb": "PENDING_STM32H723_HARDWARE_RUN"
+    },
+    {
+      "model": "UltraTiny1DCNN",
+      "slug": "ultratiny_1dcnn",
+      "params": 6966,
+      "macs": 153792,
+      "macs_millions": 0.153792,
+      "flops": 307584,
+      "peak_act_layer": "features.0.conv",
+      "variant": "QAT-INT8",
+      "onnx_file": "ultratiny_1dcnn_qat_int8_qdq.onnx",
+      "onnx_file_kb": 18.73,
+      "weights_kb_analytical": 6.8027,
+      "peak_act_kb_analytical": 2.125,
+      "test_accuracy_pct": 93.7903,
+      "test_macro_f1_pct": 93.8579,
+      "delta_acc_vs_fp32_pct": -0.1018,
+      "delta_f1_vs_fp32_pct": -0.1311,
+      "logit_mean_abs_err": 0.026136,
+      "logit_max_abs_err": 0.865557,
+      "logit_cosine_sim": 0.999818,
+      "pred_agreement_vs_fp32_pct": 99.0838,
+      "host_ort_mean_ms": 0.00886,
+      "host_ort_median_ms": 0.00875,
+      "host_ort_p95_ms": 0.009,
+      "stm32h723_board_latency_ms": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_flash_kb": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_ram_kb": "PENDING_STM32H723_HARDWARE_RUN"
+    },
+    {
+      "model": "DepthwiseSepTCN",
+      "slug": "depthwisesep_tcn",
+      "params": 20742,
+      "macs": 713600,
+      "macs_millions": 0.7136,
+      "flops": 1427200,
+      "peak_act_layer": "block1.add",
+      "variant": "FP32",
+      "onnx_file": "depthwisesep_tcn_fp32.onnx",
+      "onnx_file_kb": 86.18,
+      "weights_kb_analytical": 81.0234,
+      "peak_act_kb_analytical": 36.0,
+      "test_accuracy_pct": 95.962,
+      "test_macro_f1_pct": 95.9555,
+      "delta_acc_vs_fp32_pct": 0.0,
+      "delta_f1_vs_fp32_pct": 0.0,
+      "logit_mean_abs_err": 0.0,
+      "logit_max_abs_err": 0.0,
+      "logit_cosine_sim": 1.0,
+      "pred_agreement_vs_fp32_pct": 100.0,
+      "host_ort_mean_ms": 0.05193,
+      "host_ort_median_ms": 0.05058,
+      "host_ort_p95_ms": 0.05637,
+      "stm32h723_board_latency_ms": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_flash_kb": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_ram_kb": "PENDING_STM32H723_HARDWARE_RUN"
+    },
+    {
+      "model": "DepthwiseSepTCN",
+      "slug": "depthwisesep_tcn",
+      "params": 20742,
+      "macs": 713600,
+      "macs_millions": 0.7136,
+      "flops": 1427200,
+      "peak_act_layer": "block1.add",
+      "variant": "PTQ-INT8",
+      "onnx_file": "depthwisesep_tcn_int8_qdq.onnx",
+      "onnx_file_kb": 54.66,
+      "weights_kb_analytical": 20.2559,
+      "peak_act_kb_analytical": 9.0,
+      "test_accuracy_pct": 95.8941,
+      "test_macro_f1_pct": 95.8947,
+      "delta_acc_vs_fp32_pct": -0.0679,
+      "delta_f1_vs_fp32_pct": -0.0608,
+      "logit_mean_abs_err": 0.059158,
+      "logit_max_abs_err": 3.066499,
+      "logit_cosine_sim": 0.997607,
+      "pred_agreement_vs_fp32_pct": 99.6607,
+      "host_ort_mean_ms": 0.03815,
+      "host_ort_median_ms": 0.03967,
+      "host_ort_p95_ms": 0.04075,
+      "stm32h723_board_latency_ms": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_flash_kb": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_ram_kb": "PENDING_STM32H723_HARDWARE_RUN"
+    },
+    {
+      "model": "DepthwiseSepTCN",
+      "slug": "depthwisesep_tcn",
+      "params": 20742,
+      "macs": 713600,
+      "macs_millions": 0.7136,
+      "flops": 1427200,
+      "peak_act_layer": "block1.add",
+      "variant": "QAT-INT8",
+      "onnx_file": "depthwisesep_tcn_qat_int8_qdq.onnx",
+      "onnx_file_kb": 54.67,
+      "weights_kb_analytical": 20.2559,
+      "peak_act_kb_analytical": 9.0,
+      "test_accuracy_pct": 95.453,
+      "test_macro_f1_pct": 95.4568,
+      "delta_acc_vs_fp32_pct": -0.509,
+      "delta_f1_vs_fp32_pct": -0.4987,
+      "logit_mean_abs_err": 0.055112,
+      "logit_max_abs_err": 2.967539,
+      "logit_cosine_sim": 0.998259,
+      "pred_agreement_vs_fp32_pct": 98.982,
+      "host_ort_mean_ms": 0.03282,
+      "host_ort_median_ms": 0.03146,
+      "host_ort_p95_ms": 0.03717,
+      "stm32h723_board_latency_ms": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_flash_kb": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_ram_kb": "PENDING_STM32H723_HARDWARE_RUN"
+    },
+    {
+      "model": "CompactRes1DCNN",
+      "slug": "compact_res_1dcnn",
+      "params": 58390,
+      "macs": 1841536,
+      "macs_millions": 1.841536,
+      "flops": 3683072,
+      "peak_act_layer": "stage1.add",
+      "variant": "FP32",
+      "onnx_file": "compact_res_1dcnn_fp32.onnx",
+      "onnx_file_kb": 232.19,
+      "weights_kb_analytical": 228.0859,
+      "peak_act_kb_analytical": 24.0,
+      "test_accuracy_pct": 92.7723,
+      "test_macro_f1_pct": 92.8213,
+      "delta_acc_vs_fp32_pct": 0.0,
+      "delta_f1_vs_fp32_pct": 0.0,
+      "logit_mean_abs_err": 0.0,
+      "logit_max_abs_err": 0.0,
+      "logit_cosine_sim": 1.0,
+      "pred_agreement_vs_fp32_pct": 100.0,
+      "host_ort_mean_ms": 0.05465,
+      "host_ort_median_ms": 0.0535,
+      "host_ort_p95_ms": 0.05958,
+      "stm32h723_board_latency_ms": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_flash_kb": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_ram_kb": "PENDING_STM32H723_HARDWARE_RUN"
+    },
+    {
+      "model": "CompactRes1DCNN",
+      "slug": "compact_res_1dcnn",
+      "params": 58390,
+      "macs": 1841536,
+      "macs_millions": 1.841536,
+      "flops": 3683072,
+      "peak_act_layer": "stage1.add",
+      "variant": "PTQ-INT8",
+      "onnx_file": "compact_res_1dcnn_int8_qdq.onnx",
+      "onnx_file_kb": 84.19,
+      "weights_kb_analytical": 57.0215,
+      "peak_act_kb_analytical": 6.0,
+      "test_accuracy_pct": 92.8741,
+      "test_macro_f1_pct": 92.9148,
+      "delta_acc_vs_fp32_pct": 0.1018,
+      "delta_f1_vs_fp32_pct": 0.0935,
+      "logit_mean_abs_err": 0.024394,
+      "logit_max_abs_err": 0.614246,
+      "logit_cosine_sim": 0.999757,
+      "pred_agreement_vs_fp32_pct": 99.5249,
+      "host_ort_mean_ms": 0.03701,
+      "host_ort_median_ms": 0.03646,
+      "host_ort_p95_ms": 0.04022,
+      "stm32h723_board_latency_ms": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_flash_kb": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_ram_kb": "PENDING_STM32H723_HARDWARE_RUN"
+    },
+    {
+      "model": "CompactRes1DCNN",
+      "slug": "compact_res_1dcnn",
+      "params": 58390,
+      "macs": 1841536,
+      "macs_millions": 1.841536,
+      "flops": 3683072,
+      "peak_act_layer": "stage1.add",
+      "variant": "QAT-INT8",
+      "onnx_file": "compact_res_1dcnn_qat_int8_qdq.onnx",
+      "onnx_file_kb": 84.19,
+      "weights_kb_analytical": 57.0215,
+      "peak_act_kb_analytical": 6.0,
+      "test_accuracy_pct": 92.1615,
+      "test_macro_f1_pct": 92.1935,
+      "delta_acc_vs_fp32_pct": -0.6108,
+      "delta_f1_vs_fp32_pct": -0.6278,
+      "logit_mean_abs_err": 0.035019,
+      "logit_max_abs_err": 1.539981,
+      "logit_cosine_sim": 0.999376,
+      "pred_agreement_vs_fp32_pct": 97.6247,
+      "host_ort_mean_ms": 0.03687,
+      "host_ort_median_ms": 0.03658,
+      "host_ort_p95_ms": 0.03938,
+      "stm32h723_board_latency_ms": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_flash_kb": "PENDING_STM32H723_HARDWARE_RUN",
+      "stm32h723_measured_ram_kb": "PENDING_STM32H723_HARDWARE_RUN"
+    }
+  ],
+  "model_details": {
+    "UltraTiny1DCNN": {
+      "slug": "ultratiny_1dcnn",
+      "train_stats": {
+        "epochs": 45,
+        "final_train_loss": 0.32567,
+        "final_train_acc_pct": 96.15,
+        "train_time_s": 20.85
+      },
+      "qat_train_stats": {
+        "qat_epochs": 18,
+        "final_qat_train_loss": 0.2245,
+        "final_qat_train_acc_pct": 96.94,
+        "qat_time_s": 54.87
+      },
+      "bn_fuse_max_abs_err": 1.6689300537109375e-06,
+      "pytorch_vs_onnx_fp32_parity": {
+        "max_abs_err": 7.152557373046875e-07,
+        "mean_abs_err": 4.2607403827332746e-08,
+        "mean_cosine_sim": 1.0,
+        "argmax_agreement_pct": 100.0
+      },
+      "ptq_vs_fp32_parity": {
+        "max_abs_err": 1.4650235176086426,
+        "mean_abs_err": 0.022578533738851547,
+        "mean_cosine_sim": 0.9998359680175781,
+        "argmax_agreement_pct": 99.6267
+      },
+      "qat_int8_vs_qat_fp32_parity": {
+        "max_abs_err": 0.8655569553375244,
+        "mean_abs_err": 0.02613614685833454,
+        "mean_cosine_sim": 0.9998179078102112,
+        "argmax_agreement_pct": 99.6267
+      },
+      "qat_int8_vs_base_fp32_parity": {
+        "max_abs_err": 1.906099796295166,
+        "mean_abs_err": 0.216566264629364,
+        "mean_cosine_sim": 0.99659264087677,
+        "argmax_agreement_pct": 99.0838
+      },
+      "m7_analytical_profile": {
+        "model_name": "UltraTiny1DCNN",
+        "input_shape": [
+          1,
+          9,
+          128
+        ],
+        "total_params": 6966,
+        "weight_params": 6864,
+        "bias_params": 102,
+        "fp32_weights_kb": 27.2109,
+        "int8_weights_kb": 6.8027,
+        "cmsis_int8_weights_int32_bias_kb": 7.1016,
+        "total_macs": 153792,
+        "total_flops": 307584,
+        "macs_millions": 0.153792,
+        "peak_activation_elems": 2176,
+        "peak_activation_layer": "features.0.conv",
+        "analytical_peak_act_fp32_kb": 8.5,
+        "analytical_peak_act_int8_kb": 2.125,
+        "estimate_note": "Analytical lower-bound peak activation tensor-pair estimate under ping-pong buffering BEFORE STEdgeAI graph memory planning, CMSIS-NN im2col scratch buffers, and firmware runtime overhead. Not a physical STM32H723 measurement.",
+        "layers": [
+          {
+            "name": "features.0.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                9,
+                128
+              ]
+            ],
+            "output_shape": [
+              1,
+              16,
+              64
+            ],
+            "params": 736,
+            "macs": 46080,
+            "flops": 92160,
+            "live_activation_elems": 2176,
+            "live_activation_fp32_kb": 8.5,
+            "live_activation_int8_kb": 2.125
+          },
+          {
+            "name": "features.1.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                16,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              24,
+              32
+            ],
+            "params": 1944,
+            "macs": 61440,
+            "flops": 122880,
+            "live_activation_elems": 1792,
+            "live_activation_fp32_kb": 7.0,
+            "live_activation_int8_kb": 1.75
+          },
+          {
+            "name": "features.2.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                24,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              24,
+              16
+            ],
+            "params": 1752,
+            "macs": 27648,
+            "flops": 55296,
+            "live_activation_elems": 1152,
+            "live_activation_fp32_kb": 4.5,
+            "live_activation_int8_kb": 1.125
+          },
+          {
+            "name": "features.3.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                24,
+                16
+              ]
+            ],
+            "output_shape": [
+              1,
+              32,
+              8
+            ],
+            "params": 2336,
+            "macs": 18432,
+            "flops": 36864,
+            "live_activation_elems": 640,
+            "live_activation_fp32_kb": 2.5,
+            "live_activation_int8_kb": 0.625
+          },
+          {
+            "name": "gap",
+            "layer_type": "AdaptiveAvgPool1d",
+            "input_shapes": [
+              [
+                1,
+                32,
+                8
+              ]
+            ],
+            "output_shape": [
+              1,
+              32,
+              1
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 288,
+            "live_activation_fp32_kb": 1.125,
+            "live_activation_int8_kb": 0.2812
+          },
+          {
+            "name": "classifier",
+            "layer_type": "Linear",
+            "input_shapes": [
+              [
+                1,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              6
+            ],
+            "params": 198,
+            "macs": 192,
+            "flops": 384,
+            "live_activation_elems": 38,
+            "live_activation_fp32_kb": 0.1484,
+            "live_activation_int8_kb": 0.0371
+          }
+        ]
+      }
+    },
+    "DepthwiseSepTCN": {
+      "slug": "depthwisesep_tcn",
+      "train_stats": {
+        "epochs": 45,
+        "final_train_loss": 0.25803,
+        "final_train_acc_pct": 99.71,
+        "train_time_s": 87.48
+      },
+      "qat_train_stats": {
+        "qat_epochs": 18,
+        "final_qat_train_loss": 0.17157,
+        "final_qat_train_acc_pct": 99.59,
+        "qat_time_s": 142.6
+      },
+      "bn_fuse_max_abs_err": 4.410743713378906e-06,
+      "pytorch_vs_onnx_fp32_parity": {
+        "max_abs_err": 2.7418136596679688e-06,
+        "mean_abs_err": 2.1695268515031785e-07,
+        "mean_cosine_sim": 1.0,
+        "argmax_agreement_pct": 100.0
+      },
+      "ptq_vs_fp32_parity": {
+        "max_abs_err": 3.0664987564086914,
+        "mean_abs_err": 0.059158213436603546,
+        "mean_cosine_sim": 0.9976068139076233,
+        "argmax_agreement_pct": 99.6607
+      },
+      "qat_int8_vs_qat_fp32_parity": {
+        "max_abs_err": 2.9675393104553223,
+        "mean_abs_err": 0.055112190544605255,
+        "mean_cosine_sim": 0.9982591271400452,
+        "argmax_agreement_pct": 99.3553
+      },
+      "qat_int8_vs_base_fp32_parity": {
+        "max_abs_err": 3.245173454284668,
+        "mean_abs_err": 0.21667246520519257,
+        "mean_cosine_sim": 0.9943404197692871,
+        "argmax_agreement_pct": 98.982
+      },
+      "m7_analytical_profile": {
+        "model_name": "DepthwiseSepTCN",
+        "input_shape": [
+          1,
+          9,
+          128
+        ],
+        "total_params": 20742,
+        "weight_params": 20144,
+        "bias_params": 598,
+        "fp32_weights_kb": 81.0234,
+        "int8_weights_kb": 20.2559,
+        "cmsis_int8_weights_int32_bias_kb": 22.0078,
+        "total_macs": 713600,
+        "total_flops": 1427200,
+        "macs_millions": 0.7136,
+        "peak_activation_elems": 9216,
+        "peak_activation_layer": "block1.add",
+        "analytical_peak_act_fp32_kb": 36.0,
+        "analytical_peak_act_int8_kb": 9.0,
+        "estimate_note": "Analytical lower-bound peak activation tensor-pair estimate under ping-pong buffering BEFORE STEdgeAI graph memory planning, CMSIS-NN im2col scratch buffers, and firmware runtime overhead. Not a physical STM32H723 measurement.",
+        "layers": [
+          {
+            "name": "stem.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                9,
+                128
+              ]
+            ],
+            "output_shape": [
+              1,
+              32,
+              64
+            ],
+            "params": 1472,
+            "macs": 92160,
+            "flops": 184320,
+            "live_activation_elems": 3200,
+            "live_activation_fp32_kb": 12.5,
+            "live_activation_int8_kb": 3.125
+          },
+          {
+            "name": "block1.skip.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                32,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              48,
+              64
+            ],
+            "params": 1584,
+            "macs": 98304,
+            "flops": 196608,
+            "live_activation_elems": 5120,
+            "live_activation_fp32_kb": 20.0,
+            "live_activation_int8_kb": 5.0
+          },
+          {
+            "name": "block1.dw.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                32,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              32,
+              64
+            ],
+            "params": 192,
+            "macs": 10240,
+            "flops": 20480,
+            "live_activation_elems": 4096,
+            "live_activation_fp32_kb": 16.0,
+            "live_activation_int8_kb": 4.0
+          },
+          {
+            "name": "block1.pw.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                32,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              48,
+              64
+            ],
+            "params": 1584,
+            "macs": 98304,
+            "flops": 196608,
+            "live_activation_elems": 5120,
+            "live_activation_fp32_kb": 20.0,
+            "live_activation_int8_kb": 5.0
+          },
+          {
+            "name": "block1.add",
+            "layer_type": "ResidualAdd",
+            "input_shapes": [
+              [
+                1,
+                48,
+                64
+              ],
+              [
+                1,
+                48,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              48,
+              64
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 9216,
+            "live_activation_fp32_kb": 36.0,
+            "live_activation_int8_kb": 9.0
+          },
+          {
+            "name": "pool1",
+            "layer_type": "AvgPool1d",
+            "input_shapes": [
+              [
+                1,
+                48,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              48,
+              32
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 4608,
+            "live_activation_fp32_kb": 18.0,
+            "live_activation_int8_kb": 4.5
+          },
+          {
+            "name": "block2.skip.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                48,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              32
+            ],
+            "params": 3136,
+            "macs": 98304,
+            "flops": 196608,
+            "live_activation_elems": 3584,
+            "live_activation_fp32_kb": 14.0,
+            "live_activation_int8_kb": 3.5
+          },
+          {
+            "name": "block2.dw.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                48,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              48,
+              32
+            ],
+            "params": 288,
+            "macs": 7680,
+            "flops": 15360,
+            "live_activation_elems": 3072,
+            "live_activation_fp32_kb": 12.0,
+            "live_activation_int8_kb": 3.0
+          },
+          {
+            "name": "block2.pw.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                48,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              32
+            ],
+            "params": 3136,
+            "macs": 98304,
+            "flops": 196608,
+            "live_activation_elems": 3584,
+            "live_activation_fp32_kb": 14.0,
+            "live_activation_int8_kb": 3.5
+          },
+          {
+            "name": "block2.add",
+            "layer_type": "ResidualAdd",
+            "input_shapes": [
+              [
+                1,
+                64,
+                32
+              ],
+              [
+                1,
+                64,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              32
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 6144,
+            "live_activation_fp32_kb": 24.0,
+            "live_activation_int8_kb": 6.0
+          },
+          {
+            "name": "block3.dw.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                64,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              32
+            ],
+            "params": 384,
+            "macs": 10240,
+            "flops": 20480,
+            "live_activation_elems": 4096,
+            "live_activation_fp32_kb": 16.0,
+            "live_activation_int8_kb": 4.0
+          },
+          {
+            "name": "block3.pw.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                64,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              32
+            ],
+            "params": 4160,
+            "macs": 131072,
+            "flops": 262144,
+            "live_activation_elems": 4096,
+            "live_activation_fp32_kb": 16.0,
+            "live_activation_int8_kb": 4.0
+          },
+          {
+            "name": "block3.add",
+            "layer_type": "ResidualAdd",
+            "input_shapes": [
+              [
+                1,
+                64,
+                32
+              ],
+              [
+                1,
+                64,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              32
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 6144,
+            "live_activation_fp32_kb": 24.0,
+            "live_activation_int8_kb": 6.0
+          },
+          {
+            "name": "pool2",
+            "layer_type": "AvgPool1d",
+            "input_shapes": [
+              [
+                1,
+                64,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              16
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 3072,
+            "live_activation_fp32_kb": 12.0,
+            "live_activation_int8_kb": 3.0
+          },
+          {
+            "name": "block4.dw.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                64,
+                16
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              16
+            ],
+            "params": 256,
+            "macs": 3072,
+            "flops": 6144,
+            "live_activation_elems": 2048,
+            "live_activation_fp32_kb": 8.0,
+            "live_activation_int8_kb": 2.0
+          },
+          {
+            "name": "block4.pw.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                64,
+                16
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              16
+            ],
+            "params": 4160,
+            "macs": 65536,
+            "flops": 131072,
+            "live_activation_elems": 2048,
+            "live_activation_fp32_kb": 8.0,
+            "live_activation_int8_kb": 2.0
+          },
+          {
+            "name": "block4.add",
+            "layer_type": "ResidualAdd",
+            "input_shapes": [
+              [
+                1,
+                64,
+                16
+              ],
+              [
+                1,
+                64,
+                16
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              16
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 3072,
+            "live_activation_fp32_kb": 12.0,
+            "live_activation_int8_kb": 3.0
+          },
+          {
+            "name": "gap",
+            "layer_type": "AdaptiveAvgPool1d",
+            "input_shapes": [
+              [
+                1,
+                64,
+                16
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              1
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 1088,
+            "live_activation_fp32_kb": 4.25,
+            "live_activation_int8_kb": 1.0625
+          },
+          {
+            "name": "classifier",
+            "layer_type": "Linear",
+            "input_shapes": [
+              [
+                1,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              6
+            ],
+            "params": 390,
+            "macs": 384,
+            "flops": 768,
+            "live_activation_elems": 70,
+            "live_activation_fp32_kb": 0.2734,
+            "live_activation_int8_kb": 0.0684
+          }
+        ]
+      }
+    },
+    "CompactRes1DCNN": {
+      "slug": "compact_res_1dcnn",
+      "train_stats": {
+        "epochs": 45,
+        "final_train_loss": 0.29813,
+        "final_train_acc_pct": 97.54,
+        "train_time_s": 31.21
+      },
+      "qat_train_stats": {
+        "qat_epochs": 18,
+        "final_qat_train_loss": 0.18809,
+        "final_qat_train_acc_pct": 98.71,
+        "qat_time_s": 37.99
+      },
+      "bn_fuse_max_abs_err": 1.9073486328125e-06,
+      "pytorch_vs_onnx_fp32_parity": {
+        "max_abs_err": 1.1920928955078125e-06,
+        "mean_abs_err": 1.1634713814601128e-07,
+        "mean_cosine_sim": 1.0,
+        "argmax_agreement_pct": 100.0
+      },
+      "ptq_vs_fp32_parity": {
+        "max_abs_err": 0.6142457723617554,
+        "mean_abs_err": 0.024393854662775993,
+        "mean_cosine_sim": 0.9997571706771851,
+        "argmax_agreement_pct": 99.5249
+      },
+      "qat_int8_vs_qat_fp32_parity": {
+        "max_abs_err": 1.5399813652038574,
+        "mean_abs_err": 0.035019438713788986,
+        "mean_cosine_sim": 0.9993764162063599,
+        "argmax_agreement_pct": 99.4571
+      },
+      "qat_int8_vs_base_fp32_parity": {
+        "max_abs_err": 2.5206961631774902,
+        "mean_abs_err": 0.26033279299736023,
+        "mean_cosine_sim": 0.9867282509803772,
+        "argmax_agreement_pct": 97.6247
+      },
+      "m7_analytical_profile": {
+        "model_name": "CompactRes1DCNN",
+        "input_shape": [
+          1,
+          9,
+          128
+        ],
+        "total_params": 58390,
+        "weight_params": 57952,
+        "bias_params": 438,
+        "fp32_weights_kb": 228.0859,
+        "int8_weights_kb": 57.0215,
+        "cmsis_int8_weights_int32_bias_kb": 58.3047,
+        "total_macs": 1841536,
+        "total_flops": 3683072,
+        "macs_millions": 1.841536,
+        "peak_activation_elems": 6144,
+        "peak_activation_layer": "stage1.add",
+        "analytical_peak_act_fp32_kb": 24.0,
+        "analytical_peak_act_int8_kb": 6.0,
+        "estimate_note": "Analytical lower-bound peak activation tensor-pair estimate under ping-pong buffering BEFORE STEdgeAI graph memory planning, CMSIS-NN im2col scratch buffers, and firmware runtime overhead. Not a physical STM32H723 measurement.",
+        "layers": [
+          {
+            "name": "stem.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                9,
+                128
+              ]
+            ],
+            "output_shape": [
+              1,
+              32,
+              64
+            ],
+            "params": 2048,
+            "macs": 129024,
+            "flops": 258048,
+            "live_activation_elems": 3200,
+            "live_activation_fp32_kb": 12.5,
+            "live_activation_int8_kb": 3.125
+          },
+          {
+            "name": "stage1.conv1.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                32,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              32,
+              64
+            ],
+            "params": 5152,
+            "macs": 327680,
+            "flops": 655360,
+            "live_activation_elems": 4096,
+            "live_activation_fp32_kb": 16.0,
+            "live_activation_int8_kb": 4.0
+          },
+          {
+            "name": "stage1.conv2.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                32,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              32,
+              64
+            ],
+            "params": 5152,
+            "macs": 327680,
+            "flops": 655360,
+            "live_activation_elems": 4096,
+            "live_activation_fp32_kb": 16.0,
+            "live_activation_int8_kb": 4.0
+          },
+          {
+            "name": "stage1.add",
+            "layer_type": "ResidualAdd",
+            "input_shapes": [
+              [
+                1,
+                32,
+                64
+              ],
+              [
+                1,
+                32,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              32,
+              64
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 6144,
+            "live_activation_fp32_kb": 24.0,
+            "live_activation_int8_kb": 6.0
+          },
+          {
+            "name": "stage2.skip.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                32,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              48,
+              32
+            ],
+            "params": 1584,
+            "macs": 49152,
+            "flops": 98304,
+            "live_activation_elems": 3584,
+            "live_activation_fp32_kb": 14.0,
+            "live_activation_int8_kb": 3.5
+          },
+          {
+            "name": "stage2.conv1.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                32,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              48,
+              32
+            ],
+            "params": 7728,
+            "macs": 245760,
+            "flops": 491520,
+            "live_activation_elems": 3584,
+            "live_activation_fp32_kb": 14.0,
+            "live_activation_int8_kb": 3.5
+          },
+          {
+            "name": "stage2.conv2.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                48,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              48,
+              32
+            ],
+            "params": 11568,
+            "macs": 368640,
+            "flops": 737280,
+            "live_activation_elems": 3072,
+            "live_activation_fp32_kb": 12.0,
+            "live_activation_int8_kb": 3.0
+          },
+          {
+            "name": "stage2.add",
+            "layer_type": "ResidualAdd",
+            "input_shapes": [
+              [
+                1,
+                48,
+                32
+              ],
+              [
+                1,
+                48,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              48,
+              32
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 4608,
+            "live_activation_fp32_kb": 18.0,
+            "live_activation_int8_kb": 4.5
+          },
+          {
+            "name": "stage3.skip.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                48,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              16
+            ],
+            "params": 3136,
+            "macs": 49152,
+            "flops": 98304,
+            "live_activation_elems": 2560,
+            "live_activation_fp32_kb": 10.0,
+            "live_activation_int8_kb": 2.5
+          },
+          {
+            "name": "stage3.conv1.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                48,
+                32
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              16
+            ],
+            "params": 9280,
+            "macs": 147456,
+            "flops": 294912,
+            "live_activation_elems": 2560,
+            "live_activation_fp32_kb": 10.0,
+            "live_activation_int8_kb": 2.5
+          },
+          {
+            "name": "stage3.conv2.conv",
+            "layer_type": "Conv1d",
+            "input_shapes": [
+              [
+                1,
+                64,
+                16
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              16
+            ],
+            "params": 12352,
+            "macs": 196608,
+            "flops": 393216,
+            "live_activation_elems": 2048,
+            "live_activation_fp32_kb": 8.0,
+            "live_activation_int8_kb": 2.0
+          },
+          {
+            "name": "stage3.add",
+            "layer_type": "ResidualAdd",
+            "input_shapes": [
+              [
+                1,
+                64,
+                16
+              ],
+              [
+                1,
+                64,
+                16
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              16
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 3072,
+            "live_activation_fp32_kb": 12.0,
+            "live_activation_int8_kb": 3.0
+          },
+          {
+            "name": "gap",
+            "layer_type": "AdaptiveAvgPool1d",
+            "input_shapes": [
+              [
+                1,
+                64,
+                16
+              ]
+            ],
+            "output_shape": [
+              1,
+              64,
+              1
+            ],
+            "params": 0,
+            "macs": 0,
+            "flops": 0,
+            "live_activation_elems": 1088,
+            "live_activation_fp32_kb": 4.25,
+            "live_activation_int8_kb": 1.0625
+          },
+          {
+            "name": "classifier",
+            "layer_type": "Linear",
+            "input_shapes": [
+              [
+                1,
+                64
+              ]
+            ],
+            "output_shape": [
+              1,
+              6
+            ],
+            "params": 390,
+            "macs": 384,
+            "flops": 768,
+            "live_activation_elems": 70,
+            "live_activation_fp32_kb": 0.2734,
+            "live_activation_int8_kb": 0.0684
+          }
+        ]
+      }
+    }
+  }
+}
