@@ -1,0 +1,257 @@
+{
+  "dataset": "HuGaDB v2 (18 real subjects, 35,429 contiguous windows, 8 core activities)",
+  "cv_protocol": "Strictly subject-disjoint 6-fold GroupKFold (0 leakage)",
+  "elapsed_s": 422.87,
+  "teacher_6imu": {
+    "params": 116808,
+    "oof_accuracy_pct": 96.31,
+    "oof_macro_f1_pct": 96.26,
+    "fold_mean_f1_pct": 96.36,
+    "fold_std_f1_pct": 1.87,
+    "folds": [
+      {
+        "fold": 0,
+        "test_subjects": [
+          "S02",
+          "S06",
+          "S11"
+        ],
+        "accuracy_pct": 97.18,
+        "macro_f1_pct": 96.1
+      },
+      {
+        "fold": 1,
+        "test_subjects": [
+          "S01",
+          "S09",
+          "S12"
+        ],
+        "accuracy_pct": 97.63,
+        "macro_f1_pct": 95.49
+      },
+      {
+        "fold": 2,
+        "test_subjects": [
+          "S04",
+          "S07",
+          "S10"
+        ],
+        "accuracy_pct": 97.95,
+        "macro_f1_pct": 97.55
+      },
+      {
+        "fold": 3,
+        "test_subjects": [
+          "S05",
+          "S17",
+          "S18"
+        ],
+        "accuracy_pct": 95.52,
+        "macro_f1_pct": 96.35
+      },
+      {
+        "fold": 4,
+        "test_subjects": [
+          "S03",
+          "S08",
+          "S13"
+        ],
+        "accuracy_pct": 90.25,
+        "macro_f1_pct": 93.26
+      },
+      {
+        "fold": 5,
+        "test_subjects": [
+          "S14",
+          "S15",
+          "S16"
+        ],
+        "accuracy_pct": 99.23,
+        "macro_f1_pct": 99.38
+      }
+    ]
+  },
+  "student_2imu_ce": {
+    "params": 8280,
+    "nominal_oof_accuracy_pct": 97.79,
+    "nominal_oof_macro_f1_pct": 97.38,
+    "tilt20_oof_accuracy_pct": 93.5,
+    "tilt20_oof_macro_f1_pct": 89.92,
+    "folds": [
+      {
+        "fold": 0,
+        "test_subjects": [
+          "S02",
+          "S06",
+          "S11"
+        ],
+        "nominal_acc_pct": 97.61,
+        "nominal_macro_f1_pct": 97.41,
+        "tilt20_acc_pct": 94.14,
+        "tilt20_macro_f1_pct": 93.42
+      },
+      {
+        "fold": 1,
+        "test_subjects": [
+          "S01",
+          "S09",
+          "S12"
+        ],
+        "nominal_acc_pct": 98.14,
+        "nominal_macro_f1_pct": 98.39,
+        "tilt20_acc_pct": 93.31,
+        "tilt20_macro_f1_pct": 87.03
+      },
+      {
+        "fold": 2,
+        "test_subjects": [
+          "S04",
+          "S07",
+          "S10"
+        ],
+        "nominal_acc_pct": 98.59,
+        "nominal_macro_f1_pct": 97.71,
+        "tilt20_acc_pct": 90.73,
+        "tilt20_macro_f1_pct": 84.93
+      },
+      {
+        "fold": 3,
+        "test_subjects": [
+          "S05",
+          "S17",
+          "S18"
+        ],
+        "nominal_acc_pct": 98.52,
+        "nominal_macro_f1_pct": 96.55,
+        "tilt20_acc_pct": 98.1,
+        "tilt20_macro_f1_pct": 97.52
+      },
+      {
+        "fold": 4,
+        "test_subjects": [
+          "S03",
+          "S08",
+          "S13"
+        ],
+        "nominal_acc_pct": 94.95,
+        "nominal_macro_f1_pct": 95.33,
+        "tilt20_acc_pct": 89.37,
+        "tilt20_macro_f1_pct": 85.15
+      },
+      {
+        "fold": 5,
+        "test_subjects": [
+          "S14",
+          "S15",
+          "S16"
+        ],
+        "nominal_acc_pct": 98.79,
+        "nominal_macro_f1_pct": 99.15,
+        "tilt20_acc_pct": 95.2,
+        "tilt20_macro_f1_pct": 96.85
+      }
+    ]
+  },
+  "student_2imu_kd": {
+    "params": 8280,
+    "nominal_oof_accuracy_pct": 97.87,
+    "nominal_oof_macro_f1_pct": 97.07,
+    "tilt20_oof_accuracy_pct": 94.14,
+    "tilt20_oof_macro_f1_pct": 90.34,
+    "delta_vs_ce_nominal_f1_pct": -0.31,
+    "delta_vs_ce_tilt20_f1_pct": 0.42,
+    "paired_fold_wins_nominal": "3/6",
+    "paired_fold_wins_tilt20": "3/6",
+    "param_compression_ratio": 14.11,
+    "folds": [
+      {
+        "fold": 0,
+        "test_subjects": [
+          "S02",
+          "S06",
+          "S11"
+        ],
+        "nominal_acc_pct": 97.71,
+        "nominal_macro_f1_pct": 97.27,
+        "tilt20_acc_pct": 96.34,
+        "tilt20_macro_f1_pct": 95.01
+      },
+      {
+        "fold": 1,
+        "test_subjects": [
+          "S01",
+          "S09",
+          "S12"
+        ],
+        "nominal_acc_pct": 98.43,
+        "nominal_macro_f1_pct": 98.38,
+        "tilt20_acc_pct": 91.25,
+        "tilt20_macro_f1_pct": 85.89
+      },
+      {
+        "fold": 2,
+        "test_subjects": [
+          "S04",
+          "S07",
+          "S10"
+        ],
+        "nominal_acc_pct": 98.72,
+        "nominal_macro_f1_pct": 98.12,
+        "tilt20_acc_pct": 90.25,
+        "tilt20_macro_f1_pct": 79.53
+      },
+      {
+        "fold": 3,
+        "test_subjects": [
+          "S05",
+          "S17",
+          "S18"
+        ],
+        "nominal_acc_pct": 97.73,
+        "nominal_macro_f1_pct": 94.03,
+        "tilt20_acc_pct": 98.18,
+        "tilt20_macro_f1_pct": 97.71
+      },
+      {
+        "fold": 4,
+        "test_subjects": [
+          "S03",
+          "S08",
+          "S13"
+        ],
+        "nominal_acc_pct": 95.4,
+        "nominal_macro_f1_pct": 95.72,
+        "tilt20_acc_pct": 94.63,
+        "tilt20_macro_f1_pct": 94.43
+      },
+      {
+        "fold": 5,
+        "test_subjects": [
+          "S14",
+          "S15",
+          "S16"
+        ],
+        "nominal_acc_pct": 99.16,
+        "nominal_macro_f1_pct": 99.48,
+        "tilt20_acc_pct": 94.36,
+        "tilt20_macro_f1_pct": 96.19
+      }
+    ]
+  },
+  "edge_int8_export": {
+    "fp32_onnx_path": "exported_models/hugadb_2imu_kd_student_fp32.onnx",
+    "int8_onnx_path": "exported_models/hugadb_2imu_kd_student_int8_qdq.onnx",
+    "fp32_onnx_kb": 38.48,
+    "int8_onnx_kb": 35.58,
+    "student_params": 7960,
+    "theoretical_int8_weights_kb": 7.77,
+    "max_future_leakage": 0.0,
+    "pytorch_vs_ort_fp32_max_abs_err": 3.993511199951172e-06,
+    "fold0_fp32_accuracy_pct": 97.71,
+    "fold0_int8_accuracy_pct": 97.84,
+    "fold0_fp32_macro_f1_pct": 97.27,
+    "fold0_int8_macro_f1_pct": 97.59,
+    "fold0_int8_delta_f1_pct": 0.33,
+    "fp32_vs_int8_top1_agreement_pct": 99.79
+  }
+}

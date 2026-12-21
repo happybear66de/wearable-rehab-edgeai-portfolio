@@ -1,0 +1,4 @@
+model,sensors,params,nominal_oof_acc_pct,nominal_oof_f1_pct,tilt20_oof_acc_pct,tilt20_oof_f1_pct
+Full6IMUTeacherTCN,6,116808,96.31,96.26,,
+Causal2IMUStudent_CE,2,8280,97.79,97.38,93.5,89.92
+Causal2IMUStudent_KD,2,8280,97.87,97.07,94.14,90.34

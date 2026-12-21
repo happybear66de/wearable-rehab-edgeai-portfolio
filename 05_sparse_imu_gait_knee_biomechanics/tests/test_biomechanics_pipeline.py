@@ -373,3 +373,79 @@ def test_zero_pii_leakage_across_module() -> None:
             txt = path.read_text(encoding="utf-8", errors="ignore")
             for tok in forbidden:
                 assert tok not in txt, f"Forbidden PII token found in {path}"
+
+
+# ---------------------------------------------------------------------------
+# 6. Cross-Sensor Knowledge Distillation (6-IMU -> 2-IMU) Architecture Tests
+# ---------------------------------------------------------------------------
+
+def test_kd_student_strict_causality_and_bn_fusion_parity() -> None:
+    """Verify 2-IMU KD Student has 0.0 future leakage and exact Conv+BN fusion parity (<1e-5)."""
+    from src.cross_sensor_kd_benchmark import (
+        CausalSparse2IMUStudentTCN,
+        CrossSensorDistillationLoss,
+        Full6IMUTeacherTCN,
+        fuse_student_model,
+    )
+
+    torch.manual_seed(123)
+    student = CausalSparse2IMUStudentTCN(in_ch=12, num_classes=8)
+    teacher = Full6IMUTeacherTCN(in_ch=36, num_classes=8).eval()
+    kd_loss_fn = CrossSensorDistillationLoss(student_dim=48, teacher_dim=64)
+
+    # Update BN running statistics in train mode first
+    student.train()
+    x12 = torch.randn(6, 12, 48) * 2.0 + 0.5
+    x36 = torch.randn(6, 36, 48)
+    y = torch.randint(0, 8, (6,))
+    s_lg, s_ft = student(x12, return_feat=True)
+    with torch.no_grad():
+        t_lg, t_ft = teacher(x36, return_feat=True)
+    loss = kd_loss_fn(s_lg, s_ft, t_lg, t_ft, y)
+    assert torch.isfinite(loss), f"Non-finite KD loss: {loss}"
+    loss.backward()
+    for p in student.parameters():
+        if p.requires_grad:
+            assert p.grad is not None and torch.all(torch.isfinite(p.grad))
+
+    # Exact BN fusion equivalence
+    student.eval()
+    fused = fuse_student_model(student)
+    x_eval = torch.randn(4, 12, 48)
+    with torch.no_grad():
+        out_raw = student(x_eval)
+        out_fused = fused(x_eval)
+    assert float((out_raw - out_fused).abs().max().item()) < 1e-5
+
+    # Exact zero future leakage prior to global temporal pooling
+    x_pert = x_eval.clone()
+    x_pert[:, :, 30:] += 1e5
+    with torch.no_grad():
+        h_a = fused.b3(fused.b2(fused.b1(fused.stem(x_eval))))
+        h_b = fused.b3(fused.b2(fused.b1(fused.stem(x_pert))))
+        past_diff = float((h_a[:, :, :30] - h_b[:, :, :30]).abs().max().item())
+        fut_diff = float((h_a[:, :, 30:] - h_b[:, :, 30:]).abs().max().item())
+    assert past_diff == 0.0, f"Future perturbation leaked into past KD student features: {past_diff}"
+    assert fut_diff > 1.0, "KD student did not respond to future perturbation"
+
+
+def test_cross_sensor_kd_benchmark_artifacts_and_int8_parity() -> None:
+    """Verify 6-to-2 cross-sensor KD results JSON, figure, and per-channel INT8 ONNX parity."""
+    res_path = MOD_ROOT / "results" / "cross_sensor_kd_benchmark.json"
+    fig_path = MOD_ROOT / "figures" / "fig5_cross_sensor_kd_distillation.png"
+    fp32_onnx = MOD_ROOT / "exported_models" / "hugadb_2imu_kd_student_fp32.onnx"
+    int8_onnx = MOD_ROOT / "exported_models" / "hugadb_2imu_kd_student_int8_qdq.onnx"
+    assert res_path.exists() and fig_path.exists() and fig_path.stat().st_size > 40_000
+    assert fp32_onnx.exists() and int8_onnx.exists()
+
+    onnx.checker.check_model(onnx.load(str(fp32_onnx)))
+    onnx.checker.check_model(onnx.load(str(int8_onnx)))
+
+    rep = json.loads(res_path.read_text(encoding="utf-8"))
+    assert len(rep["student_2imu_kd"]["folds"]) == 6
+    assert rep["student_2imu_kd"]["nominal_oof_accuracy_pct"] > 95.0
+    assert rep["student_2imu_kd"]["param_compression_ratio"] > 10.0
+    q = rep["edge_int8_export"]
+    assert q["max_future_leakage"] == 0.0
+    assert q["pytorch_vs_ort_fp32_max_abs_err"] < 1e-4
+    assert q["fp32_vs_int8_top1_agreement_pct"] >= 99.0

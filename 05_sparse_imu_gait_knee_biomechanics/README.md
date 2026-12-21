@@ -46,26 +46,31 @@ A reproducible, zero-leakage Python & PyTorch engineering benchmark unifying **r
 │   ├── models.py                               # CausalDepthwiseSepTCN (+ BN fold), Simple1DCNN, BiGRU
 │   ├── knee_angle_regression.py                # 22-subject UCI #278 benchmark + window, channel & cohort-shift ablations
 │   ├── sparse_imu_ablation.py                  # 18-subject HuGaDB v2 placement, SO(3) misalignment & yaw invariance
+│   ├── cross_sensor_kd_benchmark.py            # 6-IMU -> 2-IMU strictly-causal Cross-Sensor KD + Static INT8 QDQ ONNX
 │   ├── export_quantized_tcn.py                 # BN-fused FP32 + Static INT8 QDQ ONNX export, causality & latency profiler
-│   └── plot_figures.py                         # Generates all 4 publication-grade 300-DPI figures
+│   └── plot_figures.py                         # Generates publication-grade 300-DPI figures (fig1-fig4)
 ├── exported_models/
 │   ├── causal_tcn_knee_fp32.onnx               # Opset-17 BN-fused FP32 ONNX (55.83 KB, zero BN ops)
 │   ├── causal_tcn_knee_int8_qdq.onnx           # Static INT8 QDQ ONNX (53.32 KB, 12.13 KB analytical INT8 weights)
+│   ├── hugadb_2imu_kd_student_fp32.onnx        # BN-fused 2-IMU KD Student FP32 ONNX (38.48 KB)
+│   ├── hugadb_2imu_kd_student_int8_qdq.onnx    # Per-channel Static INT8 QDQ KD Student (35.58 KB, 7.77 KB weights)
 │   └── onnx_parity_report.json                 # Exact BN-fold, PyTorch->ONNX, FP32->INT8, causality & latency telemetry
 ├── results/
 │   ├── dataset_audit.json                      # Complete forensic audit of 66 UCI #278 + 364 HuGaDB v2 files
 │   ├── knee_regression_benchmark.json / .csv   # Per-fold, per-subject, per-task & per-cohort UCI #278 metrics
 │   ├── knee_ablations.json                     # Window (250/500/1000 ms), channel dropout & Healthy<->Pathology shift
-│   └── sparse_imu_ablation.json / .csv         # HuGaDB placement, confusion matrices, SO(3) & ferromagnetic yaw sweeps
+│   ├── sparse_imu_ablation.json / .csv         # HuGaDB placement, confusion matrices, SO(3) & ferromagnetic yaw sweeps
+│   └── cross_sensor_kd_benchmark.json / .csv   # 6-fold 6-IMU Teacher -> 2-IMU Causal Student KD + INT8 parity report
 ├── figures/
 │   ├── fig1_uci278_audit_and_trajectories.png
 │   ├── fig2_knee_model_and_ablations.png
 │   ├── fig3_hugadb_sparse_imu_and_misalignment.png
-│   └── fig4_causal_tcn_quantization_and_latency.png
+│   ├── fig4_causal_tcn_quantization_and_latency.png
+│   └── fig5_cross_sensor_kd_distillation.png
 ├── notebooks/
 │   └── colab_sparse_imu_knee_biomechanics.ipynb # Validated Google Colab GPU reproduction notebook
 └── tests/
-    └── test_biomechanics_pipeline.py           # 17/17 passing pytest unit & integrity tests
+    └── test_biomechanics_pipeline.py           # 19/19 passing pytest unit & integrity tests
 ```
 
 ---
@@ -149,6 +154,22 @@ A reproducible, zero-leakage Python & PyTorch engineering benchmark unifying **r
 
 ---
 
+## Benchmark C: Cross-Sensor Knowledge Distillation (6-IMU Teacher → Strictly-Causal 2-IMU Edge Student)
+
+Under the identical 6-fold subject-independent `GroupKFold` split on real 18-subject HuGaDB v2 (`35,429` contiguous windows, 8 locomotion classes; `src/cross_sensor_kd_benchmark.py`, `results/cross_sensor_kd_benchmark.json`), we evaluate transferring bilateral 6-IMU (`36`-ch) knowledge into a **14.1× smaller**, strictly causal (`0.0` future leakage) magnetometer-free 2-IMU (`12`-ch, right thigh + shank) `DepthwiseSepTCN` edge student via Hinton logit KL + cosine penultimate-feature distillation (`T = 3.0`), tested under both `0°` nominal and fixed `20°` 3D $SO(3)$ mounting tilt:
+
+| Model | IMUs (Ch) | Params (Compression) | Nominal `0°` OOF Acc / Macro-F1 (%) | `20°` $SO(3)$ Tilt OOF Acc / Macro-F1 (%) | Key Takeaway |
+| :--- | :---: | ---: | :---: | :---: | :--- |
+| `Full6IMUTeacherTCN` | 6 (36) | 116,808 (1.0×) | 96.31 / 96.26 | — *(nominal ref)* | Un-augmented bilateral multi-sensor teacher |
+| `Causal2IMUStudent` (Standalone CE) | 2 (12) | 8,280 (**14.1×**) | 97.79 / **97.38** | 93.50 / 89.92 | Strictly causal 2-IMU student w/ `±15°` $SO(3)$ aug beats 6-IMU teacher nominally |
+| **`Causal2IMUStudent` (+6→2 KD)** | **2 (12)** | **8,280 (14.1×)** | **97.87** / 97.07 (`-0.31%`) | **94.14** (`+0.64%`) / **90.34** (`+0.42%`) | Gains at `20°` tilt (up to **`+9.28%`** on Fold 4), but mixed across folds (`3/6` wins) because the teacher itself lacks $SO(3)$ augmentation |
+
+- **Per-Channel Static INT8 QDQ Export (`exported_models/hugadb_2imu_kd_student_int8_qdq.onnx`)**: After BN folding (`7,960` fused params, **`7.77 KB` theoretical INT8 weights**, `35.58 KB` ONNX file, `max_future_leakage = 0.0`, PyTorch↔ORT FP32 max error `3.99e-6`), stratified 512-window train-only calibration + CMSIS-NN per-channel symmetric weight quantization achieves **`97.59%` Fold-0 unseen Macro-F1** (`+0.33%` vs. `97.27%` FP32, **`97.84%` accuracy**, **`99.79%` FP32-vs-INT8 top-1 agreement**), overcoming a `-17.14%` collapse observed under naive per-tensor / unshuffled calibration.
+
+![Cross-Sensor 6-IMU to 2-IMU Knowledge Distillation and Per-Fold Generalization](figures/fig5_cross_sensor_kd_distillation.png)
+
+---
+
 ## Edge Deployment Verification: Causal DS-TCN FP32 → Static INT8 QDQ ONNX
 
 Fold-0 `CausalDepthwiseSepTCN` (`input = [1, 12, 50]`, `100 Hz` real-time exoskeleton control loop, `610 ms` causal receptive field) was mathematically BN-folded (`max_abs_err = 4.58e-05`), exported to opset-17 ONNX (zero `BatchNormalization` ops), and statically quantized (`QDQ`, per-channel symmetric `QInt8` weights + per-tensor asymmetric `QInt8` activations) using **256 Fold-0 training windows only** (`exported_models/onnx_parity_report.json`):
@@ -184,7 +205,10 @@ python -m src.sparse_imu_ablation --data-dir /tmp/gait_data --out-dir . --seed 4
 python -m src.export_quantized_tcn --ckpt-path /tmp/gait_data/fold0_causal_tcn_ckpt.pt --out-dir .
 python -m src.plot_figures --data-dir /tmp/gait_data --out-dir .
 
-# 6. Run full automated unit & integrity verification suite (17/17 passing)
+# 5b. Run 6-fold 6-IMU -> 2-IMU Cross-Sensor Knowledge Distillation + Static INT8 QDQ export
+python -m src.cross_sensor_kd_benchmark --data-dir /tmp/gait_data --out-dir . --seed 42
+
+# 6. Run full automated unit & integrity verification suite (19/19 passing)
 pytest -v tests/test_biomechanics_pipeline.py
 ```
 
