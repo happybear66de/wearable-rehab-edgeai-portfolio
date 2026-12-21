@@ -1,0 +1,309 @@
+{
+  "unit_convention": "Binary embedded memory units: 1 KB = 1,024 B; 1 MB = 1,024 KB",
+  "equations": {
+    "m_peak": "M_peak = max_t [M_model(t) + M_act(t) + M_cand(t) + M_replay(t) + M_update(t) + M_runtime(t)]",
+    "m_candidate": "M_cand ≈ lambda_q * Delta * s_c"
+  },
+  "note": "Analytical engineering scenario model (not a claimed hardware measurement from reviewed NIDS papers).",
+  "tiers": [
+    {
+      "name": "MCU / Tiny Gateway (Cortex-M7, 256 KB SRAM)",
+      "sram_kb": 256.0,
+      "flash_kb": 512.0,
+      "m_model_sram_kb": 8.0,
+      "m_act_kb": 12.0,
+      "m_runtime_kb": 24.0,
+      "m_replay_kb": 64.0,
+      "m_update_kb": 96.0,
+      "scenario_lambda_q_per_s": 0.5,
+      "scenario_delta_s": 600.0,
+      "scenario_s_c_bytes": 256,
+      "m_cand_kb": 75.0,
+      "inference_only_ram_kb": 44.0,
+      "joint_closed_loop_ram_kb": 279.0,
+      "inference_fits": true,
+      "joint_loop_fits": false,
+      "joint_to_inference_ratio": 6.34
+    },
+    {
+      "name": "Mid-Tier IoT Gateway (512 KB SRAM SoC)",
+      "sram_kb": 512.0,
+      "flash_kb": 2048.0,
+      "m_model_sram_kb": 32.0,
+      "m_act_kb": 32.0,
+      "m_runtime_kb": 64.0,
+      "m_replay_kb": 128.0,
+      "m_update_kb": 160.0,
+      "scenario_lambda_q_per_s": 0.5,
+      "scenario_delta_s": 1800.0,
+      "scenario_s_c_bytes": 256,
+      "m_cand_kb": 225.0,
+      "inference_only_ram_kb": 128.0,
+      "joint_closed_loop_ram_kb": 641.0,
+      "inference_fits": true,
+      "joint_loop_fits": false,
+      "joint_to_inference_ratio": 5.01
+    },
+    {
+      "name": "Edge SBC / Micro-Server (RPi 3 B+ / Jetson, 1 GB RAM)",
+      "sram_kb": 1048576.0,
+      "flash_kb": 16777216.0,
+      "m_model_sram_kb": 256.0,
+      "m_act_kb": 512.0,
+      "m_runtime_kb": 65536.0,
+      "m_replay_kb": 4096.0,
+      "m_update_kb": 16384.0,
+      "scenario_lambda_q_per_s": 5.0,
+      "scenario_delta_s": 3600.0,
+      "scenario_s_c_bytes": 2048,
+      "m_cand_kb": 36000.0,
+      "inference_only_ram_kb": 66304.0,
+      "joint_closed_loop_ram_kb": 122784.0,
+      "inference_fits": true,
+      "joint_loop_fits": true,
+      "joint_to_inference_ratio": 1.85
+    }
+  ],
+  "candidate_cache_anchors": [
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 0.05,
+      "delta_s": 60,
+      "delta_label": "1 min",
+      "m_candidate_kb": 0.75,
+      "fits_64kb_gw_cache": true,
+      "fits_256kb_gw_cache": true
+    },
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 0.05,
+      "delta_s": 600,
+      "delta_label": "10 min",
+      "m_candidate_kb": 7.5,
+      "fits_64kb_gw_cache": true,
+      "fits_256kb_gw_cache": true
+    },
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 0.05,
+      "delta_s": 3600,
+      "delta_label": "1 hr",
+      "m_candidate_kb": 45.0,
+      "fits_64kb_gw_cache": true,
+      "fits_256kb_gw_cache": true
+    },
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 0.05,
+      "delta_s": 86400,
+      "delta_label": "24 hr",
+      "m_candidate_kb": 1080.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 0.5,
+      "delta_s": 60,
+      "delta_label": "1 min",
+      "m_candidate_kb": 7.5,
+      "fits_64kb_gw_cache": true,
+      "fits_256kb_gw_cache": true
+    },
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 0.5,
+      "delta_s": 600,
+      "delta_label": "10 min",
+      "m_candidate_kb": 75.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": true
+    },
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 0.5,
+      "delta_s": 3600,
+      "delta_label": "1 hr",
+      "m_candidate_kb": 450.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 0.5,
+      "delta_s": 86400,
+      "delta_label": "24 hr",
+      "m_candidate_kb": 10800.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 5.0,
+      "delta_s": 60,
+      "delta_label": "1 min",
+      "m_candidate_kb": 75.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": true
+    },
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 5.0,
+      "delta_s": 600,
+      "delta_label": "10 min",
+      "m_candidate_kb": 750.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 5.0,
+      "delta_s": 3600,
+      "delta_label": "1 hr",
+      "m_candidate_kb": 4500.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Flow feature record (256 B)",
+      "s_c_bytes": 256,
+      "lambda_q_per_s": 5.0,
+      "delta_s": 86400,
+      "delta_label": "24 hr",
+      "m_candidate_kb": 108000.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 0.05,
+      "delta_s": 60,
+      "delta_label": "1 min",
+      "m_candidate_kb": 6.0,
+      "fits_64kb_gw_cache": true,
+      "fits_256kb_gw_cache": true
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 0.05,
+      "delta_s": 600,
+      "delta_label": "10 min",
+      "m_candidate_kb": 60.0,
+      "fits_64kb_gw_cache": true,
+      "fits_256kb_gw_cache": true
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 0.05,
+      "delta_s": 3600,
+      "delta_label": "1 hr",
+      "m_candidate_kb": 360.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 0.05,
+      "delta_s": 86400,
+      "delta_label": "24 hr",
+      "m_candidate_kb": 8640.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 0.5,
+      "delta_s": 60,
+      "delta_label": "1 min",
+      "m_candidate_kb": 60.0,
+      "fits_64kb_gw_cache": true,
+      "fits_256kb_gw_cache": true
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 0.5,
+      "delta_s": 600,
+      "delta_label": "10 min",
+      "m_candidate_kb": 600.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 0.5,
+      "delta_s": 3600,
+      "delta_label": "1 hr",
+      "m_candidate_kb": 3600.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 0.5,
+      "delta_s": 86400,
+      "delta_label": "24 hr",
+      "m_candidate_kb": 86400.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 5.0,
+      "delta_s": 60,
+      "delta_label": "1 min",
+      "m_candidate_kb": 600.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 5.0,
+      "delta_s": 600,
+      "delta_label": "10 min",
+      "m_candidate_kb": 6000.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 5.0,
+      "delta_s": 3600,
+      "delta_label": "1 hr",
+      "m_candidate_kb": 36000.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    },
+    {
+      "granularity": "Raw packet window (2 KB)",
+      "s_c_bytes": 2048,
+      "lambda_q_per_s": 5.0,
+      "delta_s": 86400,
+      "delta_label": "24 hr",
+      "m_candidate_kb": 864000.0,
+      "fits_64kb_gw_cache": false,
+      "fits_256kb_gw_cache": false
+    }
+  ]
+}

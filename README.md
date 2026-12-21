@@ -8,9 +8,9 @@
 
 ## Overview
 
-This monorepo contains a **7-module, end-to-end reproducible engineering and research verification suite** spanning **non-invasive biosignal decoding (EEG & sEMG)**, **40-subject lower-limb gait biomechanics & sparse wearable IMU placement**, **DeepMind MuJoCo 4.2.0 knee-exoskeleton Assist-as-Needed (AAN) impedance control**, **magnetometer-free 6-axis $SO(3)$ Error-State Kalman Filtering (ES-EKF)**, **zero-heap Embedded C++17 real-time DSP**, **mixed-signal wearable PCB & 3D/2D mechanical co-design (`KiCad 8.0.9` + `Ngspice 44.2` + `Build123d` / OpenCASCADE)**, and **Static INT8 Edge-AI quantization with standalone pure-C11 ARM Cortex-M7 deployment**.
+This monorepo contains an **8-module, end-to-end reproducible engineering and research verification suite** spanning **non-invasive biosignal decoding (EEG & sEMG)**, **40-subject lower-limb gait biomechanics & sparse wearable IMU placement**, **DeepMind MuJoCo 4.2.0 knee-exoskeleton Assist-as-Needed (AAN) impedance control**, **magnetometer-free 6-axis $SO(3)$ Error-State Kalman Filtering (ES-EKF)**, **zero-heap Embedded C++17 real-time DSP**, **mixed-signal wearable PCB & 3D/2D mechanical co-design (`KiCad 8.0.9` + `Ngspice 44.2` + `Build123d` / OpenCASCADE)**, **Static INT8 Edge-AI quantization with standalone pure-C11 ARM Cortex-M7 deployment**, and **programmatic 138-study open-world IoT intrusion-detection reproducibility auditing with analytical gateway–edge resource-budget modeling**.
 
-Every numerical metric reported in this repository is produced directly by native simulation/compiler kernels and verified by **84/84 automated `pytest` checks**, **12/12 C++17 AddressSanitizer / UndefinedBehaviorSanitizer (`ASan/UBSan`) & Hardware-in-the-Loop (`HIL`) suites**, and **4 bare-metal ST `arm-none-eabi-gcc/g++ 14.3.1` Cortex-M4F/M7 ELF symbol audits (`0` heap / exception / RTTI symbols)**.
+Every numerical metric reported in this repository is produced directly by native simulation/compiler kernels and verified by **88/88 automated `pytest` checks**, **12/12 C++17 AddressSanitizer / UndefinedBehaviorSanitizer (`ASan/UBSan`) & Hardware-in-the-Loop (`HIL`) suites**, and **4 bare-metal ST `arm-none-eabi-gcc/g++ 14.3.1` Cortex-M4F/M7 ELF symbol audits (`0` heap / exception / RTTI symbols)**.
 
 | Native KiCad 8 Rev 2.0 2-Layer Wearable Node | OpenCASCADE 8-Solid 3D Enclosure Cross-Section |
 | :---: | :---: |
@@ -31,6 +31,7 @@ Every numerical metric reported in this repository is produced directly by nativ
 | **[`05_sparse_imu_gait_knee_biomechanics`](./05_sparse_imu_gait_knee_biomechanics/)** | 40-subject continuous knee-flexion regression, sparse IMU / $SO(3)$ robustness & 6→2 Cross-Sensor KD (`PyTorch`, `ONNX`) | `pytest` **19/19 PASSED** · `0.0` causal future leakage · [Colab](./05_sparse_imu_gait_knee_biomechanics/notebooks/colab_sparse_imu_knee_biomechanics.ipynb) | **UCI #278** (22 subj: caught 2 SHA-256 duplicates & 20 inverted goniometers): RF **21.19° RMSE** ($r = 0.788$), strictly causal **12.13 KB INT8 DS-TCN** beats Ridge by **−4.50°** on zero-shot healthy→pathology shift. **HuGaDB v2** (18 subj, 6-IMU): 2-IMU thigh–shank retains **97.32% Macro-F1** (−1.05% vs. 6-IMU), Hybrid $SO(3)$-Aug holds **96.92%** @ 20° tilt, 6-axis magnetometer-free shows **0.00% yaw drop** (vs. −25.4% 9-axis collapse). **6→2 Cross-Sensor KD**: 14.1× compressed causal 2-IMU TCN (`8,280` params, **7.77 KB** INT8 weights) reaches **97.87% OOF Acc** / **90.34% F1 @ 20° tilt** (`+0.42%` over CE, `99.79%` INT8/FP32 top-1 parity). |
 | **[`06_mujoco_knee_exoskeleton_control`](./06_mujoco_knee_exoskeleton_control/)** | Closed-loop dual-IMU knee exoskeleton impedance & AAN control (`DeepMind MuJoCo 4.2.0`) | `pytest` **27/27 PASSED** · 56 rollouts `\|τ\| ≤ 15 N·m` | 1 kHz RK4 physics + 500 Hz magnetometer-free dual-IMU estimator (`0.22°` squat / `0.52°` gait steady-state RMSE): **Assist-as-Needed (AAN)** adaptive impedance reduces `8 N·m, 80 ms` stumble peak interaction torque by **−43.2%** vs. Rigid PD (`5.28` vs. `9.30 N·m`), saves **47.0%** gait mechanical work, and degrades only `+0.09°` across `±5°` strap slip. |
 | **[`07_esekf_magnetometer_free_imu_fusion`](./07_esekf_magnetometer_free_imu_fusion/)** | 6-state multiplicative $SO(3)$ ES-EKF across 5 clinical stress scenarios + ARM Cortex-M4F C++17 port | `pytest` **16/16 PASSED** · `0.00078°` Python/C++17 parity | Ranks **#1 across all 5 stress tests** (500 Hz, 60 s): **0.618°** nominal & `+80 µT` hospital steel (**0.0000° magnetic delta** vs. `13.73°` / `77.17°` peak 9-axis MARG collapse), **0.930°** under 3–4g heel-strike shocks, **1.492°** under `+4.17%` clock drift; ARM Cortex-M4F ELF **12.3 KB (`12,636 B`) Flash / 564 B SRAM** (`0` heap). |
+| **[`08_open_world_iot_nids_edge_audit`](./08_open_world_iot_nids_edge_audit/)** | Programmatic 138-study open-world IoT NIDS corpus audit & analytical gateway–edge resource-budget model (`Python`, `NumPy`, `Matplotlib`) | `pytest` **4/4 PASSED** · `326/326` raw PDF parity | Bit-exact FlateDecode parser over publicly released `Table S1` (`138` primary studies × `22` columns from `Markus2025/open-world-ids-survey`): **`0/138 (0.0%)`** full reporting on 7 operational governance/recovery requirements (`A1, A2, A4, B1, D1, D3, D4`) and **`0/14`** joint-cost/rollback reporting among experimental closed loops; analytical volatile-RAM & label-delay model ($M_{\mathrm{cand}} \approx \lambda_q \Delta s_c$) quantifies **`6.34×`** (`279 KB`) and **`5.01×`** (`641 KB`) closed-loop SRAM amplification overflowing `256–512 KB` IoT gateways. |
 
 ---
 
@@ -73,14 +74,15 @@ cd 02_embedded_cpp17_dsp_imu && make clean && make test && cd ..
 cd 03_kicad_wearable_imu_pcb/firmware_stm32g474 && make clean && make test && cd ../..
 ```
 
-### 2. Run All 84 Python Unit & Parity Tests
+### 2. Run All 88 Python Unit & Parity Tests
 ```bash
 pip install numpy scipy scikit-learn matplotlib PyWavelets mne torch onnx onnxruntime mujoco pytest nbformat
 for mod in 01_biosignal_semg_eeg_decoding \
            04_edge_ai_quantization_benchmark \
            05_sparse_imu_gait_knee_biomechanics \
            06_mujoco_knee_exoskeleton_control \
-           07_esekf_magnetometer_free_imu_fusion; do
+           07_esekf_magnetometer_free_imu_fusion \
+           08_open_world_iot_nids_edge_audit; do
   pytest -q "$mod/tests"
 done
 ```

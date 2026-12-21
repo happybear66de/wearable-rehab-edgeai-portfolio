@@ -29,7 +29,7 @@ jobs:
         run: make clean && make test HOST_CXX=clang++
 
   python-benchmarks:
-    name: Python Unit Suites (82/82 pytest across Biosignals, Edge AI, Gait, MuJoCo & ES-EKF)
+    name: Python Unit Suites (88/88 pytest across Biosignals, Edge AI, Gait, MuJoCo, ES-EKF & IoT NIDS Audit)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -52,7 +52,7 @@ jobs:
           pip install numpy scipy scikit-learn matplotlib PyWavelets mne onnx onnxruntime mujoco pytest nbformat
           pip install torch --index-url https://download.pytorch.org/whl/cpu
 
-      - name: Run 82/82 pytest suites & validate Colab notebooks
+      - name: Run 88/88 pytest suites & validate Colab notebooks
         env:
           MUJOCO_GL: osmesa
         run: |
@@ -60,7 +60,8 @@ jobs:
                      04_edge_ai_quantization_benchmark \
                      05_sparse_imu_gait_knee_biomechanics \
                      06_mujoco_knee_exoskeleton_control \
-                     07_esekf_magnetometer_free_imu_fusion; do
+                     07_esekf_magnetometer_free_imu_fusion \
+                     08_open_world_iot_nids_edge_audit; do
             (cd "$mod" && pytest -q tests)
           done
           python -c "import nbformat, glob; [nbformat.validate(nbformat.read(f, as_version=4)) for f in glob.glob('*/notebooks/*.ipynb')]; print('Colab notebooks validated OK')"
